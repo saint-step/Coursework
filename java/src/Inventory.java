@@ -7,17 +7,23 @@ public class Inventory {
         this.capacity = 5;
         this.items = new Item[capacity];
         this.count = 0;
-        System.out.println("Инвентарь создан (Композиция)");
+    }
+
+    public Inventory(Inventory other) {
+        this.capacity = other.capacity;
+        this.items = new Item[capacity];
+        this.count = other.count;
+        for (int i = 0; i < count; i++) {
+            this.items[i] = new Item(other.items[i]);
+        }
     }
 
     public boolean addItem(Item item) {
         if (count >= capacity) {
-            System.out.println("Ошибка: Инвентарь полон! Нельзя добавить " + item.getName());
             return false;
         }
         items[count] = item; 
         count++;             
-        System.out.println("Добавлен предмет: " + item.getName());
         return true;
     }
 

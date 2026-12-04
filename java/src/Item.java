@@ -1,4 +1,8 @@
+import java.util.Objects;
+
 public class Item {
+    private static int createdCount = 0;
+
     public enum Type {
         WEAPON,
         POTION
@@ -14,13 +18,18 @@ public class Item {
         this.type = type;
         this.damage = damage;
         this.heal = heal;
-        System.out.println("Создан предмет: " + name);
+        createdCount++;
+    }
+
+    public Item(Item other) {
+        this(other.name, other.type, other.damage, other.heal);
     }
 
     public String getName() { return name; }
     public Type getType() { return type; }
     public int getDamage() { return damage; }
     public int getHeal() { return heal; }
+    public static int getCreatedCount() { return createdCount; }
 
     public void print() {
         System.out.println("Предмет: " + name + " (Урон: " + damage + ", Лечение: " + heal + ")");
@@ -29,5 +38,25 @@ public class Item {
     @Override
     public String toString() {
         return "Предмет: " + name + " (Урон: " + damage + ", Лечение: " + heal + ")";
+    }
+
+    @Override
+    public boolean equals(Object other) {
+        if (this == other) {
+            return true;
+        }
+        if (other == null || getClass() != other.getClass()) {
+            return false;
+        }
+        Item item = (Item) other;
+        return damage == item.damage
+                && heal == item.heal
+                && Objects.equals(name, item.name)
+                && type == item.type;
+    }
+
+    @Override
+    public int hashCode() {
+        return Objects.hash(name, type, damage, heal);
     }
 }
