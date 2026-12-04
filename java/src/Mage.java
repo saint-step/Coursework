@@ -1,0 +1,34 @@
+public final class Mage extends BaseCharacter {
+    private final int magicPower;
+
+    public Mage() {
+        this("Безымянный", 100, 20);
+    }
+
+    public Mage(String name, int health, int magicPower) {
+        super(name, health);
+        this.magicPower = magicPower;
+    }
+
+    public Mage(Mage other) {
+        super(other);
+        this.magicPower = other.magicPower;
+    }
+
+    @Override
+    public int getAttackPower() {
+        return magicPower;
+    }
+
+    @Override
+    public String describe() {
+        return "Маг " + getName() + " | магическая сила: " + magicPower;
+    }
+
+    @Override
+    public Mage deepCopy() {
+        Mage copy = new Mage(this);
+        copy.copyInventoryFrom(this);
+        return copy;
+    }
+}

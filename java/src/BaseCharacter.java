@@ -1,15 +1,29 @@
-public class Character {
+public abstract class BaseCharacter {
     private final String name;
     private int health;
     private final int maxHealth;
-    private final Inventory inventory;
+    private Inventory inventory;
 
-    public Character(String name, int health) {
+    protected BaseCharacter(String name, int health) {
         this.name = name;
         this.health = health;
         this.maxHealth = health;
         this.inventory = new Inventory();
-        System.out.println("Создан персонаж: " + name + " (HP: " + health + ")");
+    }
+
+    protected BaseCharacter(BaseCharacter other) {
+        this.name = other.name;
+        this.health = other.health;
+        this.maxHealth = other.maxHealth;
+        this.inventory = other.inventory;
+    }
+
+    public abstract int getAttackPower();
+
+    public abstract BaseCharacter deepCopy();
+
+    public String describe() {
+        return name + " | HP: " + health + "/" + maxHealth;
     }
 
     public void attack(Item weapon) {
@@ -18,7 +32,7 @@ public class Character {
             return;
         }
         System.out.println(name + " атакует с помощью " + weapon.getName()
-                + " на " + weapon.getDamage() + " урона!");
+                + " на " + (weapon.getDamage() + getAttackPower()) + " урона!");
     }
 
     public void heal(Item potion) {
@@ -39,14 +53,27 @@ public class Character {
     }
 
     public boolean pickUpItem(Item item) {
-        return inventory.addItem(item); 
+        return inventory.addItem(item);
     }
 
-    public String getName() { return name; }
-    public int getHealth() { return health; }
+    public String getName() {
+        return name;
+    }
+
+    public int getHealth() {
+        return health;
+    }
+
+    public int getInventorySize() {
+        return inventory.getSize();
+    }
 
     public void printStatus() {
-        System.out.println("Статус: " + name + " | HP: " + health + "/" + maxHealth + "    ");
+        System.out.println("Статус: " + describe());
         inventory.showItems();
+    }
+
+    protected void copyInventoryFrom(BaseCharacter other) {
+        this.inventory = new Inventory(other.inventory);
     }
 }
