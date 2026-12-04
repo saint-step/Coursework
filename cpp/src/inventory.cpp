@@ -1,41 +1,102 @@
 #include "inventory.hpp"
+#include "character.hpp"
+
 #include <iostream>
+#include <utility>
 
-namespace dnd {
+namespace dnd
+{
 
-    Inventory::Inventory()
-        : m_items(std::make_unique<Item[]>(5))
-        , m_count(0)
-        , m_capacity(5)
+Inventory::Inventory()
+    : m_items{ std::make_unique<Item[]>(5) }
+    , m_count{ 0 }
+    , m_capacity{ 5 }
+{
+}
+
+Inventory::Inventory(const Inventory& other)
+    : m_items{ std::make_unique<Item[]>(other.m_capacity) }
+    , m_count{ other.m_count }
+    , m_capacity{ other.m_capacity }
+{
+    for (int i = 0; i < m_count; ++i)
     {
-        std::cout << "Инвентарь создан (Композиция)\n";
+        m_items[i] = other.m_items[i];
+    }
+}
+
+Inventory::Inventory(Inventory&& other) noexcept
+    : m_items{ std::move(other.m_items) }
+    , m_count{ other.m_count }
+    , m_capacity{ other.m_capacity }
+{
+    other.m_count = 0;
+    other.m_capacity = 0;
+}
+
+Inventory& Inventory::operator=(const Inventory& other)
+{
+    if (this == &other)
+    {
+        return *this;
     }
 
-    Inventory::~Inventory() {
-        std::cout << "Инвентарь уничтожен. Все предметы исчезли.\n";
+    auto items = std::make_unique<Item[]>(other.m_capacity);
+    for (int i = 0; i < other.m_count; ++i)
+    {
+        items[i] = other.m_items[i];
     }
 
-    bool Inventory::AddItem(const Item& item) {
-        if (m_count >= m_capacity) {
-            std::cout << "Ошибка: Инвентарь полон! Нельзя добавить " << item.GetName() << "\n";
-            return false;
-        }
-        m_items[m_count] = item;
-        m_count++;
-        std::cout << "Добавлен предмет: " << item.GetName() << "\n";
-        return true;
-    }
+    m_items = std::move(items);
+    m_count = other.m_count;
+    m_capacity = other.m_capacity;
+    return *this;
+}
 
-    void Inventory::ShowItems() const {
-        if (m_count == 0) {
-            std::cout << "Инвентарь пуст.\n";
-            return;
-        }
-        std::cout << "Содержимое:\n";
-        for (int i = 0; i < m_count; ++i) {
-            m_items[i].Print();
-        }
+Inventory& Inventory::operator=(Inventory&& other) noexcept
+{
+    if (this != &other)
+    {
+        m_items = std::move(other.m_items);
+        m_count = other.m_count;
+        m_capacity = other.m_capacity;
+        other.m_count = 0;
+        other.m_capacity = 0;
     }
+    return *this;
+}
 
-    int Inventory::GetSize() const { return m_count; }
+Inventory::~Inventory()
+{
+}
+
+bool Inventory::AddItem(const Item& item)
+{
+    if (m_count >= m_capacity)
+    {
+        return false;
+    }
+    m_items[m_count] = item;
+    ++m_count;
+    return true;
+}
+
+void Inventory::ShowItems(const BaseCharacter& owner) const
+{
+    if (m_count == 0)
+    {
+        std::cout << "Инвентарь персонажа " << owner.GetName() << " пуст.\n";
+        return;
+    }
+    std::cout << "Инвентарь персонажа " << owner.GetName() << ":\n";
+    for (int i = 0; i < m_count; ++i)
+    {
+        m_items[i].Print();
+    }
+}
+
+int Inventory::GetSize() const
+{
+    return m_count;
+}
 }

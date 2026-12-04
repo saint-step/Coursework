@@ -1,23 +1,32 @@
 #pragma once
 
 #include "item.hpp"
+
 #include <memory>
 
-namespace dnd {
+namespace dnd
+{
 
-    class Inventory {
-    private:
-        std::unique_ptr<Item[]> m_items;
-        int m_count;
-        int m_capacity;
+class BaseCharacter;
 
-    public:
-        Inventory();
-        ~Inventory();
+class Inventory
+{
+private:
+    std::unique_ptr<Item[]> m_items;
+    int m_count;
+    int m_capacity;
 
-        bool AddItem(const Item& item);
-        void ShowItems() const;
-        [[nodiscard]] int GetSize() const;
-    };
+public:
+    Inventory();
+    Inventory(const Inventory& other);
+    Inventory(Inventory&& other) noexcept;
+    Inventory& operator=(const Inventory& other);
+    Inventory& operator=(Inventory&& other) noexcept;
+    ~Inventory();
+
+    bool AddItem(const Item& item);
+    void ShowItems(const BaseCharacter& owner) const;
+    [[nodiscard]] int GetSize() const;
+};
 
 } 

@@ -1,88 +1,71 @@
 #include <windows.h>
+#include <array>
 #include <iostream>
 #include <memory>
+#include <string>
+#include <utility>
 #include "character.hpp"
 #include "item.hpp"
 
 using namespace dnd;
 
-int main() {
-    SetConsoleOutputCP(1251);
-    SetConsoleCP(1251);
+int main()
+{
+    SetConsoleOutputCP(CP_UTF8);
+    SetConsoleCP(CP_UTF8);
 
-    std::cout << "    Создание предметов (Агрегация)\n";
-    std::unique_ptr<Item> sword = std::make_unique<Item>("Стальной меч", Item::Type::eWeapon, 15, 0);
-    std::unique_ptr<Item> potion = std::make_unique<Item>("Зелье лечения", Item::Type::ePotion, 0, 20);
+    Item sword{"Стальной меч", Item::Type::eWeapon, 15, 0};
+    Item potion{"Зелье лечения", Item::Type::ePotion, 0, 20};
 
-    std::cout << "\n    Динамический массив предметов\n";
-    std::unique_ptr<Item[]> items_massiv = std::make_unique<Item[]>(2);
-    items_massiv[0] = Item("Кинжал", Item::Type::eWeapon, 8, 0);
-    items_massiv[1] = Item("Большое зелье", Item::Type::ePotion, 0, 30);
-    for (int i = 0; i < 2; ++i) {
-        items_massiv[i].Print();
-    }
+    std::cout << "Конструкторы:\n";
+    Warrior bazoviy;
+    Warrior stepan{"Сир Степан", 80, 15};
+    stepan.PickUpItem(sword);
 
-    std::cout << "\n    Создание персонажа (Композиция)\n";
+    std::cout << bazoviy.Describe() << "\n";
+    std::cout << stepan.Describe() << "\n";
+
+    std::cout << "\nПоверхностная копия:\n";
+    Warrior poverhnostCopy{stepan};
+    poverhnostCopy.PickUpItem(potion);
+    std::cout << "Предметов у героя: " << stepan.GetInventorySize() << "\n";
+    std::cout << "Предметов у копии: " << poverhnostCopy.GetInventorySize() << "\n";
+
+    std::cout << "\nГлубокая копия:\n";
+    std::unique_ptr<BaseCharacter> deepCopy = stepan.Clone();
+    Item bigPotion{"Большое зелье ", Item::Type::ePotion, 0, 20};
+    deepCopy->PickUpItem(bigPotion);
+    std::cout << "Предметов у героя: " << stepan.GetInventorySize() << "\n";
+    std::cout << "Предметов у клона: " << deepCopy->GetInventorySize() << "\n";
+
+    std::cout << "\nОператор присваивания и this:\n";
+    Warrior pustoi;
+    Warrior& pustoiResult = (pustoi = stepan);
+    std::cout << pustoiResult.Describe() << "\n";
+
+    std::cout << "\nКонструктор перемещения:\n";
+    Warrior Voin1{"Расходник", 70, 8};
+    Warrior Voin2{std::move(Voin1)};
+    std::cout << Voin2.Describe() << "\n";
+
+    std::cout << "\nОперации со строкой:\n";
+    const std::string stroka = "Герой: " + std::string(stepan.GetName());
+    std::cout << stroka.substr(stroka.find("Герой")) << "\n";
+
+    std::cout << "\nМассив unique_ptr на BaseCharacter:\n";
+    std::array<std::unique_ptr<BaseCharacter>, 2> komanda;
+    komanda[0] = std::make_unique<Warrior>("Сир Василий", 100, 18);
+    komanda[1] = std::make_unique<Mage>("Гендальф", 75, 25);
+    for (const auto& personaj : komanda)
     {
-        Character hero("Сир Степан", 100);
-
-        std::cout << "\n    Проверка правил\n";
-        hero.Attack(*potion);
-        hero.Heal(*potion);
-
-        std::cout << "\n    Подбор предметов\n";
-        hero.PickUpItem(*sword);
-        hero.PickUpItem(*potion);
-
-        Item spear("Копьё", Item::Type::eWeapon, 10, 0);
-        Item knife("Нож", Item::Type::eWeapon, 5, 0);
-        Item axe("Топор", Item::Type::eWeapon, 12, 0);
-        Item saber("Сабля", Item::Type::eWeapon, 8, 0);
-        hero.PickUpItem(spear);
-        hero.PickUpItem(knife);
-        hero.PickUpItem(axe);
-        hero.PickUpItem(saber);
-
-        std::cout << "\n    Статус персонажа\n";
-        hero.PrintStatus();
-
-        std::cout << "\n    Выход из блока (уничтожение Персонажа и Инвентаря)\n";
+        std::cout << personaj->Describe() << "\n";
     }
 
-    std::cout << "\n    Проверка Агрегации: Предметы не удалены   \n";
-    std::cout << "Меч существует: " << sword->GetName() << "\n";
-    std::cout << "Зелье существует: " << potion->GetName() << "\n";
+    std::cout << "\nУдаление наследника через указатель на базовый класс:\n";
+    std::unique_ptr<BaseCharacter> proverka = std::make_unique<Mage>("Проверка", 50, 10);
+    proverka.reset();
 
-
-    std::cout << "\n    Демонстрация shared_ptr\n";
-    std::shared_ptr<Item> sharedSword = std::make_shared<Item>("Общий меч", Item::Type::eWeapon, 20, 0);
-    std::cout << "Владельцев: " << sharedSword.use_count() << "\n";
-
-    {
-        std::shared_ptr<Item> copy = sharedSword;
-        std::cout << "Владельцев после копии: " << sharedSword.use_count() << "\n";
-    }
-
-    std::cout << "Владельцев после выхода из блока: " << sharedSword.use_count() << "\n";
-
-    std::cout << "\n    Демонстрация weak_ptr\n";
-    std::weak_ptr<Item> weakSword = sharedSword;
-
-    if (std::shared_ptr<Item> locked = weakSword.lock()) {
-        std::cout << "weak_ptr: объект жив, имя = " << locked->GetName() << "\n";
-    }
-    else {
-        std::cout << "weak_ptr: объект уничтожен\n";
-    }
-
-    sharedSword.reset();
-
-    if (std::shared_ptr<Item> locked = weakSword.lock()) {
-        std::cout << "weak_ptr: объект жив, имя = " << locked->GetName() << "\n";
-    }
-    else {
-        std::cout << "weak_ptr: объект уничтожен\n";
-    }
+    std::cout << "\nСоздано предметов: " << Item::GetCreatedCount() << "\n";
 
     return 0;
 }
