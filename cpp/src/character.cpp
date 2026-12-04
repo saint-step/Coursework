@@ -1,53 +1,251 @@
 #include "character.hpp"
+
 #include <iostream>
+#include <utility>
 
-namespace dnd {
+namespace dnd
+{
 
-    Character::Character(std::string_view name, int health)
-        : m_name(name), m_health(health), m_maxHealth(health)
+BaseCharacter::BaseCharacter()
+    : m_name{ "Безымянный" }
+    , m_health{ 100 }
+    , m_maxHealth{ 100 }
+    , m_inventory{ std::make_shared<Inventory>() }
+{
+    std::cout << "Конструктор BaseCharacter\n";
+}
+
+BaseCharacter::BaseCharacter(std::string_view name, int health)
+    : m_name{ name }
+    , m_health{ health }
+    , m_maxHealth{ health }
+    , m_inventory{ std::make_shared<Inventory>() }
+{
+    std::cout << "Конструктор BaseCharacter\n";
+}
+
+BaseCharacter::BaseCharacter(const BaseCharacter& other)
+    : m_name{ other.m_name }
+    , m_health{ other.m_health }
+    , m_maxHealth{ other.m_maxHealth }
+    , m_inventory{ other.m_inventory }
+{
+    std::cout << "Копирующий конструктор BaseCharacter\n";
+}
+
+BaseCharacter::BaseCharacter(BaseCharacter&& other) noexcept
+    : m_name{ std::move(other.m_name) }
+    , m_health{ other.m_health }
+    , m_maxHealth{ other.m_maxHealth }
+    , m_inventory{ std::move(other.m_inventory) }
+{
+    std::cout << "Перемещающий конструктор BaseCharacter\n";
+}
+
+BaseCharacter& BaseCharacter::operator=(const BaseCharacter& other)
+{
+    if (this == &other)
     {
-        std::cout << "Создан персонаж: " << m_name << " (HP: " << m_health << ")\n";
+        return *this;
     }
 
-    Character::~Character() {
-        std::cout << "Персонаж " << m_name << " уничтожен.\n";
+    m_name = other.m_name;
+    m_health = other.m_health;
+    m_maxHealth = other.m_maxHealth;
+    m_inventory = other.m_inventory;
+    return *this;
+}
+
+BaseCharacter& BaseCharacter::operator=(BaseCharacter&& other) noexcept
+{
+    if (this != &other)
+    {
+        m_name = std::move(other.m_name);
+        m_health = other.m_health;
+        m_maxHealth = other.m_maxHealth;
+        m_inventory = std::move(other.m_inventory);
+    }
+    return *this;
+}
+
+BaseCharacter::~BaseCharacter()
+{
+    std::cout << "Деструктор BaseCharacter\n";
+}
+
+int BaseCharacter::GetHealth() const
+{
+    return m_health;
+}
+
+std::string_view BaseCharacter::GetName() const
+{
+    return m_name;
+}
+
+int BaseCharacter::GetInventorySize() const
+{
+    return m_inventory->GetSize();
+}
+
+std::string BaseCharacter::Header() const
+{
+    return m_name + " | HP: " + std::to_string(m_health) + "/" + std::to_string(m_maxHealth);
+}
+
+void BaseCharacter::CopyInventoryFrom(const BaseCharacter& source)
+{
+    m_inventory = std::make_shared<Inventory>(*source.m_inventory);
+}
+
+std::string BaseCharacter::Describe() const
+{
+    return Header();
+}
+
+void BaseCharacter::Attack(const Item& weapon) const
+{
+    if (weapon.GetType() != Item::Type::eWeapon)
+    {
+        std::cout << "Ошибка: " << weapon.GetName() << " не является оружием!\n";
+        return;
+    }
+    std::cout << m_name << " атакует с помощью " << weapon.GetName()
+              << " на " << weapon.GetDamage() + GetAttackPower() << " урона!\n";
+}
+
+void BaseCharacter::Heal(const Item& potion)
+{
+    if (m_health >= m_maxHealth)
+    {
+        std::cout << "Ошибка: Здоровье уже максимальное (" << m_maxHealth << "). Зелье не нужно.\n";
+        return;
     }
 
-    void Character::Attack(const Item& weapon) {
-        if (weapon.GetType() != Item::Type::eWeapon) {
-            std::cout << "Ошибка: " << weapon.GetName() << " не является оружием!\n";
-            return;
-        }
-        std::cout  << m_name << " атакует с помощью " << weapon.GetName()
-            << " на " << weapon.GetDamage() << " урона!\n";
+    if (potion.GetType() != Item::Type::ePotion)
+    {
+        std::cout << "Ошибка: " << potion.GetName() << " не является зельем!\n";
+        return;
     }
 
-    void Character::Heal(const Item& potion) {
-        if (m_health >= m_maxHealth) {
-            std::cout << "Ошибка: Здоровье уже максимальное (" << m_maxHealth << "). Зелье не нужно.\n";
-            return;
-        }
-
-        if (potion.GetType() != Item::Type::ePotion) {
-            std::cout << "Ошибка: " << potion.GetName() << " не является зельем!\n";
-            return;
-        }
-
-        m_health += potion.GetHeal();
-        if (m_health > m_maxHealth) m_health = m_maxHealth;
-        std::cout << m_name << " выпил " << potion.GetName()
-            << ". Текущее HP: " << m_health << "\n";
+    m_health += potion.GetHeal();
+    if (m_health > m_maxHealth)
+    {
+        m_health = m_maxHealth;
     }
+    std::cout << m_name << " выпил " << potion.GetName()
+              << ". Текущее HP: " << m_health << "\n";
+}
 
-    bool Character::PickUpItem(const Item& item) {
-        return m_inventory.AddItem(item);
-    }
+bool BaseCharacter::PickUpItem(const Item& item)
+{
+    return m_inventory->AddItem(item);
+}
 
-    int Character::GetHealth() const { return m_health; }
-    std::string_view Character::GetName() const { return m_name; }
+void BaseCharacter::PrintStatus() const
+{
+    std::cout << Describe() << "\n";
+    m_inventory->ShowItems(*this);
+}
 
-    void Character::PrintStatus() const {
-        std::cout << "Статус: " << m_name << " | HP: " << m_health << "/" << m_maxHealth << " \n";
-        m_inventory.ShowItems();
-    }
+Warrior::Warrior()
+    : BaseCharacter()
+    , m_strength{ 15 }
+{
+    std::cout << "Конструктор Warrior\n";
+}
+
+Warrior::Warrior(std::string_view name, int health, int strength)
+    : BaseCharacter(name, health)
+    , m_strength{ strength }
+{
+    std::cout << "Конструктор Warrior\n";
+}
+
+Warrior::Warrior(const Warrior& other)
+    : BaseCharacter(other)
+    , m_strength{ other.m_strength }
+{
+    std::cout << "Копирующий конструктор Warrior\n";
+}
+
+Warrior::Warrior(Warrior&& other) noexcept
+    : BaseCharacter(std::move(other))
+    , m_strength{ other.m_strength }
+{
+    std::cout << "Перемещающий конструктор Warrior\n";
+}
+
+Warrior::~Warrior()
+{
+    std::cout << "Деструктор Warrior\n";
+}
+
+int Warrior::GetAttackPower() const
+{
+    return m_strength;
+}
+
+std::string Warrior::Describe() const
+{
+    return BaseCharacter::Describe() + " | Воин, сила: " + std::to_string(m_strength);
+}
+
+std::unique_ptr<BaseCharacter> Warrior::Clone() const
+{
+    auto clone = std::make_unique<Warrior>(*this);
+    clone->CopyInventoryFrom(*this);
+    return clone;
+}
+
+Mage::Mage()
+    : BaseCharacter()
+    , m_magicPower{ 20 }
+{
+    std::cout << "Конструктор Mage\n";
+}
+
+Mage::Mage(std::string_view name, int health, int magicPower)
+    : BaseCharacter(name, health)
+    , m_magicPower{ magicPower }
+{
+    std::cout << "Конструктор Mage\n";
+}
+
+Mage::Mage(const Mage& other)
+    : BaseCharacter(other)
+    , m_magicPower{ other.m_magicPower }
+{
+    std::cout << "Копирующий конструктор Mage\n";
+}
+
+Mage::Mage(Mage&& other) noexcept
+    : BaseCharacter(std::move(other))
+    , m_magicPower{ other.m_magicPower }
+{
+    std::cout << "Перемещающий конструктор Mage\n";
+}
+
+Mage::~Mage()
+{
+    std::cout << "Деструктор Mage\n";
+}
+
+int Mage::GetAttackPower() const
+{
+    return m_magicPower;
+}
+
+std::string Mage::Describe() const
+{
+    return "Маг " + std::string(GetName())
+        + " | магическая сила: " + std::to_string(m_magicPower);
+}
+
+std::unique_ptr<BaseCharacter> Mage::Clone() const
+{
+    auto clone = std::make_unique<Mage>(*this);
+    clone->CopyInventoryFrom(*this);
+    return clone;
+}
 }

@@ -13,6 +13,8 @@ public:
     };
 
 private:
+    static int m_createdCount;
+
     std::string m_name;
     Type m_type;
     int m_damage;
@@ -23,12 +25,11 @@ public:
 
     Item();
 
-    ~Item();
-
     [[nodiscard]] std::string_view GetName() const;
     [[nodiscard]] int GetDamage() const;
     [[nodiscard]] int GetHeal() const;
     [[nodiscard]] Type GetType() const;
+    [[nodiscard]] static int GetCreatedCount();
 
     void Print() const;
 };
