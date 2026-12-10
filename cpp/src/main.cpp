@@ -50,7 +50,7 @@ int main()
 
     std::cout << "\nОперации со строкой:\n";
     const std::string stroka = "Герой: " + std::string(stepan.GetName());
-    std::cout << stroka.substr(stroka.find("Герой")) << "\n";
+    std::cout << "Имя героя: " << stroka.substr(stroka.find(": ") + 2) << "\n";
 
     std::cout << "\nМассив unique_ptr на BaseCharacter:\n";
     std::array<std::unique_ptr<BaseCharacter>, 2> komanda;
