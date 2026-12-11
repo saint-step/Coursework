@@ -22,14 +22,17 @@ public abstract class BaseCharacter {
 
     public abstract BaseCharacter deepCopy();
 
+    public static String getKind() {
+        return "Персонаж";
+    }
+
     public String describe() {
         return name + " | HP: " + health + "/" + maxHealth;
     }
 
     public void attack(Item weapon) {
         if (weapon.getType() != Item.Type.WEAPON) {
-            System.out.println("Ошибка: " + weapon.getName() + " не является оружием!");
-            return;
+            throw new GameRuleException(weapon.getName() + " не является оружием");
         }
         System.out.println(name + " атакует с помощью " + weapon.getName()
                 + " на " + (weapon.getDamage() + getAttackPower()) + " урона!");
@@ -37,12 +40,10 @@ public abstract class BaseCharacter {
 
     public void heal(Item potion) {
         if (health >= maxHealth) {
-            System.out.println("Ошибка: Здоровье уже максимальное (" + maxHealth + "). Не трать просто так, болван!");
-            return;
+            throw new GameRuleException("Здоровье уже максимальное");
         }
         if (potion.getType() != Item.Type.POTION) {
-            System.out.println("Ошибка: " + potion.getName() + " не является зельем!");
-            return;
+            throw new GameRuleException(potion.getName() + " не является зельем");
         }
         health += potion.getHeal();
         if (health > maxHealth) {

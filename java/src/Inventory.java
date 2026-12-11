@@ -20,7 +20,7 @@ public class Inventory {
 
     public boolean addItem(Item item) {
         if (count >= capacity) {
-            return false;
+            throw new GameRuleException("Инвентарь заполнен");
         }
         items[count] = item; 
         count++;             

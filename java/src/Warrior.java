@@ -1,4 +1,4 @@
-public class Warrior extends BaseCharacter {
+public class Warrior extends BaseCharacter implements SpecialAction {
     private final int strength;
 
     public Warrior() {
@@ -20,6 +20,10 @@ public class Warrior extends BaseCharacter {
         return strength;
     }
 
+    public static String getKind() {
+        return "Воин";
+    }
+
     @Override
     public String describe() {
         return super.describe() + " | Воин, сила: " + strength;
@@ -30,5 +34,10 @@ public class Warrior extends BaseCharacter {
         Warrior copy = new Warrior(this);
         copy.copyInventoryFrom(this);
         return copy;
+    }
+
+    @Override
+    public void useSpecialAction() {
+        System.out.println("Воин выполняет силовой удар");
     }
 }
