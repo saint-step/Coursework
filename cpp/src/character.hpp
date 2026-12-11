@@ -9,6 +9,14 @@
 namespace dnd
 {
 
+class ICharacterAction
+{
+public:
+    virtual ~ICharacterAction() noexcept = default;
+
+    virtual void UseSpecialAction() const = 0;
+};
+
 class BaseCharacter
 {
 private:
@@ -24,11 +32,12 @@ public:
     BaseCharacter(BaseCharacter&& other) noexcept;
     BaseCharacter& operator=(const BaseCharacter& other);
     BaseCharacter& operator=(BaseCharacter&& other) noexcept;
-    virtual ~BaseCharacter();
+    virtual ~BaseCharacter() noexcept;
 
     [[nodiscard]] int GetHealth() const;
     [[nodiscard]] std::string_view GetName() const;
     [[nodiscard]] int GetInventorySize() const;
+    [[nodiscard]] std::string_view GetKind() const;
     [[nodiscard]] virtual int GetAttackPower() const = 0;
     [[nodiscard]] virtual std::string Describe() const;
     [[nodiscard]] virtual std::unique_ptr<BaseCharacter> Clone() const = 0;
@@ -43,7 +52,7 @@ protected:
     void CopyInventoryFrom(const BaseCharacter& source);
 };
 
-class Warrior : public BaseCharacter
+class Warrior : public BaseCharacter, public ICharacterAction
 {
 private:
     int m_strength;
@@ -55,14 +64,16 @@ public:
     Warrior(Warrior&& other) noexcept;
     Warrior& operator=(const Warrior& other) = default;
     Warrior& operator=(Warrior&& other) noexcept = default;
-    ~Warrior() override;
+    ~Warrior() noexcept override;
 
     [[nodiscard]] int GetAttackPower() const override;
+    [[nodiscard]] std::string_view GetKind() const;
     [[nodiscard]] std::string Describe() const override;
     [[nodiscard]] std::unique_ptr<BaseCharacter> Clone() const override;
+    void UseSpecialAction() const override;
 };
 
-class Mage final : public BaseCharacter
+class Mage final : public BaseCharacter, public ICharacterAction
 {
 private:
     int m_magicPower;
@@ -74,10 +85,11 @@ public:
     Mage(Mage&& other) noexcept;
     Mage& operator=(const Mage& other) = default;
     Mage& operator=(Mage&& other) noexcept = default;
-    ~Mage() override;
+    ~Mage() noexcept override;
 
     [[nodiscard]] int GetAttackPower() const override;
     [[nodiscard]] std::string Describe() const override;
     [[nodiscard]] std::unique_ptr<BaseCharacter> Clone() const override;
+    void UseSpecialAction() const override;
 };
 }

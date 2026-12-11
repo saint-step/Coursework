@@ -1,7 +1,6 @@
 #pragma once
 
 #include "item.hpp"
-
 #include <memory>
 
 namespace dnd
@@ -22,7 +21,7 @@ public:
     Inventory(Inventory&& other) noexcept;
     Inventory& operator=(const Inventory& other);
     Inventory& operator=(Inventory&& other) noexcept;
-    ~Inventory();
+    ~Inventory() noexcept;
 
     bool AddItem(const Item& item);
     void ShowItems(const BaseCharacter& owner) const;

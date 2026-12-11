@@ -1,71 +1,96 @@
 #include <windows.h>
-#include <array>
+#include <exception>
 #include <iostream>
 #include <memory>
-#include <string>
-#include <utility>
+
+#include "attack_behavior.hpp"
 #include "character.hpp"
+#include "game_exception.hpp"
 #include "item.hpp"
 
 using namespace dnd;
+
+void UseSpecialAction(const ICharacterAction& action)
+{
+    action.UseSpecialAction();
+}
+
+void TryUseSpecialAction(const BaseCharacter& character)
+{
+    const auto* action = dynamic_cast<const ICharacterAction*>(&character);
+    if (action != nullptr)
+    {
+        UseSpecialAction(*action);
+    }
+    else
+    {
+        std::cout << character.GetName() << " не умеет выполнять особое действие\n";
+    }
+}
+
+void TryAttack(const CombatSystem& combat, const BaseCharacter& character, const Item& weapon)
+{
+    try
+    {
+        combat.Attack(character, weapon);
+    }
+    catch (const GameRuleException& error)
+    {
+        std::cout << "Нарушено правило: " << error.what() << "\n";
+    }
+    catch (const std::exception& error)
+    {
+        std::cout << "Ошибка: " << error.what() << "\n";
+    }
+}
+
+void TryHeal(BaseCharacter& character, const Item& potion)
+{
+    try
+    {
+        character.Heal(potion);
+    }
+    catch (const GameRuleException& error)
+    {
+        std::cout << "Нарушено правило: " << error.what() << "\n";
+    }
+    catch (const std::exception& error)
+    {
+        std::cout << "Ошибка: " << error.what() << "\n";
+    }
+}
 
 int main()
 {
     SetConsoleOutputCP(CP_UTF8);
     SetConsoleCP(CP_UTF8);
 
-    Item sword{"Стальной меч", Item::Type::eWeapon, 15, 0};
-    Item potion{"Зелье лечения", Item::Type::ePotion, 0, 20};
+    Item sword{ "Стальной меч", Item::Type::eWeapon, 15, 0 };
+    Item potion{ "Зелье лечения", Item::Type::ePotion, 0, 20 };
+    Warrior hero{ "Сир Степан", 80, 15 };
+    Mage mage{ "Гендальф", 75, 25 };
 
-    std::cout << "Конструкторы:\n";
-    Warrior bazoviy;
-    Warrior stepan{"Сир Степан", 80, 15};
-    stepan.PickUpItem(sword);
+    std::cout << "Раннее связывание: " << hero.GetKind() << "\n";
+    const BaseCharacter& baseHero = hero;
+    std::cout << "Через BaseCharacter, невиртуальный метод: " << baseHero.GetKind() << "\n";
+    std::cout << "Через BaseCharacter, виртуальный метод: " << baseHero.Describe() << "\n";
 
-    std::cout << bazoviy.Describe() << "\n";
-    std::cout << stepan.Describe() << "\n";
+    std::cout << "\nРабота через интерфейс:\n";
+    UseSpecialAction(hero);
+    UseSpecialAction(mage);
 
-    std::cout << "\nПоверхностная копия:\n";
-    Warrior poverhnostCopy{stepan};
-    poverhnostCopy.PickUpItem(potion);
-    std::cout << "Предметов у героя: " << stepan.GetInventorySize() << "\n";
-    std::cout << "Предметов у копии: " << poverhnostCopy.GetInventorySize() << "\n";
+    std::cout << "\nПроверка интерфейса через dynamic_cast:\n";
+    TryUseSpecialAction(baseHero);
 
-    std::cout << "\nГлубокая копия:\n";
-    std::unique_ptr<BaseCharacter> deepCopy = stepan.Clone();
-    Item bigPotion{"Большое зелье ", Item::Type::ePotion, 0, 20};
-    deepCopy->PickUpItem(bigPotion);
-    std::cout << "Предметов у героя: " << stepan.GetInventorySize() << "\n";
-    std::cout << "Предметов у клона: " << deepCopy->GetInventorySize() << "\n";
+    std::cout << "\nКонфигурирование атаки:\n";
+    CombatSystem combat{ std::make_unique<NormalAttackBehavior>() };
+    TryAttack(combat, hero, sword);
+    combat.SetBehavior(std::make_unique<StrongAttackBehavior>());
+    TryAttack(combat, hero, sword);
 
-    std::cout << "\nОператор присваивания и this:\n";
-    Warrior pustoi;
-    Warrior& pustoiResult = (pustoi = stepan);
-    std::cout << pustoiResult.Describe() << "\n";
-
-    std::cout << "\nКонструктор перемещения:\n";
-    Warrior Voin1{"Расходник", 70, 8};
-    Warrior Voin2{std::move(Voin1)};
-    std::cout << Voin2.Describe() << "\n";
-
-    std::cout << "\nОперации со строкой:\n";
-    const std::string stroka = "Герой: " + std::string(stepan.GetName());
-    std::cout << "Имя героя: " << stroka.substr(stroka.find(": ") + 2) << "\n";
-
-    std::cout << "\nМассив unique_ptr на BaseCharacter:\n";
-    std::array<std::unique_ptr<BaseCharacter>, 2> komanda;
-    komanda[0] = std::make_unique<Warrior>("Сир Василий", 100, 18);
-    komanda[1] = std::make_unique<Mage>("Гендальф", 75, 25);
-    for (const auto& personaj : komanda)
-    {
-        std::cout << personaj->Describe() << "\n";
-    }
-
-    std::cout << "\nУдаление наследника через указатель на базовый класс:\n";
-    std::unique_ptr<BaseCharacter> proverka = std::make_unique<Mage>("Проверка", 50, 10);
-    proverka.reset();
-
-    std::cout << "\nСоздано предметов: " << Item::GetCreatedCount() << "\n";
+    std::cout << "\nПроверки правил и исключения:\n";
+    TryAttack(combat, hero, potion);
+    TryHeal(hero, potion);
 
     return 0;
 }

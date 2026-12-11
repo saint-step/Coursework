@@ -26,7 +26,7 @@
 **Сборка и запуск**:
 - C++:
   ```powershell
-  g++ -std=c++17 cpp/src/character.cpp cpp/src/inventory.cpp cpp/src/item.cpp cpp/src/main.cpp -o app.exe
+  g++ -std=c++17 cpp/src/attack_behavior.cpp cpp/src/character.cpp cpp/src/inventory.cpp cpp/src/item.cpp cpp/src/main.cpp -o app.exe
   .\app.exe
   ```
 - Java:
