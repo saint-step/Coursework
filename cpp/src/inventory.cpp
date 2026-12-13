@@ -1,5 +1,6 @@
 #include "inventory.hpp"
 #include "character.hpp"
+#include "game_exception.hpp"
 
 #include <iostream>
 #include <utility>
@@ -66,7 +67,7 @@ Inventory& Inventory::operator=(Inventory&& other) noexcept
     return *this;
 }
 
-Inventory::~Inventory()
+Inventory::~Inventory() noexcept
 {
 }
 
@@ -74,7 +75,7 @@ bool Inventory::AddItem(const Item& item)
 {
     if (m_count >= m_capacity)
     {
-        return false;
+        throw GameRuleException{ "Инвентарь заполнен" };
     }
     m_items[m_count] = item;
     ++m_count;

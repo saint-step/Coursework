@@ -1,5 +1,7 @@
 #include "character.hpp"
 
+#include "game_exception.hpp"
+
 #include <iostream>
 #include <utility>
 
@@ -68,7 +70,7 @@ BaseCharacter& BaseCharacter::operator=(BaseCharacter&& other) noexcept
     return *this;
 }
 
-BaseCharacter::~BaseCharacter()
+BaseCharacter::~BaseCharacter() noexcept
 {
     std::cout << "Деструктор BaseCharacter\n";
 }
@@ -86,6 +88,11 @@ std::string_view BaseCharacter::GetName() const
 int BaseCharacter::GetInventorySize() const
 {
     return m_inventory->GetSize();
+}
+
+std::string_view BaseCharacter::GetKind() const
+{
+    return "Персонаж";
 }
 
 std::string BaseCharacter::Header() const
@@ -107,8 +114,7 @@ void BaseCharacter::Attack(const Item& weapon) const
 {
     if (weapon.GetType() != Item::Type::eWeapon)
     {
-        std::cout << "Ошибка: " << weapon.GetName() << " не является оружием!\n";
-        return;
+        throw GameRuleException{ std::string{ weapon.GetName() } + " не является оружием" };
     }
     std::cout << m_name << " атакует с помощью " << weapon.GetName()
               << " на " << weapon.GetDamage() + GetAttackPower() << " урона!\n";
@@ -118,14 +124,12 @@ void BaseCharacter::Heal(const Item& potion)
 {
     if (m_health >= m_maxHealth)
     {
-        std::cout << "Ошибка: Здоровье уже максимальное (" << m_maxHealth << "). Зелье не нужно.\n";
-        return;
+        throw GameRuleException{ "Здоровье уже максимальное" };
     }
 
     if (potion.GetType() != Item::Type::ePotion)
     {
-        std::cout << "Ошибка: " << potion.GetName() << " не является зельем!\n";
-        return;
+        throw GameRuleException{ std::string{ potion.GetName() } + " не является зельем" };
     }
 
     m_health += potion.GetHeal();
@@ -176,7 +180,7 @@ Warrior::Warrior(Warrior&& other) noexcept
     std::cout << "Перемещающий конструктор Warrior\n";
 }
 
-Warrior::~Warrior()
+Warrior::~Warrior() noexcept
 {
     std::cout << "Деструктор Warrior\n";
 }
@@ -189,6 +193,16 @@ int Warrior::GetAttackPower() const
 std::string Warrior::Describe() const
 {
     return BaseCharacter::Describe() + " | Воин, сила: " + std::to_string(m_strength);
+}
+
+std::string_view Warrior::GetKind() const
+{
+    return "Воин";
+}
+
+void Warrior::UseSpecialAction() const
+{
+    std::cout << "Воин выполняет силовой удар\n";
 }
 
 std::unique_ptr<BaseCharacter> Warrior::Clone() const
@@ -226,7 +240,7 @@ Mage::Mage(Mage&& other) noexcept
     std::cout << "Перемещающий конструктор Mage\n";
 }
 
-Mage::~Mage()
+Mage::~Mage() noexcept
 {
     std::cout << "Деструктор Mage\n";
 }
@@ -234,6 +248,11 @@ Mage::~Mage()
 int Mage::GetAttackPower() const
 {
     return m_magicPower;
+}
+
+void Mage::UseSpecialAction() const
+{
+    std::cout << "Маг использует заклинание\n";
 }
 
 std::string Mage::Describe() const

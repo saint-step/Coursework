@@ -24,6 +24,7 @@ public:
     Item(std::string_view name, Type type, int damage = 0, int heal = 0);
 
     Item();
+    ~Item() noexcept = default;
 
     [[nodiscard]] std::string_view GetName() const;
     [[nodiscard]] int GetDamage() const;
