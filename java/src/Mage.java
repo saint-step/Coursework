@@ -1,4 +1,4 @@
-public final class Mage extends BaseCharacter {
+public final class Mage extends BaseCharacter implements SpecialAction {
     private final int magicPower;
 
     public Mage() {
@@ -30,5 +30,10 @@ public final class Mage extends BaseCharacter {
         Mage copy = new Mage(this);
         copy.copyInventoryFrom(this);
         return copy;
+    }
+
+    @Override
+    public void useSpecialAction() {
+        System.out.println("Маг использует заклинание");
     }
 }

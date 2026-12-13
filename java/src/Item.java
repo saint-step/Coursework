@@ -1,6 +1,6 @@
 import java.util.Objects;
 
-public class Item {
+public class Item implements Comparable<Item> {
     private static int createdCount = 0;
 
     public enum Type {
@@ -30,6 +30,11 @@ public class Item {
     public int getDamage() { return damage; }
     public int getHeal() { return heal; }
     public static int getCreatedCount() { return createdCount; }
+
+    @Override
+    public int compareTo(Item other) {
+        return name.compareTo(other.name);
+    }
 
     public void print() {
         System.out.println("Предмет: " + name + " (Урон: " + damage + ", Лечение: " + heal + ")");
