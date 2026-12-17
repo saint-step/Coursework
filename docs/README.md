@@ -26,11 +26,12 @@
 **Сборка и запуск**:
 - C++:
   ```powershell
-  g++ -std=c++17 cpp/src/attack_behavior.cpp cpp/src/character.cpp cpp/src/inventory.cpp cpp/src/item.cpp cpp/src/main.cpp -o app.exe
+  g++ -std=c++20 -Wall -Wextra cpp/src/attack_behavior.cpp cpp/src/character.cpp cpp/src/inventory.cpp cpp/src/item.cpp cpp/src/main.cpp -o app.exe
   .\app.exe
   ```
 - Java:
   ```powershell
-  javac -sourcepath java/src java/src/Main.java
-  java -cp java/src Main
+  New-Item -ItemType Directory -Force java\out | Out-Null
+  javac -sourcepath java\src -d java\out java\src\Main.java
+  java -cp java\out Main
   ```
