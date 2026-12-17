@@ -152,6 +152,11 @@ void BaseCharacter::PrintStatus() const
     m_inventory->ShowItems(*this);
 }
 
+std::ostream& operator<<(std::ostream& out, const BaseCharacter& character)
+{
+    return out << character.Describe();
+}
+
 Warrior::Warrior()
     : BaseCharacter()
     , m_strength{ 15 }

@@ -1,96 +1,65 @@
 #include <windows.h>
-#include <exception>
+#include <array>
 #include <iostream>
 #include <memory>
+#include <string>
 
-#include "attack_behavior.hpp"
 #include "character.hpp"
-#include "game_exception.hpp"
+#include "character_roster.hpp"
 #include "item.hpp"
+#include "item_search.hpp"
+#include "percent.hpp"
+#include "rubles.hpp"
 
 using namespace dnd;
-
-void UseSpecialAction(const ICharacterAction& action)
-{
-    action.UseSpecialAction();
-}
-
-void TryUseSpecialAction(const BaseCharacter& character)
-{
-    const auto* action = dynamic_cast<const ICharacterAction*>(&character);
-    if (action != nullptr)
-    {
-        UseSpecialAction(*action);
-    }
-    else
-    {
-        std::cout << character.GetName() << " не умеет выполнять особое действие\n";
-    }
-}
-
-void TryAttack(const CombatSystem& combat, const BaseCharacter& character, const Item& weapon)
-{
-    try
-    {
-        combat.Attack(character, weapon);
-    }
-    catch (const GameRuleException& error)
-    {
-        std::cout << "Нарушено правило: " << error.what() << "\n";
-    }
-    catch (const std::exception& error)
-    {
-        std::cout << "Ошибка: " << error.what() << "\n";
-    }
-}
-
-void TryHeal(BaseCharacter& character, const Item& potion)
-{
-    try
-    {
-        character.Heal(potion);
-    }
-    catch (const GameRuleException& error)
-    {
-        std::cout << "Нарушено правило: " << error.what() << "\n";
-    }
-    catch (const std::exception& error)
-    {
-        std::cout << "Ошибка: " << error.what() << "\n";
-    }
-}
 
 int main()
 {
     SetConsoleOutputCP(CP_UTF8);
     SetConsoleCP(CP_UTF8);
 
-    Item sword{ "Стальной меч", Item::Type::eWeapon, 15, 0 };
-    Item potion{ "Зелье лечения", Item::Type::ePotion, 0, 20 };
+    std::cout << "Перегрузка поиска:\n";
+    const std::array<Item, 3> items{
+        Item{ "Стальной меч", Item::Type::eWeapon, 15, 0 },
+        Item{ "Зелье лечения", Item::Type::ePotion, 0, 20 },
+        Item{ "Кинжал", Item::Type::eWeapon, 8, 0 }
+    };
+    const Item* foundByName = FindItem(items, "Стальной меч");
+    const Item* foundByType = FindItem(items, Item::Type::ePotion);
+    std::cout << "По названию: " << (foundByName != nullptr ? foundByName->GetName() : "не найден") << "\n";
+    std::cout << "По типу: " << (foundByType != nullptr ? foundByType->GetName() : "не найден") << "\n";
+
+    std::cout << "\nПерегрузка операторов:\n";
+    const Rubles sum1{ 10 };
+    const Rubles deposit{ 250, 50 };
+    Rubles total = sum1 * 12 + deposit;
+    total += Rubles{ 0, 99 };
+    std::cout << "Итог: " << total << "\n";
+    std::cout << std::boolalpha << "Меньше: " << (sum1 < deposit)
+              << ", равны: " << (sum1 == Rubles{ 10, 0 }) << "\n";
+    Rubles multiplied = sum1;
+    multiplied *= 3;
+    std::cout << "Через *=: " << multiplied << "\n";
+
+    std::cout << "\nВывод наследника через базовый класс:\n";
     Warrior hero{ "Сир Степан", 80, 15 };
-    Mage mage{ "Гендальф", 75, 25 };
-
-    std::cout << "Раннее связывание: " << hero.GetKind() << "\n";
     const BaseCharacter& baseHero = hero;
-    std::cout << "Через BaseCharacter, невиртуальный метод: " << baseHero.GetKind() << "\n";
-    std::cout << "Через BaseCharacter, виртуальный метод: " << baseHero.Describe() << "\n";
+    std::cout << baseHero << "\n";
 
-    std::cout << "\nРабота через интерфейс:\n";
-    UseSpecialAction(hero);
-    UseSpecialAction(mage);
+    std::cout << "\nШаблонная функция Percent:\n";
+    std::cout << Percent(3, 12) << "%\n";
+    std::cout << Percent(1.5, 6.0) << "%\n";
+    // Percent(std::string{ "3" }, std::string{ "12" }); // не подходит под Numeric
 
-    std::cout << "\nПроверка интерфейса через dynamic_cast:\n";
-    TryUseSpecialAction(baseHero);
-
-    std::cout << "\nКонфигурирование атаки:\n";
-    CombatSystem combat{ std::make_unique<NormalAttackBehavior>() };
-    TryAttack(combat, hero, sword);
-    combat.SetBehavior(std::make_unique<StrongAttackBehavior>());
-    TryAttack(combat, hero, sword);
-
-    std::cout << "\nПроверки правил и исключения:\n";
-    TryAttack(combat, hero, potion);
-    TryHeal(hero, potion);
+    std::cout << "\nШаблонный список персонажей:\n";
+    CharacterRoster<Warrior> warriors;
+    warriors.Add(std::make_unique<Warrior>("Воин", 100, 15));
+    std::cout << "Воинов: " << warriors.Size() << "\n";
+    warriors.UseAll();
+    CharacterRoster<Mage> mages;
+    mages.Add(std::make_unique<Mage>("Маг", 80, 20));
+    std::cout << "Магов: " << mages.Size() << "\n";
+    mages.UseAll();
 
     return 0;
 }
