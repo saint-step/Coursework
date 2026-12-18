@@ -2,7 +2,8 @@ public class Warrior extends BaseCharacter implements SpecialAction {
     private final int strength;
 
     public Warrior() {
-        this("Безымянный", 100, 15);
+        this("Безымянный", GameConstants.DEFAULT_HEALTH,
+                GameConstants.DEFAULT_STRENGTH);
     }
 
     public Warrior(String name, int health, int strength) {

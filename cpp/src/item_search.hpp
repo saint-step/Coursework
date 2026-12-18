@@ -3,12 +3,16 @@
 #include "item.hpp"
 
 #include <array>
+#include <cstddef>
 #include <string_view>
 
 namespace dnd
 {
 
-[[nodiscard]] inline const Item* FindItem(const std::array<Item, 3>& items, std::string_view name)
+inline constexpr std::size_t ITEM_COUNT{ 3 };
+
+[[nodiscard]] inline const Item* FindItem(
+    const std::array<Item, ITEM_COUNT>& items, std::string_view name)
 {
     for (const Item& item : items)
     {
@@ -20,7 +24,8 @@ namespace dnd
     return nullptr;
 }
 
-[[nodiscard]] inline const Item* FindItem(const std::array<Item, 3>& items, Item::Type type)
+[[nodiscard]] inline const Item* FindItem(
+    const std::array<Item, ITEM_COUNT>& items, Item::Type type)
 {
     for (const Item& item : items)
     {

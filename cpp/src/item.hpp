@@ -1,5 +1,7 @@
 #pragma once
 
+#include "game_constants.hpp"
+
 #include <string>
 #include <string_view>
 
@@ -21,7 +23,7 @@ private:
     int m_heal;
 
 public:
-    Item(std::string_view name, Type type, int damage = 0, int heal = 0);
+    Item(std::string_view name, Type type, int damage = NO_DAMAGE, int heal = NO_HEAL);
 
     Item();
     ~Item() noexcept = default;

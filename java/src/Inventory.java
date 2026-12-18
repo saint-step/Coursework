@@ -4,7 +4,7 @@ public class Inventory {
     private final int capacity; 
 
     public Inventory() {
-        this.capacity = 5;
+        this.capacity = GameConstants.INVENTORY_SIZE;
         this.items = new Item[capacity];
         this.count = 0;
     }
