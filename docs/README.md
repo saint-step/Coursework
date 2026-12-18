@@ -35,3 +35,8 @@
   javac -sourcepath java\src -d java\out java\src\Main.java
   java -cp java\out Main
   ```
+
+**UML-диаграммы**:
+- Редактируемые исходники draw.io находятся в `docs/diagrams/src/`.
+- Экспорты SVG находятся в `docs/diagrams/export/`.
+- После изменения исходника обновите соответствующий SVG через draw.io.

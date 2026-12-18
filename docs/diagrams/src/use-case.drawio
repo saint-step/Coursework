@@ -1,0 +1,58 @@
+<mxfile host="app.diagrams.net" type="device">
+  <diagram id="use-case" name="Варианты использования">
+    <mxGraphModel dx="1120" dy="650" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1120" pageHeight="650" math="0" shadow="0">
+      <root>
+        <mxCell id="0"/>
+        <mxCell id="1" parent="0"/>
+        <mxCell id="system" value="Консольная ролевая игра «Подземелье»" style="rounded=0;whiteSpace=wrap;html=1;verticalAlign=top;align=left;spacingLeft=12;spacingTop=10;fontStyle=1;fontSize=18;strokeWidth=2;" vertex="1" parent="1">
+          <mxGeometry x="300" y="45" width="770" height="530" as="geometry"/>
+        </mxCell>
+        <mxCell id="player" value="Игрок" style="shape=umlActor;verticalLabelPosition=bottom;verticalAlign=top;html=1;outlineConnect=0;fontSize=16;" vertex="1" parent="1">
+          <mxGeometry x="120" y="285" width="90" height="120" as="geometry"/>
+        </mxCell>
+        <mxCell id="uc-create" value="Создать персонажа" style="ellipse;whiteSpace=wrap;html=1;fontSize=16;strokeWidth=2;" vertex="1" parent="system">
+          <mxGeometry x="190" y="35" width="300" height="62" as="geometry"/>
+        </mxCell>
+        <mxCell id="uc-inspect" value="Осмотреть комнату" style="ellipse;whiteSpace=wrap;html=1;fontSize=16;strokeWidth=2;" vertex="1" parent="system">
+          <mxGeometry x="190" y="120" width="300" height="62" as="geometry"/>
+        </mxCell>
+        <mxCell id="uc-defeat" value="Победить монстра" style="ellipse;whiteSpace=wrap;html=1;fontSize=16;strokeWidth=2;" vertex="1" parent="system">
+          <mxGeometry x="190" y="205" width="300" height="62" as="geometry"/>
+        </mxCell>
+        <mxCell id="uc-potion" value="Восстановить здоровье зельем" style="ellipse;whiteSpace=wrap;html=1;fontSize=15;strokeWidth=2;" vertex="1" parent="system">
+          <mxGeometry x="190" y="290" width="300" height="62" as="geometry"/>
+        </mxCell>
+        <mxCell id="uc-loot" value="Забрать добычу" style="ellipse;whiteSpace=wrap;html=1;fontSize=16;strokeWidth=2;" vertex="1" parent="system">
+          <mxGeometry x="190" y="375" width="300" height="62" as="geometry"/>
+        </mxCell>
+        <mxCell id="uc-next" value="Перейти в следующую комнату" style="ellipse;whiteSpace=wrap;html=1;fontSize=15;strokeWidth=2;" vertex="1" parent="system">
+          <mxGeometry x="190" y="460" width="300" height="62" as="geometry"/>
+        </mxCell>
+        <mxCell id="assoc-create" style="endArrow=none;html=1;rounded=0;strokeWidth=1.5;" edge="1" parent="1" source="player" target="uc-create">
+          <mxGeometry relative="1" as="geometry"><mxPoint x="210" y="345" as="sourcePoint"/></mxGeometry>
+        </mxCell>
+        <mxCell id="assoc-inspect" style="endArrow=none;html=1;rounded=0;strokeWidth=1.5;" edge="1" parent="1" source="player" target="uc-inspect">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="assoc-defeat" style="endArrow=none;html=1;rounded=0;strokeWidth=1.5;" edge="1" parent="1" source="player" target="uc-defeat">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="assoc-potion" style="endArrow=none;html=1;rounded=0;strokeWidth=1.5;" edge="1" parent="1" source="player" target="uc-potion">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="assoc-loot" style="endArrow=none;html=1;rounded=0;strokeWidth=1.5;" edge="1" parent="1" source="player" target="uc-loot">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="assoc-next" style="endArrow=none;html=1;rounded=0;strokeWidth=1.5;" edge="1" parent="1" source="player" target="uc-next">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="extend" value="&lt;&lt;extend&gt;&gt;  [игрок выбрал зелье]" style="dashed=1;dashPattern=8 4;endArrow=open;endFill=0;html=1;rounded=0;fontSize=13;strokeWidth=1.5;" edge="1" parent="1" source="uc-potion" target="uc-defeat">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="actor-rationale" value="Единственный внешний актёр — игрок: поведение монстров управляется самой игрой; внешние сервисы и сетевой режим не предусмотрены." style="shape=note;whiteSpace=wrap;html=1;size=18;fontSize=13;align=left;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="300" y="590" width="770" height="48" as="geometry"/>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

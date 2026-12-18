@@ -1,0 +1,100 @@
+<mxfile host="app.diagrams.net" type="device">
+  <diagram id="class-model" name="Модель классов">
+    <mxGraphModel dx="1800" dy="1580" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1800" pageHeight="1580" math="0" shadow="0">
+      <root>
+        <mxCell id="0"/>
+        <mxCell id="1" parent="0"/>
+        <mxCell id="game" value="&lt;table style=&quot;width:100%;border-collapse:collapse;&quot;&gt;&lt;tr&gt;&lt;th style=&quot;border-bottom:1px solid #333;padding:5px;&quot;&gt;Game&lt;/th&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=&quot;border-bottom:1px solid #333;padding:5px;&quot;&gt;- rooms: List&amp;lt;Room&amp;gt; {ordered}&lt;br&gt;- hero: Character&lt;br&gt;- currentRoomIndex: int&lt;br&gt;- combatActive: boolean&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=&quot;padding:5px;&quot;&gt;+ inspectRoom(): void&lt;br&gt;+ attack(): void&lt;br&gt;+ drinkPotion(item: Item): boolean&lt;br&gt;+ counterattack(): void&lt;br&gt;+ moveNext(): boolean&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=middle;spacing=0;strokeWidth=2;fontSize=14;" vertex="1" parent="1">
+          <mxGeometry x="740" y="40" width="320" height="250" as="geometry"/>
+        </mxCell>
+        <mxCell id="room" value="&lt;table style=&quot;width:100%;border-collapse:collapse;&quot;&gt;&lt;tr&gt;&lt;th style=&quot;border-bottom:1px solid #333;padding:5px;&quot;&gt;Room&lt;/th&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=&quot;border-bottom:1px solid #333;padding:5px;&quot;&gt;- name: String&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=&quot;padding:5px;&quot;&gt;+ describe(): String&lt;br&gt;+ findAliveMonster(): Monster&lt;br&gt;+ isCleared(): boolean&lt;br&gt;+ takeItem(item: Item): boolean&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=middle;spacing=0;strokeWidth=2;fontSize=14;" vertex="1" parent="1">
+          <mxGeometry x="80" y="420" width="340" height="210" as="geometry"/>
+        </mxCell>
+        <mxCell id="monster" value="&lt;table style=&quot;width:100%;border-collapse:collapse;&quot;&gt;&lt;tr&gt;&lt;th style=&quot;border-bottom:1px solid #333;padding:5px;&quot;&gt;Monster&lt;/th&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=&quot;border-bottom:1px solid #333;padding:5px;&quot;&gt;- name: String&lt;br&gt;- hp: int&lt;br&gt;- damage: int&lt;br&gt;- experienceReward: int&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=&quot;padding:5px;&quot;&gt;+ takeDamage(amount: int): void&lt;br&gt;+ attack(target: Character): void&lt;br&gt;+ isAlive(): boolean&lt;br&gt;+ reward(target: Character): void&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=middle;spacing=0;strokeWidth=2;fontSize=14;" vertex="1" parent="1">
+          <mxGeometry x="80" y="740" width="370" height="250" as="geometry"/>
+        </mxCell>
+        <mxCell id="character" value="&lt;table style=&quot;width:100%;border-collapse:collapse;&quot;&gt;&lt;tr&gt;&lt;th style=&quot;border-bottom:1px solid #333;padding:5px;&quot;&gt;Character&lt;/th&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=&quot;border-bottom:1px solid #333;padding:5px;&quot;&gt;- name: String&lt;br&gt;- hp: int&lt;br&gt;- maxHp: int&lt;br&gt;- level: int&lt;br&gt;- experience: int&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=&quot;padding:5px;&quot;&gt;+ attack(target: Monster): void&lt;br&gt;+ takeDamage(amount: int): void&lt;br&gt;+ heal(amount: int): boolean&lt;br&gt;+ gainExperience(amount: int): void&lt;br&gt;+ isAlive(): boolean&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=middle;spacing=0;strokeWidth=2;fontSize=14;" vertex="1" parent="1">
+          <mxGeometry x="680" y="390" width="410" height="340" as="geometry"/>
+        </mxCell>
+        <mxCell id="profession" value="&lt;table style=&quot;width:100%;border-collapse:collapse;&quot;&gt;&lt;tr&gt;&lt;th style=&quot;border-bottom:1px solid #333;padding:5px;&quot;&gt;&lt;i&gt;Profession&lt;/i&gt;&lt;/th&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=&quot;padding:5px;&quot;&gt;&lt;i&gt;+ startingHealth(): int&lt;br&gt;+ damage(level: int): int&lt;/i&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=middle;spacing=0;strokeWidth=2;fontSize=14;" vertex="1" parent="1">
+          <mxGeometry x="740" y="840" width="320" height="140" as="geometry"/>
+        </mxCell>
+        <mxCell id="inventory" value="&lt;table style=&quot;width:100%;border-collapse:collapse;&quot;&gt;&lt;tr&gt;&lt;th style=&quot;border-bottom:1px solid #333;padding:5px;&quot;&gt;Inventory&lt;/th&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=&quot;padding:5px;&quot;&gt;+ contains(item: Item): boolean&lt;br&gt;+ add(item: Item): void&lt;br&gt;+ remove(item: Item): boolean&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=middle;spacing=0;strokeWidth=2;fontSize=14;" vertex="1" parent="1">
+          <mxGeometry x="1320" y="390" width="360" height="210" as="geometry"/>
+        </mxCell>
+        <mxCell id="item" value="&lt;table style=&quot;width:100%;border-collapse:collapse;&quot;&gt;&lt;tr&gt;&lt;th style=&quot;border-bottom:1px solid #333;padding:5px;&quot;&gt;Item&lt;/th&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=&quot;border-bottom:1px solid #333;padding:5px;&quot;&gt;- name: String&lt;br&gt;- type: ItemType&lt;br&gt;- damage: int&lt;br&gt;- healAmount: int&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=&quot;padding:5px;&quot;&gt;+ use(target: Character): boolean&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=middle;spacing=0;strokeWidth=2;fontSize=14;" vertex="1" parent="1">
+          <mxGeometry x="1320" y="720" width="360" height="240" as="geometry"/>
+        </mxCell>
+        <mxCell id="warrior" value="&lt;table style=&quot;width:100%;border-collapse:collapse;&quot;&gt;&lt;tr&gt;&lt;th style=&quot;border-bottom:1px solid #333;padding:5px;&quot;&gt;Warrior&lt;/th&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=&quot;padding:5px;&quot;&gt;+ startingHealth(): int&lt;br&gt;+ damage(level: int): int&lt;br&gt;{8 + 2 × (level − 1)}&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=middle;spacing=0;strokeWidth=2;fontSize=14;" vertex="1" parent="1">
+          <mxGeometry x="250" y="1240" width="300" height="190" as="geometry"/>
+        </mxCell>
+        <mxCell id="mage" value="&lt;table style=&quot;width:100%;border-collapse:collapse;&quot;&gt;&lt;tr&gt;&lt;th style=&quot;border-bottom:1px solid #333;padding:5px;&quot;&gt;Mage&lt;/th&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=&quot;padding:5px;&quot;&gt;+ startingHealth(): int&lt;br&gt;+ damage(level: int): int&lt;br&gt;{6 + 4 × (level − 1)}&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=middle;spacing=0;strokeWidth=2;fontSize=14;" vertex="1" parent="1">
+          <mxGeometry x="750" y="1240" width="300" height="190" as="geometry"/>
+        </mxCell>
+        <mxCell id="rogue" value="&lt;table style=&quot;width:100%;border-collapse:collapse;&quot;&gt;&lt;tr&gt;&lt;th style=&quot;border-bottom:1px solid #333;padding:5px;&quot;&gt;Rogue&lt;/th&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=&quot;padding:5px;&quot;&gt;+ startingHealth(): int&lt;br&gt;+ damage(level: int): int&lt;br&gt;{7 + 3 × (level − 1)}&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=middle;spacing=0;strokeWidth=2;fontSize=14;" vertex="1" parent="1">
+          <mxGeometry x="1250" y="1240" width="300" height="190" as="geometry"/>
+        </mxCell>
+        <mxCell id="game-room" value="" style="startArrow=diamond;startFill=1;endArrow=open;endFill=0;html=1;strokeWidth=1.5;" edge="1" parent="1" source="game" target="room">
+          <mxGeometry relative="1" as="geometry"><Array as="points"><mxPoint x="610" y="320"/></Array></mxGeometry>
+        </mxCell>
+        <mxCell id="game-character" value="" style="startArrow=diamond;startFill=1;endArrow=open;endFill=0;html=1;strokeWidth=1.5;" edge="1" parent="1" source="game" target="character">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="room-monster" value="" style="startArrow=diamond;startFill=1;endArrow=open;endFill=0;html=1;strokeWidth=1.5;" edge="1" parent="1" source="room" target="monster">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="character-room" value="" style="endArrow=open;endFill=0;html=1;strokeWidth=1.5;" edge="1" parent="1" source="character" target="room">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="character-monster" value="" style="endArrow=open;endFill=0;html=1;strokeWidth=1.5;" edge="1" parent="1" source="monster" target="character">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="character-inventory" value="" style="startArrow=diamond;startFill=1;endArrow=open;endFill=0;html=1;strokeWidth=1.5;" edge="1" parent="1" source="character" target="inventory">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="character-profession" value="" style="startArrow=diamond;startFill=1;endArrow=open;endFill=0;html=1;strokeWidth=1.5;" edge="1" parent="1" source="character" target="profession">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="room-item" value="" style="endArrow=open;endFill=0;html=1;strokeWidth=1.5;" edge="1" parent="1" source="room" target="item">
+          <mxGeometry relative="1" as="geometry"><Array as="points"><mxPoint x="40" y="520"/><mxPoint x="40" y="25"/><mxPoint x="1740" y="25"/><mxPoint x="1740" y="830"/></Array></mxGeometry>
+        </mxCell>
+        <mxCell id="inventory-item" value="" style="endArrow=open;endFill=0;html=1;strokeWidth=1.5;" edge="1" parent="1" source="inventory" target="item">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="warrior-profession" value="" style="endArrow=block;endFill=0;html=1;strokeWidth=1.5;" edge="1" parent="1" source="warrior" target="profession">
+          <mxGeometry relative="1" as="geometry"><Array as="points"><mxPoint x="400" y="1170"/><mxPoint x="900" y="1170"/></Array></mxGeometry>
+        </mxCell>
+        <mxCell id="mage-profession" value="" style="endArrow=block;endFill=0;html=1;strokeWidth=1.5;" edge="1" parent="1" source="mage" target="profession">
+          <mxGeometry relative="1" as="geometry"><Array as="points"><mxPoint x="900" y="1170"/></Array></mxGeometry>
+        </mxCell>
+        <mxCell id="rogue-profession" value="" style="endArrow=block;endFill=0;html=1;strokeWidth=1.5;" edge="1" parent="1" source="rogue" target="profession">
+          <mxGeometry relative="1" as="geometry"><Array as="points"><mxPoint x="1400" y="1170"/><mxPoint x="900" y="1170"/></Array></mxGeometry>
+        </mxCell>
+        <mxCell id="mult-game-room" value="1..*" style="text;html=1;align=center;verticalAlign=middle;resizable=0;points=[];autosize=1;fontSize=13;" vertex="1" parent="1"><mxGeometry x="435" y="330" width="42" height="24" as="geometry"/></mxCell>
+        <mxCell id="mult-room-game" value="1" style="text;html=1;align=center;verticalAlign=middle;resizable=0;points=[];autosize=1;fontSize=13;" vertex="1" parent="1"><mxGeometry x="715" y="180" width="24" height="24" as="geometry"/></mxCell>
+        <mxCell id="mult-game-character-game" value="1" style="text;html=1;align=center;verticalAlign=middle;resizable=0;points=[];autosize=1;fontSize=13;" vertex="1" parent="1"><mxGeometry x="910" y="285" width="24" height="24" as="geometry"/></mxCell>
+        <mxCell id="mult-game-character-character" value="0..1" style="text;html=1;align=center;verticalAlign=middle;resizable=0;points=[];autosize=1;fontSize=13;" vertex="1" parent="1"><mxGeometry x="910" y="365" width="42" height="24" as="geometry"/></mxCell>
+        <mxCell id="mult-room-monster-room" value="1" style="text;html=1;align=center;verticalAlign=middle;resizable=0;points=[];autosize=1;fontSize=13;" vertex="1" parent="1"><mxGeometry x="260" y="625" width="24" height="24" as="geometry"/></mxCell>
+        <mxCell id="mult-room-monster-monster" value="0..*" style="text;html=1;align=center;verticalAlign=middle;resizable=0;points=[];autosize=1;fontSize=13;" vertex="1" parent="1"><mxGeometry x="260" y="710" width="42" height="24" as="geometry"/></mxCell>
+        <mxCell id="mult-character-room-room" value="1" style="text;html=1;align=center;verticalAlign=middle;resizable=0;points=[];autosize=1;fontSize=13;" vertex="1" parent="1"><mxGeometry x="425" y="525" width="24" height="24" as="geometry"/></mxCell>
+        <mxCell id="mult-character-room-character" value="0..1" style="text;html=1;align=center;verticalAlign=middle;resizable=0;points=[];autosize=1;fontSize=13;" vertex="1" parent="1"><mxGeometry x="625" y="525" width="42" height="24" as="geometry"/></mxCell>
+        <mxCell id="mult-monster-character-monster" value="0..*" style="text;html=1;align=center;verticalAlign=middle;resizable=0;points=[];autosize=1;fontSize=13;" vertex="1" parent="1"><mxGeometry x="445" y="760" width="42" height="24" as="geometry"/></mxCell>
+        <mxCell id="mult-monster-character-character" value="0..1" style="text;html=1;align=center;verticalAlign=middle;resizable=0;points=[];autosize=1;fontSize=13;" vertex="1" parent="1"><mxGeometry x="635" y="680" width="42" height="24" as="geometry"/></mxCell>
+        <mxCell id="mult-character-inventory-character" value="1" style="text;html=1;align=center;verticalAlign=middle;resizable=0;points=[];autosize=1;fontSize=13;" vertex="1" parent="1"><mxGeometry x="1092" y="505" width="24" height="24" as="geometry"/></mxCell>
+        <mxCell id="mult-character-inventory-inventory" value="1" style="text;html=1;align=center;verticalAlign=middle;resizable=0;points=[];autosize=1;fontSize=13;" vertex="1" parent="1"><mxGeometry x="1290" y="505" width="24" height="24" as="geometry"/></mxCell>
+        <mxCell id="mult-character-profession-character" value="1" style="text;html=1;align=center;verticalAlign=middle;resizable=0;points=[];autosize=1;fontSize=13;" vertex="1" parent="1"><mxGeometry x="865" y="730" width="24" height="24" as="geometry"/></mxCell>
+        <mxCell id="mult-character-profession-profession" value="1" style="text;html=1;align=center;verticalAlign=middle;resizable=0;points=[];autosize=1;fontSize=13;" vertex="1" parent="1"><mxGeometry x="910" y="815" width="24" height="24" as="geometry"/></mxCell>
+        <mxCell id="mult-room-item-room" value="0..1" style="text;html=1;align=center;verticalAlign=middle;resizable=0;points=[];autosize=1;fontSize=13;" vertex="1" parent="1"><mxGeometry x="38" y="485" width="42" height="24" as="geometry"/></mxCell>
+        <mxCell id="mult-room-item-item" value="0..*" style="text;html=1;align=center;verticalAlign=middle;resizable=0;points=[];autosize=1;fontSize=13;" vertex="1" parent="1"><mxGeometry x="1688" y="800" width="42" height="24" as="geometry"/></mxCell>
+        <mxCell id="mult-inventory-item-inventory" value="0..1" style="text;html=1;align=center;verticalAlign=middle;resizable=0;points=[];autosize=1;fontSize=13;" vertex="1" parent="1"><mxGeometry x="1505" y="600" width="42" height="24" as="geometry"/></mxCell>
+        <mxCell id="mult-inventory-item-item" value="0..*" style="text;html=1;align=center;verticalAlign=middle;resizable=0;points=[];autosize=1;fontSize=13;" vertex="1" parent="1"><mxGeometry x="1505" y="700" width="42" height="24" as="geometry"/></mxCell>
+        <mxCell id="rationale" value="&lt;b&gt;Время жизни объектов&lt;/b&gt;&lt;br&gt;Game владеет комнатами и персонажем; Character — инвентарём и профессией; Room — монстрами. Текущая комната меняется при переходе, поэтому связь Character–Room является обычной ассоциацией." style="shape=note;whiteSpace=wrap;html=1;size=18;align=left;verticalAlign=middle;fontSize=13;" vertex="1" parent="1">
+          <mxGeometry x="80" y="1020" width="540" height="120" as="geometry"/>
+        </mxCell>
+        <mxCell id="constraints" value="&lt;b&gt;Ограничения&lt;/b&gt;&lt;br&gt;{0 ≤ Character.hp ≤ Character.maxHp}&lt;br&gt;{Character.experience ≥ 0}&lt;br&gt;{Item хранится в Room или Inventory, но не одновременно}&lt;br&gt;{Атаковать может только живой Monster}" style="shape=note;whiteSpace=wrap;html=1;size=18;align=left;verticalAlign=middle;fontSize=13;" vertex="1" parent="1">
+          <mxGeometry x="1240" y="990" width="470" height="150" as="geometry"/>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

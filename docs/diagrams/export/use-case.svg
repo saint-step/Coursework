@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="650" viewBox="0 0 1120 650">
+  <defs>
+    <marker id="open-arrow" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto">
+      <path d="M1,1 L10,6 L1,11" fill="none" stroke="#333" stroke-width="1.5"/>
+    </marker>
+    <style>
+      text { font-family: Arial, sans-serif; fill: #222; }
+      .association { fill: none; stroke: #333; stroke-width: 1.5; }
+      .case { fill: #fff; stroke: #333; stroke-width: 2; }
+    </style>
+  </defs>
+  <rect x="300" y="45" width="770" height="530" fill="none" stroke="#222" stroke-width="2"/>
+  <text x="312" y="72" font-size="18" font-weight="bold">Консольная ролевая игра «Подземелье»</text>
+  <g stroke="#222" stroke-width="2" fill="none">
+    <circle cx="165" cy="304" r="13"/>
+    <path d="M165 317 V365 M140 339 H190 M165 365 L145 394 M165 365 L185 394"/>
+  </g>
+  <text x="165" y="423" text-anchor="middle" font-size="16">Игрок</text>
+  <g class="association">
+    <path d="M190 345 L490 111"/>
+    <path d="M190 345 L490 196"/>
+    <path d="M190 345 L490 281"/>
+    <path d="M190 345 L490 366"/>
+    <path d="M190 345 L490 451"/>
+    <path d="M190 345 L490 536"/>
+  </g>
+  <g>
+    <ellipse class="case" cx="640" cy="111" rx="150" ry="31"/>
+    <text x="640" y="117" text-anchor="middle" font-size="16">Создать персонажа</text>
+    <ellipse class="case" cx="640" cy="196" rx="150" ry="31"/>
+    <text x="640" y="202" text-anchor="middle" font-size="16">Осмотреть комнату</text>
+    <ellipse class="case" cx="640" cy="281" rx="150" ry="31"/>
+    <text x="640" y="287" text-anchor="middle" font-size="16">Победить монстра</text>
+    <ellipse class="case" cx="640" cy="366" rx="150" ry="31"/>
+    <text x="640" y="372" text-anchor="middle" font-size="15">Восстановить здоровье зельем</text>
+    <ellipse class="case" cx="640" cy="451" rx="150" ry="31"/>
+    <text x="640" y="457" text-anchor="middle" font-size="16">Забрать добычу</text>
+    <ellipse class="case" cx="640" cy="536" rx="150" ry="31"/>
+    <text x="640" y="542" text-anchor="middle" font-size="15">Перейти в следующую комнату</text>
+  </g>
+  <path d="M790 366 V312" fill="none" stroke="#333" stroke-width="1.5" stroke-dasharray="8 4" marker-end="url(#open-arrow)"/>
+  <text x="807" y="336" font-size="13">&lt;&lt;extend&gt;&gt;</text>
+  <text x="807" y="353" font-size="13">[игрок выбрал зелье]</text>
+  <path d="M300 590 H1070 V638 H300 Z" fill="#fff" stroke="#666" stroke-width="1"/>
+  <path d="M300 590 L318 590 L300 608 Z" fill="#eee" stroke="#666" stroke-width="1"/>
+  <text x="326" y="609" font-size="13">Единственный внешний актёр — игрок: поведение монстров управляется самой игрой;</text>
+  <text x="326" y="627" font-size="13">внешние сервисы и сетевой режим не предусмотрены.</text>
+</svg>

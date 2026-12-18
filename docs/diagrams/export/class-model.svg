@@ -1,0 +1,164 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1800" height="1580" viewBox="0 0 1800 1580">
+  <defs>
+    <marker id="open-arrow" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto">
+      <path d="M1,1 L10,6 L1,11" fill="none" stroke="#333" stroke-width="1.5"/>
+    </marker>
+    <marker id="diamond" markerWidth="16" markerHeight="14" refX="1" refY="7" orient="auto">
+      <path d="M1,7 L8,1 L15,7 L8,13 Z" fill="#333" stroke="#333" stroke-width="1"/>
+    </marker>
+    <marker id="hollow-triangle" markerWidth="16" markerHeight="16" refX="15" refY="8" orient="auto">
+      <path d="M1,1 L15,8 L1,15 Z" fill="#fff" stroke="#333" stroke-width="1.5"/>
+    </marker>
+    <style>
+      text { font-family: Arial, sans-serif; fill: #222; font-size: 15px; }
+      .edge { fill: none; stroke: #333; stroke-width: 1.6; }
+      .class rect { fill: #fff; stroke: #222; stroke-width: 2; }
+      .class line { stroke: #222; stroke-width: 1.4; }
+      .name { font-weight: bold; font-size: 18px; }
+      .abstract { font-style: italic; }
+      .member { font-size: 14px; }
+      .multiplicity { font-size: 13px; }
+    </style>
+  </defs>
+  <g class="edge">
+    <path d="M740 165 L610 320 L420 470" marker-start="url(#diamond)" marker-end="url(#open-arrow)"/>
+    <path d="M900 290 L900 390" marker-start="url(#diamond)" marker-end="url(#open-arrow)"/>
+    <path d="M250 630 L250 740" marker-start="url(#diamond)" marker-end="url(#open-arrow)"/>
+    <path d="M680 530 L420 530" marker-end="url(#open-arrow)"/>
+    <path d="M450 780 L680 660" marker-end="url(#open-arrow)"/>
+    <path d="M1090 520 L1320 520" marker-start="url(#diamond)" marker-end="url(#open-arrow)"/>
+    <path d="M885 730 L900 840" marker-start="url(#diamond)" marker-end="url(#open-arrow)"/>
+    <path d="M80 520 L40 520 L40 25 L1740 25 L1740 830 L1680 830" marker-end="url(#open-arrow)"/>
+    <path d="M1500 600 L1500 720" marker-end="url(#open-arrow)"/>
+    <path d="M400 1240 L400 1170 L900 1170 L900 980" marker-end="url(#hollow-triangle)"/>
+    <path d="M900 1240 L900 980" marker-end="url(#hollow-triangle)"/>
+    <path d="M1400 1240 L1400 1170 L900 1170 L900 980" marker-end="url(#hollow-triangle)"/>
+  </g>
+  <g class="multiplicity">
+    <rect x="428" y="323" width="48" height="22" fill="#fff"/><text x="452" y="339" text-anchor="middle">1..*</text>
+    <rect x="713" y="170" width="24" height="22" fill="#fff"/><text x="725" y="186" text-anchor="middle">1</text>
+    <rect x="910" y="292" width="24" height="22" fill="#fff"/><text x="922" y="308" text-anchor="middle">1</text>
+    <rect x="910" y="365" width="42" height="22" fill="#fff"/><text x="931" y="381" text-anchor="middle">0..1</text>
+    <rect x="260" y="625" width="24" height="22" fill="#fff"/><text x="272" y="641" text-anchor="middle">1</text>
+    <rect x="260" y="710" width="42" height="22" fill="#fff"/><text x="281" y="726" text-anchor="middle">0..*</text>
+    <rect x="425" y="515" width="24" height="22" fill="#fff"/><text x="437" y="531" text-anchor="middle">1</text>
+    <rect x="625" y="515" width="42" height="22" fill="#fff"/><text x="646" y="531" text-anchor="middle">0..1</text>
+    <rect x="445" y="760" width="42" height="22" fill="#fff"/><text x="466" y="776" text-anchor="middle">0..*</text>
+    <rect x="635" y="680" width="42" height="22" fill="#fff"/><text x="656" y="696" text-anchor="middle">0..1</text>
+    <rect x="1090" y="505" width="24" height="22" fill="#fff"/><text x="1102" y="521" text-anchor="middle">1</text>
+    <rect x="1290" y="505" width="24" height="22" fill="#fff"/><text x="1302" y="521" text-anchor="middle">1</text>
+    <rect x="865" y="730" width="24" height="22" fill="#fff"/><text x="877" y="746" text-anchor="middle">1</text>
+    <rect x="910" y="815" width="24" height="22" fill="#fff"/><text x="922" y="831" text-anchor="middle">1</text>
+    <rect x="38" y="485" width="42" height="22" fill="#fff"/><text x="59" y="501" text-anchor="middle">0..1</text>
+    <rect x="1688" y="800" width="42" height="22" fill="#fff"/><text x="1709" y="816" text-anchor="middle">0..*</text>
+    <rect x="1505" y="600" width="42" height="22" fill="#fff"/><text x="1526" y="616" text-anchor="middle">0..1</text>
+    <rect x="1505" y="700" width="42" height="22" fill="#fff"/><text x="1526" y="716" text-anchor="middle">0..*</text>
+  </g>
+  <g class="class">
+    <rect x="740" y="40" width="320" height="250"/>
+    <line x1="740" y1="76" x2="1060" y2="76"/><line x1="740" y1="164" x2="1060" y2="164"/>
+    <text class="name" x="900" y="65" text-anchor="middle">Game</text>
+    <text class="member" x="752" y="98">- rooms: List&lt;Room&gt; {ordered}</text>
+    <text class="member" x="752" y="118">- hero: Character</text>
+    <text class="member" x="752" y="138">- currentRoomIndex: int</text>
+    <text class="member" x="752" y="158">- combatActive: boolean</text>
+    <text class="member" x="752" y="187">+ inspectRoom(): void</text>
+    <text class="member" x="752" y="207">+ attack(): void</text>
+    <text class="member" x="752" y="227">+ drinkPotion(item: Item): boolean</text>
+    <text class="member" x="752" y="247">+ counterattack(): void</text>
+    <text class="member" x="752" y="267">+ moveNext(): boolean</text>
+
+    <rect x="80" y="420" width="340" height="210"/>
+    <line x1="80" y1="456" x2="420" y2="456"/><line x1="80" y1="498" x2="420" y2="498"/>
+    <text class="name" x="250" y="445" text-anchor="middle">Room</text>
+    <text class="member" x="92" y="482">- name: String</text>
+    <text class="member" x="92" y="522">+ describe(): String</text>
+    <text class="member" x="92" y="542">+ findAliveMonster(): Monster</text>
+    <text class="member" x="92" y="562">+ isCleared(): boolean</text>
+    <text class="member" x="92" y="582">+ takeItem(item: Item): boolean</text>
+
+    <rect x="80" y="740" width="370" height="250"/>
+    <line x1="80" y1="776" x2="450" y2="776"/><line x1="80" y1="866" x2="450" y2="866"/>
+    <text class="name" x="265" y="765" text-anchor="middle">Monster</text>
+    <text class="member" x="92" y="800">- name: String</text>
+    <text class="member" x="92" y="820">- hp: int</text>
+    <text class="member" x="92" y="840">- damage: int</text>
+    <text class="member" x="92" y="860">- experienceReward: int</text>
+    <text class="member" x="92" y="890">+ takeDamage(amount: int): void</text>
+    <text class="member" x="92" y="910">+ attack(target: Character): void</text>
+    <text class="member" x="92" y="930">+ isAlive(): boolean</text>
+    <text class="member" x="92" y="950">+ reward(target: Character): void</text>
+
+    <rect x="680" y="390" width="410" height="340"/>
+    <line x1="680" y1="426" x2="1090" y2="426"/><line x1="680" y1="536" x2="1090" y2="536"/>
+    <text class="name" x="885" y="415" text-anchor="middle">Character</text>
+    <text class="member" x="692" y="450">- name: String</text>
+    <text class="member" x="692" y="470">- hp: int</text>
+    <text class="member" x="692" y="490">- maxHp: int</text>
+    <text class="member" x="692" y="510">- level: int</text>
+    <text class="member" x="692" y="530">- experience: int</text>
+    <text class="member" x="692" y="560">+ attack(target: Monster): void</text>
+    <text class="member" x="692" y="580">+ takeDamage(amount: int): void</text>
+    <text class="member" x="692" y="600">+ heal(amount: int): boolean</text>
+    <text class="member" x="692" y="620">+ gainExperience(amount: int): void</text>
+    <text class="member" x="692" y="640">+ isAlive(): boolean</text>
+
+    <rect x="740" y="840" width="320" height="140"/>
+    <line x1="740" y1="876" x2="1060" y2="876"/>
+    <text class="name abstract" x="900" y="865" text-anchor="middle">Profession</text>
+    <text class="member abstract" x="752" y="904">+ startingHealth(): int</text>
+    <text class="member abstract" x="752" y="926">+ damage(level: int): int</text>
+
+    <rect x="1320" y="390" width="360" height="210"/>
+    <line x1="1320" y1="426" x2="1680" y2="426"/><line x1="1320" y1="462" x2="1680" y2="462"/>
+    <text class="name" x="1500" y="415" text-anchor="middle">Inventory</text>
+    <text class="member" x="1332" y="450">+ contains(item: Item): boolean</text>
+    <text class="member" x="1332" y="486">+ add(item: Item): void</text>
+    <text class="member" x="1332" y="506">+ remove(item: Item): boolean</text>
+
+    <rect x="1320" y="720" width="360" height="240"/>
+    <line x1="1320" y1="756" x2="1680" y2="756"/><line x1="1320" y1="846" x2="1680" y2="846"/>
+    <text class="name" x="1500" y="745" text-anchor="middle">Item</text>
+    <text class="member" x="1332" y="780">- name: String</text>
+    <text class="member" x="1332" y="800">- type: ItemType</text>
+    <text class="member" x="1332" y="820">- damage: int</text>
+    <text class="member" x="1332" y="840">- healAmount: int</text>
+    <text class="member" x="1332" y="875">+ use(target: Character): boolean</text>
+
+    <rect x="250" y="1240" width="300" height="190"/>
+    <line x1="250" y1="1276" x2="550" y2="1276"/>
+    <text class="name" x="400" y="1265" text-anchor="middle">Warrior</text>
+    <text class="member" x="262" y="1304">+ startingHealth(): int</text>
+    <text class="member" x="262" y="1326">+ damage(level: int): int</text>
+    <text class="member" x="262" y="1350">{8 + 2 × (level − 1)}</text>
+
+    <rect x="750" y="1240" width="300" height="190"/>
+    <line x1="750" y1="1276" x2="1050" y2="1276"/>
+    <text class="name" x="900" y="1265" text-anchor="middle">Mage</text>
+    <text class="member" x="762" y="1304">+ startingHealth(): int</text>
+    <text class="member" x="762" y="1326">+ damage(level: int): int</text>
+    <text class="member" x="762" y="1350">{6 + 4 × (level − 1)}</text>
+
+    <rect x="1250" y="1240" width="300" height="190"/>
+    <line x1="1250" y1="1276" x2="1550" y2="1276"/>
+    <text class="name" x="1400" y="1265" text-anchor="middle">Rogue</text>
+    <text class="member" x="1262" y="1304">+ startingHealth(): int</text>
+    <text class="member" x="1262" y="1326">+ damage(level: int): int</text>
+    <text class="member" x="1262" y="1350">{7 + 3 × (level − 1)}</text>
+  </g>
+  <g>
+    <path d="M80 1020 H620 V1140 H80 Z" fill="#fff" stroke="#666"/>
+    <path d="M80 1020 H98 L80 1038 Z" fill="#eee" stroke="#666"/>
+    <text x="105" y="1045" font-size="14" font-weight="bold">Время жизни объектов</text>
+    <text x="105" y="1067" font-size="13">Game владеет комнатами и персонажем; Character — инвентарём</text>
+    <text x="105" y="1087" font-size="13">и профессией; Room — монстрами. Текущая комната меняется,</text>
+    <text x="105" y="1107" font-size="13">поэтому связь Character–Room является обычной ассоциацией.</text>
+    <path d="M1240 990 H1710 V1140 H1240 Z" fill="#fff" stroke="#666"/>
+    <path d="M1240 990 H1258 L1240 1008 Z" fill="#eee" stroke="#666"/>
+    <text x="1265" y="1015" font-size="14" font-weight="bold">Ограничения предметной области</text>
+    <text x="1265" y="1037" font-size="13">{0 ≤ Character.hp ≤ Character.maxHp}</text>
+    <text x="1265" y="1057" font-size="13">{Character.experience ≥ 0}</text>
+    <text x="1265" y="1077" font-size="13">{Item находится в Room или Inventory, не одновременно}</text>
+    <text x="1265" y="1097" font-size="13">{Атаковать может только живой Monster}</text>
+  </g>
+</svg>
