@@ -35,3 +35,7 @@
   javac -sourcepath java\src -d java\out java\src\Main.java
   java -cp java\out Main
   ```
+
+**UML-диаграммы**:
+- Исходники draw.io находятся в `docs/diagrams/src/`, экспорты SVG — в `docs/diagrams/export/`.
+- Диаграммы сохранены как вложенные изображения для точного совпадения с отчётом; их элементы нельзя редактировать по отдельности.
