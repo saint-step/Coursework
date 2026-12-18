@@ -2,7 +2,8 @@ public final class Mage extends BaseCharacter implements SpecialAction {
     private final int magicPower;
 
     public Mage() {
-        this("Безымянный", 100, 20);
+        this("Безымянный", GameConstants.DEFAULT_HEALTH,
+                GameConstants.DEFAULT_MAGIC);
     }
 
     public Mage(String name, int health, int magicPower) {

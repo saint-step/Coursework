@@ -1,10 +1,57 @@
 import java.util.Collections;
 
 public class Main {
+<<<<<<< Updated upstream
     public static void main(String[] args) {
         Item sword = new Item("Стальной меч", Item.Type.WEAPON, 15, 0);
         Item potion = new Item("Зелье лечения", Item.Type.POTION, 0, 20);
         Item[] items = { sword, potion };
+=======
+    private static final int HERO_HEALTH = 80;
+    private static final int HERO_STRENGTH = 15;
+    private static final int MAGE_HEALTH = 75;
+    private static final int MAGE_MAGIC_POWER = 25;
+    private static final int SWORD_DAMAGE = 15;
+    private static final int POTION_HEAL = 20;
+
+    private static void useSpecialAction(SpecialAction action) {
+        action.useSpecialAction();
+    }
+
+    private static void tryUseSpecialAction(BaseCharacter character) {
+        if (character instanceof SpecialAction) {
+            useSpecialAction((SpecialAction) character);
+        } else {
+            System.out.println(character.getName() + " не умеет выполнять особое действие");
+        }
+    }
+
+    private static void tryAttack(CombatSystem combat, BaseCharacter character, Item weapon) {
+        try {
+            combat.attack(character, weapon);
+        } catch (GameRuleException error) {
+            System.out.println("Нарушено правило: " + error.getMessage());
+        } finally {
+            System.out.println("Попытка атаки завершена");
+        }
+    }
+
+    private static void tryHeal(BaseCharacter character, Item potion) {
+        try {
+            character.heal(potion);
+        } catch (GameRuleException error) {
+            System.out.println("Нарушено правило: " + error.getMessage());
+        }
+    }
+
+    public static void main(String[] args) {
+        Warrior hero = new Warrior("Сир Степан", HERO_HEALTH, HERO_STRENGTH);
+        Mage mage = new Mage("Гендальф", MAGE_HEALTH, MAGE_MAGIC_POWER);
+        Item sword = new Item("Стальной меч", Item.Type.WEAPON,
+                SWORD_DAMAGE, GameConstants.NO_HEAL);
+        Item potion = new Item("Зелье лечения", Item.Type.POTION,
+                GameConstants.NO_DAMAGE, POTION_HEAL);
+>>>>>>> Stashed changes
 
         System.out.println("Перегрузка поиска:");
         System.out.println("По названию: " + ItemSearch.find(items, "Стальной меч"));
