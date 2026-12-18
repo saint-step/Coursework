@@ -11,7 +11,7 @@ namespace dnd {
         ++m_createdCount;
     }
 
-    Item::Item() : m_name("Empty"), m_type(Type::eWeapon), m_damage(0), m_heal(0)
+    Item::Item() : m_name("Empty"), m_type(Type::eWeapon), m_damage(NO_DAMAGE), m_heal(NO_HEAL)
     {
     }
 

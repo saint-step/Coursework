@@ -1,5 +1,6 @@
 #include "inventory.hpp"
 #include "character.hpp"
+#include "game_constants.hpp"
 #include "game_exception.hpp"
 
 #include <iostream>
@@ -9,9 +10,9 @@ namespace dnd
 {
 
 Inventory::Inventory()
-    : m_items{ std::make_unique<Item[]>(5) }
+    : m_items{ std::make_unique<Item[]>(INVENTORY_SIZE) }
     , m_count{ 0 }
-    , m_capacity{ 5 }
+    , m_capacity{ INVENTORY_SIZE }
 {
 }
 

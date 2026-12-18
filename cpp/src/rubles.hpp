@@ -8,6 +8,9 @@
 namespace dnd
 {
 
+inline constexpr long long KOPECKS_PER_RUBLE{ 100 };
+inline constexpr int KOPECKS_WIDTH{ 2 };
+
 class Rubles
 {
 private:
@@ -17,7 +20,7 @@ public:
     Rubles() = default;
 
     explicit Rubles(long long rubles, int kopecks = 0)
-        : m_kopecks{ rubles * 100 + kopecks }
+        : m_kopecks{ rubles * KOPECKS_PER_RUBLE + kopecks }
     {
     }
 
@@ -54,9 +57,10 @@ public:
 
     friend std::ostream& operator<<(std::ostream& out, Rubles money)
     {
-        const long long kopecks = money.m_kopecks % 100;
-        return out << money.m_kopecks / 100 << ','
-                   << std::setw(2) << std::setfill('0') << (kopecks < 0 ? -kopecks : kopecks)
+        const long long kopecks = money.m_kopecks % KOPECKS_PER_RUBLE;
+        return out << money.m_kopecks / KOPECKS_PER_RUBLE << ','
+                   << std::setw(KOPECKS_WIDTH) << std::setfill('0')
+                   << (kopecks < 0 ? -kopecks : kopecks)
                    << std::setfill(' ') << " руб.";
     }
 };

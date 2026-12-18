@@ -1,6 +1,7 @@
 #include "character.hpp"
 
 #include "game_exception.hpp"
+#include "game_constants.hpp"
 
 #include <iostream>
 #include <utility>
@@ -10,8 +11,8 @@ namespace dnd
 
 BaseCharacter::BaseCharacter()
     : m_name{ "Безымянный" }
-    , m_health{ 100 }
-    , m_maxHealth{ 100 }
+    , m_health{ DEFAULT_HEALTH }
+    , m_maxHealth{ DEFAULT_HEALTH }
     , m_inventory{ std::make_shared<Inventory>() }
 {
     std::cout << "Конструктор BaseCharacter\n";
@@ -159,7 +160,7 @@ std::ostream& operator<<(std::ostream& out, const BaseCharacter& character)
 
 Warrior::Warrior()
     : BaseCharacter()
-    , m_strength{ 15 }
+    , m_strength{ DEFAULT_STRENGTH }
 {
     std::cout << "Конструктор Warrior\n";
 }
@@ -219,7 +220,7 @@ std::unique_ptr<BaseCharacter> Warrior::Clone() const
 
 Mage::Mage()
     : BaseCharacter()
-    , m_magicPower{ 20 }
+    , m_magicPower{ DEFAULT_MAGIC }
 {
     std::cout << "Конструктор Mage\n";
 }
