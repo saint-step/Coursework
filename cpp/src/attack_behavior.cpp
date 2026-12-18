@@ -2,6 +2,7 @@
 
 #include "character.hpp"
 #include "game_exception.hpp"
+#include "game_constants.hpp"
 #include "item.hpp"
 
 #include <iostream>
@@ -24,7 +25,7 @@ std::string_view NormalAttackBehavior::GetName() const
 
 int StrongAttackBehavior::CalculateDamage(int attackPower, int weaponDamage) const
 {
-    return (attackPower + weaponDamage) * 2;
+    return (attackPower + weaponDamage) * STRONG_ATTACK_FACTOR;
 }
 
 std::string_view StrongAttackBehavior::GetName() const

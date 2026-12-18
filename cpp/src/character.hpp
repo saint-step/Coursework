@@ -2,6 +2,7 @@
 
 #include "inventory.hpp"
 
+#include <iosfwd>
 #include <memory>
 #include <string>
 #include <string_view>
@@ -92,4 +93,6 @@ public:
     [[nodiscard]] std::unique_ptr<BaseCharacter> Clone() const override;
     void UseSpecialAction() const override;
 };
+
+std::ostream& operator<<(std::ostream& out, const BaseCharacter& character);
 }
