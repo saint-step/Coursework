@@ -1,30 +1,39 @@
 #pragma once
 
-namespace dnd
-{
+#include "game_constants.hpp"
 
-class Character;
+#include <string>
+#include <string_view>
 
-enum class PotionType
-{
-    eSmallHealth,
-    eMediumHealth,
-    eLargeHealth,
-    eStoneSkin,
-    eStrength
-};
+namespace dnd {
 
-class Item
-{
+class Item {
+public:
+    enum class Type {
+        eWeapon,
+        ePotion,
+    };
+
 private:
-    int m_healingAmount;
-    PotionType m_type;
+    static int m_createdCount;
+
+    std::string m_name;
+    Type m_type;
+    int m_damage;
+    int m_heal;
 
 public:
-    Item(PotionType type, int healingAmount);
+    Item(std::string_view name, Type type, int damage = NO_DAMAGE, int heal = NO_HEAL);
 
-    bool Use(Character& target) const;
-    [[nodiscard]] PotionType GetType() const;
+    Item();
+    ~Item() noexcept = default;
+
+    [[nodiscard]] std::string_view GetName() const;
+    [[nodiscard]] int GetDamage() const;
+    [[nodiscard]] int GetHeal() const;
+    [[nodiscard]] Type GetType() const;
+    [[nodiscard]] static int GetCreatedCount();
+
+    void Print() const;
 };
-
 }

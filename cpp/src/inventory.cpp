@@ -1,97 +1,104 @@
 #include "inventory.hpp"
-
 #include "character.hpp"
 #include "game_constants.hpp"
+#include "game_exception.hpp"
+
+#include <iostream>
+#include <utility>
 
 namespace dnd
 {
 
-void Inventory::AddPotion(int healingAmount)
+Inventory::Inventory()
+    : m_items{ std::make_unique<Item[]>(INVENTORY_SIZE) }
+    , m_count{ 0 }
+    , m_capacity{ INVENTORY_SIZE }
 {
-    m_potions.emplace_back(PotionType::eSmallHealth, healingAmount);
 }
 
-void Inventory::AddPotion(PotionType type)
+Inventory::Inventory(const Inventory& other)
+    : m_items{ std::make_unique<Item[]>(other.m_capacity) }
+    , m_count{ other.m_count }
+    , m_capacity{ other.m_capacity }
 {
-    switch (type)
+    for (int i = 0; i < m_count; ++i)
     {
-    case PotionType::eSmallHealth:
-        m_potions.emplace_back(type, POTION_HEAL_AMOUNT);
-        break;
-    case PotionType::eMediumHealth:
-        m_potions.emplace_back(type, MEDIUM_POTION_HEAL_AMOUNT);
-        break;
-    case PotionType::eLargeHealth:
-        m_potions.emplace_back(type, LARGE_POTION_HEAL_AMOUNT);
-        break;
-    case PotionType::eStoneSkin:
-        m_potions.emplace_back(type, 0);
-        break;
-    case PotionType::eStrength:
-        m_potions.emplace_back(type, 0);
-        break;
+        m_items[i] = other.m_items[i];
     }
 }
 
-std::size_t Inventory::FindPotionIndex(PotionType type) const
+Inventory::Inventory(Inventory&& other) noexcept
+    : m_items{ std::move(other.m_items) }
+    , m_count{ other.m_count }
+    , m_capacity{ other.m_capacity }
 {
-    for (std::size_t index = 0; index < m_potions.size(); ++index)
-    {
-        if (m_potions[index].GetType() == type)
-        {
-            return index;
-        }
-    }
-    return m_potions.size();
+    other.m_count = 0;
+    other.m_capacity = 0;
 }
 
-bool Inventory::UsePotion(Character& owner)
+Inventory& Inventory::operator=(const Inventory& other)
 {
-    if (m_potions.empty() || owner.GetHealth() >= owner.GetMaxHealth())
+    if (this == &other)
     {
-        return false;
+        return *this;
     }
 
-    if (!m_potions.front().Use(owner))
+    auto items = std::make_unique<Item[]>(other.m_capacity);
+    for (int i = 0; i < other.m_count; ++i)
     {
-        return false;
+        items[i] = other.m_items[i];
     }
 
-    m_potions.erase(m_potions.begin());
+    m_items = std::move(items);
+    m_count = other.m_count;
+    m_capacity = other.m_capacity;
+    return *this;
+}
+
+Inventory& Inventory::operator=(Inventory&& other) noexcept
+{
+    if (this != &other)
+    {
+        m_items = std::move(other.m_items);
+        m_count = other.m_count;
+        m_capacity = other.m_capacity;
+        other.m_count = 0;
+        other.m_capacity = 0;
+    }
+    return *this;
+}
+
+Inventory::~Inventory() noexcept
+{
+}
+
+bool Inventory::AddItem(const Item& item)
+{
+    if (m_count >= m_capacity)
+    {
+        throw GameRuleException{ "Инвентарь заполнен" };
+    }
+    m_items[m_count] = item;
+    ++m_count;
     return true;
 }
 
-int Inventory::GetPotionCount() const
+void Inventory::ShowItems(const BaseCharacter& owner) const
 {
-    return static_cast<int>(m_potions.size());
+    if (m_count == 0)
+    {
+        std::cout << "Инвентарь персонажа " << owner.GetName() << " пуст.\n";
+        return;
+    }
+    std::cout << "Инвентарь персонажа " << owner.GetName() << ":\n";
+    for (int i = 0; i < m_count; ++i)
+    {
+        m_items[i].Print();
+    }
 }
 
-bool Inventory::UsePotion(Character& owner, PotionType type)
+int Inventory::GetSize() const
 {
-    const std::size_t index = FindPotionIndex(type);
-    if (index == m_potions.size())
-    {
-        return false;
-    }
-    if (!m_potions[index].Use(owner))
-    {
-        return false;
-    }
-    m_potions.erase(m_potions.begin() + static_cast<std::ptrdiff_t>(index));
-    return true;
+    return m_count;
 }
-
-int Inventory::GetPotionCount(PotionType type) const
-{
-    int count = 0;
-    for (const Item& potion : m_potions)
-    {
-        if (potion.GetType() == type)
-        {
-            ++count;
-        }
-    }
-    return count;
-}
-
 }

@@ -1,36 +1,27 @@
 #include "item.hpp"
+#include <iostream>
 
-#include "character.hpp"
+namespace dnd {
 
-namespace dnd
-{
+    int Item::m_createdCount{0};
 
-Item::Item(PotionType type, int healingAmount)
-    : m_healingAmount{ healingAmount }
-    , m_type{ type }
-{
-}
-
-bool Item::Use(Character& target) const
-{
-    switch (m_type)
+    Item::Item(std::string_view name, Type type, int damage, int heal)
+        : m_name(name), m_type(type), m_damage(damage), m_heal(heal)
     {
-    case PotionType::eSmallHealth:
-    case PotionType::eMediumHealth:
-    case PotionType::eLargeHealth:
-        return target.Heal(m_healingAmount + target.GetPotionHealingBonus()) > 0;
-    case PotionType::eStoneSkin:
-        target.ApplyStoneSkin(BUFF_TURNS);
-        return true;
-    case PotionType::eStrength:
-        target.ApplyStrength(BUFF_TURNS);
-        return true;
+        ++m_createdCount;
     }
-    return false;
-}
 
-PotionType Item::GetType() const
-{
-    return m_type;
-}
+    Item::Item() : m_name("Empty"), m_type(Type::eWeapon), m_damage(NO_DAMAGE), m_heal(NO_HEAL)
+    {
+    }
+
+    std::string_view Item::GetName() const {return m_name;}
+    int Item::GetDamage() const {return m_damage;}
+    int Item::GetHeal() const {return m_heal;}
+    Item::Type Item::GetType() const {return m_type;}
+    int Item::GetCreatedCount() {return m_createdCount;}
+
+    void Item::Print() const {
+        std::cout << "Предмет: " << m_name << " (Урон: " << m_damage << ", Лечение: " << m_heal << ")\n";
+    }
 }
