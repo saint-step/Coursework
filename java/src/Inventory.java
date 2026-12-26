@@ -1,44 +1,40 @@
-public class Inventory {
-    private final Item[] items; 
-    private int count;         
-    private final int capacity; 
+import java.util.EnumMap;
+import java.util.Map;
 
-    public Inventory() {
-        this.capacity = GameConstants.INVENTORY_SIZE;
-        this.items = new Item[capacity];
-        this.count = 0;
+final class Inventory
+{
+    private final Map<PotionType, Integer> items = new EnumMap<>(PotionType.class);
+
+    int count()
+    {
+        return items.values().stream().mapToInt(Integer::intValue).sum();
     }
 
-    public Inventory(Inventory other) {
-        this.capacity = other.capacity;
-        this.items = new Item[capacity];
-        this.count = other.count;
-        for (int i = 0; i < count; i++) {
-            this.items[i] = new Item(other.items[i]);
-        }
+    int count(PotionType potion)
+    {
+        return items.getOrDefault(potion, 0);
     }
 
-    public boolean addItem(Item item) {
-        if (count >= capacity) {
-            throw new GameRuleException("Инвентарь заполнен");
+    void add(PotionType potion)
+    {
+        items.merge(potion, 1, Integer::sum);
+    }
+
+    boolean consume(PotionType potion)
+    {
+        Integer count = items.get(potion);
+        if (count == null)
+        {
+            return false;
         }
-        items[count] = item; 
-        count++;             
+        if (count == 1)
+        {
+            items.remove(potion);
+        }
+        else
+        {
+            items.put(potion, count - 1);
+        }
         return true;
-    }
-
-    public void showItems() {
-        if (count == 0) {
-            System.out.println("Инвентарь пуст.");
-            return;
-        }
-        System.out.println("Содержимое:");
-        for (int i = 0; i < count; i++) {
-            items[i].print(); 
-        }
-    }
-
-    public int getSize() {
-        return count;
     }
 }
