@@ -1,28 +1,31 @@
 #pragma once
 
 #include "item.hpp"
-
-#include <array>
-#include <vector>
+#include <memory>
 
 namespace dnd
 {
 
-class Character;
+class BaseCharacter;
 
 class Inventory
 {
 private:
-    std::vector<Item> m_potions;
-    [[nodiscard]] std::size_t FindPotionIndex(PotionType type) const;
+    std::unique_ptr<Item[]> m_items;
+    int m_count;
+    int m_capacity;
 
 public:
-    void AddPotion(int healingAmount);
-    void AddPotion(PotionType type);
-    bool UsePotion(Character& owner);
-    bool UsePotion(Character& owner, PotionType type);
-    [[nodiscard]] int GetPotionCount() const;
-    [[nodiscard]] int GetPotionCount(PotionType type) const;
+    Inventory();
+    Inventory(const Inventory& other);
+    Inventory(Inventory&& other) noexcept;
+    Inventory& operator=(const Inventory& other);
+    Inventory& operator=(Inventory&& other) noexcept;
+    ~Inventory() noexcept;
+
+    bool AddItem(const Item& item);
+    void ShowItems(const BaseCharacter& owner) const;
+    [[nodiscard]] int GetSize() const;
 };
 
-}
+} 
