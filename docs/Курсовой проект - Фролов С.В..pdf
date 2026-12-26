@@ -1,0 +1,7271 @@
+                    Федеральное государственное бюджетное образовательное
+                                    учреждение высшего образования
+
+                      «Алтайский государственный технический университет
+                                             им. И.И. Ползунова»
+
+Факультет (институт) Информационных технологий
+Кафедра Прикладная математика
+
+Отчет защищен с оценкой ____________
+
+                                                                           Д.С. Рахманин
+
+(подпись преподавателя)                                            (инициалы, фамилия)
+
+                                                                   «____» ______________ 2026 г.
+
+                                                 Отчет
+                                      по курсовому проекту
+Проектирование и разработка текстовой пошаговой RPG-игры в сеттинге фэнтези
+                                (общая формулировка задания)
+            по дисциплине Объектно-ориентированное программирование
+                                   (наименование дисциплины)
+                     __________ КП 09.03.04.18.000 ПЗ____________
+                                    (обозначение документа)
+
+Студент группы ПИ-53                                               С. В. Фролов
+                                                                               (инициалы, фамилия)
+Преподаватель ст. преподаватель
+                                       (должность, ученое звание)  Д.С. Рахманин
+                                                  Барнаул 2026                 (инициалы, фамилия)
+                          З А Д А Н И Е
+
+на курсовой проект по дисциплине «Объектно-ориентированное программирование»
+
+         студенту группы ПИ-53 Фролову Степану Викторовичу
+
+Тема курсового проекта: «Проектирование и разработка текстовой пошаговой RPG-игры в
+
+                          сеттинге фэнтези»
+
+Календарный план работы:
+
+№ этапа                    Содержание этапа            Недели семестра
+1        Получение задания                          1
+2        Постановка задачи. Работа с документацией  2
+3        Проектирование программы                   3–5
+4        Реализация программы                       6–12
+5        Оформление пояснительной записки           13–14
+6        Защита курсового проекта                   15–16
+
+Преподаватель ст. преподаватель       Д.С. Рахманин
+(должность, ученое звание) (подпись)  (инициалы, фамилия)
+
+Дата выдачи задания «_12_» ___сентября__ 2026 г.
+
+Задание принял к исполнению __________________ С.В. Фролов
+
+                          (подпись)               (инициалы, фамилия)
+                                         Содержание
+Введение ........................................................................................................................4
+1 Анализ предметной области.......................................................................................5
+
+    1.1 Обзор предметной области ................................................................................5
+    1.2 Задачи, решаемые в рамках КП.........................................................................5
+2 Состав и структура системы ......................................................................................6
+    2.1 Состав системы ..................................................................................................6
+    2.2 Общее описание функционирования системы .................................................6
+    2.3 Основные классы системы ................................................................................6
+    2.4 Диаграмма классов.............................................................................................7
+    2.5 Используемые паттерны и их назначение в системе ........................................7
+3 Реализация прототипа системы..................................................................................9
+    3.1 Принципы реализации .......................................................................................9
+    3.2 Описание пользовательского интерфейса.........................................................9
+    3.3 Пример работы...................................................................................................9
+Заключение .................................................................................................................. 11
+Список использованных источников..........................................................................12
+Приложение А. Код программы.................................................................................. 13
+Введение
+        Текстовая пошаговая RPG моделирует прохождение героем случайного
+
+подземелья. Игрок выбирает класс персонажа и сложность, исследует комнаты, сражается
+с монстрами, получает награды и пытается победить финального босса.
+
+        Цель курсового проекта — разработать консольную игру о прохождении
+подземелья и реализовать её на языках C++ и Java.
+
+        Для достижения цели необходимо выполнить следующие задачи:
+Изучить предметную область и определить основные игровые сущности.
+Спроектировать классы персонажа, монстра, комнаты и подземелья.
+Реализовать генерацию карты, исследование комнат и пошаговый бой.
+Добавить развитие персонажа, навыки, предметы и магазин.
+Реализовать игровой интерфейс на C++ и Java.
+Проверить сборку и основные пользовательские сценарии.
+
+        В проекте применяются принципы объектно-ориентированного программирования,
+изученные в лабораторных работах: абстракция, инкапсуляция, наследование,
+полиморфизм, композиция и использование стандартных контейнеров.
+1 Анализ предметной области
+
+1.1 Обзор предметной области
+
+Игровое подземелье состоит из комнат, соединённых проходами. Карта создаётся в
+
+начале прохождения, однако игрок видит её постепенно. После осмотра комнаты
+
+отображаются доступные направления и ближайшие неизвестные комнаты. Начальная
+
+комната безопасна; последняя комната содержит финального босса.
+
+При первом посещении обычной комнаты может появиться противник. Сражение
+
+проходит пошагово: герой выбирает атаку или использует зелье, затем живой противник
+
+выполняет ответное действие. После победы над обычным противником начисляются
+
+опыт и монеты; возможна награда в виде зелья.
+
+Сложность влияет на размер подземелья, вероятность появления монстров,
+
+стартовый запас зелий и характеристики врагов.
+
+Таблица 1 - Основные сущности предметной области
+
+Сущность                                        Описание
+
+Подземелье  Содержит комнаты, связи между ними и текущую позицию
+            героя.
+
+Комната     Хранит выходы, состояние исследования, магазин и монстра.
+
+Персонаж    Имеет класс, здоровье, урон, навыки, опыт, монеты и инвентарь.
+
+Монстр      Противник с характеристиками, типом и наградой за победу.
+
+Зелье       Предмет для лечения или временного изменения боевых
+            параметров.
+
+Магазин     Позволяет обменять монеты на зелья.
+
+1.2 Задачи, решаемые в рамках КП
+
+В рамках курсового проекта решаются следующие задачи:
+
+генерация связного подземелья и постепенное раскрытие карты;
+
+представление десяти игровых классов с различными параметрами;
+
+создание двенадцати видов обычных монстров, мини-босса и босса;
+
+расчёт попаданий, урона, уклонения и защиты в пошаговом бою;
+
+начисление опыта и монет, повышение уровня и улучшение навыков;
+
+хранение и применение зелий, случайные находки и торговля;
+
+обработка пользовательского ввода и отображение итогового результата.
+2 Состав и структура системы
+
+2.1 Состав системы
+
+Система состоит из игрового цикла, моделей персонажа и противника, моделей
+
+подземелья и комнаты, подсистемы предметов и консольного интерфейса. В C++ и Java
+
+структура классов соответствует одной предметной области, при этом используются
+
+возможности стандартных библиотек каждого языка.
+
+Таблица 2 - Основные классы системы
+
+      Класс                                      Назначение
+
+Game                 Запускает меню, обрабатывает игровые действия и
+                     управляет циклом.
+
+Character / Hero     Абстрактный тип героя; хранит здоровье, опыт и навыки.
+
+Warrior, Mage и Задают характеристики и особенности классов героя.
+другие
+
+Monster              Абстрактный тип противника с боевыми параметрами.
+
+Dungeon              Создаёт комнаты, связи, магазин и встречи.
+
+Room                 Хранит состояние комнаты, выходы и необязательного
+                     монстра.
+
+Inventory            Хранит количество зелий и выполняет их расходование.
+
+ConsoleUI            Отображает меню, карту, комнату и журнал событий.
+
+2.2 Общее описание функционирования системы
+
+После запуска отображается главное меню. При начале игры пользователь
+
+выбирает класс и сложность. По настройкам сложности создаётся подземелье,
+
+размещаются магазин и, если режим это предусматривает, мини-босс. Герой начинает
+
+исследование из безопасной комнаты.
+
+Осмотр показывает состояние текущей комнаты и открывает направления выходов.
+
+При переходе в новую комнату выполняется проверка вероятности встречи. Если встреча
+
+произошла, игровой цикл переходит в бой. После сражения игрок может исследовать
+
+следующие помещения, использовать инвентарь или купить предметы в магазине.
+
+Прохождение завершается победой после уничтожения финального босса либо
+
+поражением при потере всех очков здоровья.
+
+2.3 Основные классы системы
+
+Character (в Java — Hero) является абстрактным базовым классом. Он содержит
+
+общие данные и операции героя; конкретные классы переопределяют методы получения
+
+урона, названия атак и пассивных характеристик.
+
+Monster также абстрактен. Конкретные классы задают тип врага, базовое здоровье,
+
+урон, опыт и монеты. Благодаря общему базовому типу игровой цикл обрабатывает
+
+монстров одинаково.
+Dungeon владеет комнатами, Room содержит выходы и состояние посещения, а
+
+Inventory входит в состав персонажа. Game отвечает за сценарий прохождения, ConsoleUI
+
+— за вывод состояния и команд.
+
+Таблица 3 - Классы персонажей
+
+     Класс  HP          Базовый                      Особенность
+                           урон
+Воин        120                  Универсальный боец
+                       8         Уклонение +5%
+Маг         100        10        Уклонение +10%
+                       12        Снижение входящего урона на 2
+Разбойник   60         7         Точность обычной атаки +10%
+                       11        При HP ниже половины урон +3
+Паладин     140        13        Зелья лечат дополнительно на 10 HP
+                       9         Монеты +5%, уклонение +5%
+Следопыт    75         11        Точность сильной атаки +10%, уклонение
+                                 +15%
+Берсерк     85         14        Монеты +2%, уклонение +5%
+
+Клирик      110        9
+
+Некромант 70
+
+Ассасин     65
+
+Друид       115
+
+2.4 Диаграмма классов
+
+Рисунок 1 - Основные классы системы и отношения между ними
+2.5 Используемые паттерны и их назначение в системе
+
+        В проекте применяются абстрактные базовые классы и полиморфизм: игровой код
+обращается к герою или монстру через общий тип, а конкретное поведение определяется
+классом-наследником.
+
+        Создание случайного противника вынесено в фабричную функцию
+CreateRandomMonster в C++ и статический фабричный метод Monster.random в Java.
+Функции инкапсулируют выбор конкретного типа и не переносят детали создания
+монстров в игровой цикл.
+
+        Композиция используется для отношений владения: подземелье содержит комнаты,
+комната хранит монстра, персонаж содержит инвентарь. В C++ владение динамическими
+объектами выражено через std::unique_ptr.
+3 Реализация прототипа системы
+3.1 Принципы реализации
+
+        Игровая модель отделена от консольного вывода. Класс Game координирует
+сценарий, модели отвечают за своё состояние, а ConsoleUI формирует представление.
+Проверка допустимости переходов и действий выполняется до изменения игрового
+состояния.
+
+        C++-версия использует C++20, пространство имён dnd, разделение объявлений и
+реализаций, виртуальные методы и умные указатели. В генерации карты используются
+шаблон GridPosition, дружественные операторы и стандартные алгоритмы.
+
+        Java-версия использует Java 17, абстрактные классы, перечисления, ArrayList,
+EnumMap, ArrayDeque, Stream API и ссылки на методы. В обеих версиях числовой ввод
+проверяется на допустимый диапазон.
+
+        Уровни сложности задают 20, 30 и 35 комнат, вероятность появления монстра 50%,
+60% и 65%, а также 3, 5 и 7 стартовых зелий. Сложный режим увеличивает
+характеристики врагов на 10%, безумный — на 30%.
+
+        Обычная атака имеет базовую точность 80%, сильная — 60% и наносит 1,5-
+кратный урон. Суперудар наносит 2,5-кратный урон и заряжается после побед над тремя
+врагами; соответствующее улучшение сокращает порог до двух.
+3.2 Описание пользовательского интерфейса
+
+        В главном меню пользователь начинает новую игру или завершает работу. Затем
+экран выбора предлагает десять классов и три уровня сложности. Во время прохождения
+интерфейс показывает состояние героя, номер текущей комнаты, схему комнаты, карту,
+журнал последних событий и список доступных действий.
+
+        В бою отображаются имя противника и его здоровье, а также названия трёх атак,
+точность обычной и сильной атаки и состояние заряда суперудара. Инвентарь позволяет
+выбрать одно из пяти зелий. В комнате магазина появляется действие покупки;
+финальный переход требует подтверждения готовности к боссу.
+3.3 Пример работы
+
+        После запуска игрок выбирает, например, Воина и нормальную сложность.
+Создаётся подземелье из 20 комнат, герою выдаются три малых лечебных зелья. В
+начальной комнате игрок осматривается и видит доступные направления. После перехода
+в новую комнату с вероятностью 50% появляется монстр.
+
+        В бою игрок выбирает одну из атак. При попадании уменьшается здоровье врага;
+при промахе противник может атаковать. Победа над обычным монстром приносит опыт
+и монеты, а с вероятностью 20% — зелье. Достигнув порога опыта, герой получает
+уровень и выбирает улучшение.
+
+        В случайно выбранной комнате до босса расположен магазин. Игрок может купить
+лечебное зелье за монеты, а затем продолжить исследование. Перед входом в комнату
+финального босса отображается предупреждение.
+
+        Диаграмма вариантов использования обобщает основные действия игрока (рисунок
+2).
+
+        Рисунок 2 - Диаграмма вариантов использования текстовой RPG
+Заключение
+        В курсовом проекте реализована текстовая пошаговая RPG о прохождении
+
+случайного подземелья. Игра включает выбор класса и сложности, исследование карты,
+бой, награды, прокачку персонажа, магазин, зелья и финального босса.
+
+        Одинаковая предметная область реализована на C++20 и Java 17. В программах
+применены абстракция, инкапсуляция, наследование, полиморфизм и композиция. C++-
+версия использует умные указатели и шаблоны, Java-версия — коллекции и Stream API.
+
+        Поставленная цель достигнута: разработана консольная программа с полным
+циклом прохождения от создания героя до победы или поражения.
+Список использованных источников
+1. Stroustrup B. The C++ Programming Language. 4th ed. — Addison-Wesley, 2013.
+2. ISO/IEC 14882:2020. Programming Languages — C++.
+3. Oracle. Java SE 17 API Specification. https://docs.oracle.com/en/java/javase/17/docs/api/
+(дата обращения: 25.12.2026).
+4. cppreference.com. C++ standard library reference. https://en.cppreference.com/ (дата
+обращения: 25.12.2026).
+5. Исходный код курсового проекта: каталоги cpp/src и java/src.
+Приложение А. Код программы
+
+Исходный код программы на C++ и Java.
+
+main.cpp:
+
+   #include "game.hpp"
+
+   #ifdef _WIN32
+   #include <windows.h>
+   #endif
+
+   int main()
+   {
+   #ifdef _WIN32
+
+      SetConsoleOutputCP(CP_UTF8);
+      SetConsoleCP(CP_UTF8);
+      const HWND consoleWindow = GetConsoleWindow();
+      if (consoleWindow != nullptr)
+      {
+
+         ShowWindow(consoleWindow, SW_MAXIMIZE);
+      }
+   #endif
+
+      dnd::Game game;
+      game.Run();
+      return 0;
+   }
+game.hpp:
+
+   #pragma once
+
+   #include "character.hpp"
+   #include "console_ui.hpp"
+   #include "dungeon.hpp"
+
+   #include <memory>
+   #include <optional>
+   #include <random>
+   #include <string_view>
+
+   namespace dnd
+   {
+
+   class Game
+   {
+   private:
+
+      bool m_inputClosed{ false };
+      std::unique_ptr<Character> m_hero;
+      std::unique_ptr<Dungeon> m_dungeon;
+      ConsoleUI m_ui;
+      std::mt19937 m_randomEngine{ std::random_device{}() };
+
+      [[nodiscard]] std::optional<int> ReadInteger(
+         std::string_view prompt, int minimum, int maximum);
+
+      bool StartGame();
+      bool PlayDungeon(Character& hero, Dungeon& dungeon);
+      bool InspectRoom(Character& hero, Dungeon& dungeon, bool& victory);
+      bool Fight(Character& hero, Dungeon& dungeon, bool& victory);
+      bool RewardMonsterKill(Character& hero, const Monster& monster);
+      bool SpendSkillPoint(Character& hero);
+      bool OpenShop(Character& hero);
+      void DrinkPotion(Character& hero);
+      bool Move(Character& hero, Dungeon& dungeon);
+
+   public:
+      void Run();
+
+   };
+
+   }
+game.cpp:
+
+   #include "game.hpp"
+
+   #include "game_constants.hpp"
+
+   #include <array>
+   #include <iostream>
+   #include <limits>
+   #include <memory>
+   #include <string>
+   #include <vector>
+
+   namespace dnd
+   {
+
+   std::optional<int> Game::ReadInteger(
+      std::string_view prompt, int minimum, int maximum)
+
+   {
+      while (true)
+      {
+         std::cout << prompt;
+         int value{};
+         if (std::cin >> value)
+         {
+            if (value >= minimum && value <= maximum)
+            {
+               return value;
+            }
+            m_ui.Log(
+               EventCategory::eError,
+               "Введите число от " + std::to_string(minimum) + " до "
+                  + std::to_string(maximum) + ".");
+            std::cout << "\n[ОШИБКА] Введите число от " << minimum << " до " << maximum << ".\n";
+            continue;
+         }
+
+         if (std::cin.eof())
+         {
+
+            m_inputClosed = true;
+            return std::nullopt;
+         }
+
+         std::cin.clear();
+         std::cin.ignore(std::numeric_limits<std::streamsize>::max(), '\n');
+         m_ui.Log(EventCategory::eError, "Некорректный ввод. Нужно целое число.");
+         std::cout << "\n[ОШИБКА] Некорректный ввод. Введите целое число.\n";
+      }
+   }
+
+   void Game::Run()
+   {
+
+      m_ui.Initialize();
+      while (!m_inputClosed)
+      {
+
+         m_ui.RenderMainMenu("Выбор: ");
+         const auto choice = ReadInteger("", 1, 2);
+         if (!choice.has_value() || *choice == 2)
+         {
+
+            return;
+         }
+
+         if (!StartGame())
+         {
+
+            return;
+         }
+      }
+}
+
+bool Game::StartGame()
+{
+
+   std::cout << "\nВыберите класс:\n"
+          << "1. Воин — выносливый ближний бой: 120 HP, 6-10 урона\n"
+          << "2. Маг — дальний бой: 100 HP, 8-12 урона, уклонение +5%\n"
+          << "3. Разбойник — высокий урон: 60 HP, 10-14 урона, уклонение +10%\n"
+          << "4. Паладин — защитник: 140 HP, 5-9 урона, входящий урон -2\n"
+          << "5. Следопыт — меткий стрелок: 75 HP, попадание обычной атаки +10%\n"
+          << "6. Берсерк — ярость: 85 HP, урон 11-15, при HP ниже 50% урон +3\n"
+          << "7. Клирик — целитель: 110 HP, урон 7-11, зелья восстанавливают на 10 HP больше\n"
+          << "8. Некромант — 70 HP, 9-13 урона, монеты врагов +5%, уклонение +5%\n"
+          << "9. Ассасин — 65 HP, 12-16 урона, уклонение +15%, сильная атака точнее на 10%\n"
+          << "10. Друид — 115 HP, 7-11 урона, монеты врагов +2%, уклонение +5%\n";
+
+   const auto classChoice = ReadInteger("Класс: ", 1, 10);
+   if (!classChoice.has_value())
+   {
+
+     return false;
+   }
+
+   switch (*classChoice)
+   {
+   case 1:
+
+      m_hero = std::make_unique<Warrior>();
+      break;
+   case 2:
+      m_hero = std::make_unique<Mage>();
+      break;
+   case 3:
+      m_hero = std::make_unique<Rogue>();
+      break;
+   case 4:
+      m_hero = std::make_unique<Paladin>();
+      break;
+   case 5:
+      m_hero = std::make_unique<Ranger>();
+      break;
+   case 6:
+      m_hero = std::make_unique<Berserker>();
+      break;
+   case 7:
+      m_hero = std::make_unique<Cleric>();
+      break;
+   case 8:
+      m_hero = std::make_unique<Necromancer>();
+      break;
+   case 9:
+      m_hero = std::make_unique<Assassin>();
+      break;
+   case 10:
+      m_hero = std::make_unique<Druid>();
+      break;
+   default:
+     return false;
+   }
+
+   std::cout << "\nВыберите сложность:\n"
+          << "1. Нормальная — 20 комнат\n"
+          << "2. Сложная — 30 комнат\n"
+          << "3. Безумная — 35 комнат\n";
+
+   const auto difficultyChoice = ReadInteger("Сложность: ", 1, 3);
+   if (!difficultyChoice.has_value())
+   {
+
+     return false;
+   }
+   const DifficultySettings& difficulty =
+
+      DIFFICULTY_SETTINGS[static_cast<std::size_t>(*difficultyChoice - 1)];
+   for (int potion = 0; potion < difficulty.potionCount; ++potion)
+   {
+
+      m_hero->AddPotion(POTION_HEAL_AMOUNT);
+   }
+
+   m_dungeon = std::make_unique<Dungeon>(
+      difficulty.roomCount,
+      difficulty.monsterSpawnPercent,
+      difficulty.enemyStatPercent);
+
+   m_ui.ClearEvents();
+   m_ui.Log(
+
+      EventCategory::eInfo,
+      "Выбран класс " + std::string{ m_hero->GetClassName() }
+
+         + ". Сложность: " + std::string{ difficulty.name } + ".");
+   m_ui.Log(
+
+      EventCategory::eRoom,
+      "Вход в подземелье на " + std::string{ difficulty.name }
+
+         + " сложности. Стартовая комната безопасна.");
+   return PlayDungeon(*m_hero, *m_dungeon);
+}
+
+bool Game::PlayDungeon(Character& hero, Dungeon& dungeon)
+{
+
+   bool victory = false;
+   while (hero.IsAlive() && !victory)
+   {
+
+      std::vector<std::string> actions{
+         "1. Осмотреться",
+         "2. Выпить зелье",
+         "3. Перейти через проход"
+
+      };
+     if (dungeon.GetRoom(dungeon.GetCurrentRoom().GetId()).IsShop())
+      {
+
+         actions.push_back("4. Магазин");
+      }
+      m_ui.RenderGame(hero, dungeon, actions, "Действие: ");
+      const auto choice = ReadInteger("", 1, static_cast<int>(actions.size()));
+     if (!choice.has_value())
+      {
+
+         return false;
+      }
+
+      switch (*choice)
+      {
+      case 1:
+
+         if (!InspectRoom(hero, dungeon, victory))
+         {
+
+           return false;
+         }
+         break;
+      case 2:
+         DrinkPotion(hero);
+         break;
+      case 3:
+         if (!Move(hero, dungeon))
+         {
+
+           return false;
+         }
+         break;
+      case 4:
+         if (!dungeon.GetCurrentRoom().IsShop())
+         {
+
+            break;
+         }
+         if (!OpenShop(hero))
+         {
+
+           return false;
+         }
+         break;
+      default:
+         break;
+
+      }
+   }
+
+   if (!hero.IsAlive())
+   {
+
+      m_ui.Log(EventCategory::eError, "Герой пал. Игра окончена.");
+   }
+   else if (victory)
+   {
+
+      m_ui.Log(EventCategory::eSuccess, "Подземелье пройдено. Босс побеждён!");
+   }
+
+   if (!m_inputClosed)
+   {
+
+      m_ui.RenderResult(victory);
+      std::cout << "\nНажмите Enter для выхода в главное меню.";
+      std::cin.ignore(std::numeric_limits<std::streamsize>::max(), '\n');
+      std::cin.get();
+   }
+   return true;
+}
+
+bool Game::InspectRoom(Character& hero, Dungeon& dungeon, bool& victory)
+{
+
+   Room& room = dungeon.GetCurrentRoom();
+   room.MarkInspected();
+   m_ui.Log(
+
+      EventCategory::eRoom,
+      "Осмотрена комната " + std::to_string(room.GetId() + 1) + ".");
+
+   if (room.GetBossDirection().has_value())
+   {
+
+      m_ui.Log(
+         EventCategory::eWarning,
+         "Проход " + std::string{ DirectionName(*room.GetBossDirection()) }
+            + " ведёт к финальному боссу.");
+
+   }
+
+   if (room.HasLiveMonster())
+   {
+
+      const Monster* monster = room.GetMonster();
+      m_ui.Log(
+
+         EventCategory::eCombat,
+         "На вас напал " + std::string{ monster->GetName() } + ".");
+     if (!Fight(hero, dungeon, victory))
+      {
+         return false;
+      }
+   }
+   return true;
+}
+
+bool Game::Fight(Character& hero, Dungeon& dungeon, bool& victory)
+{
+
+   Room& room = dungeon.GetCurrentRoom();
+   Monster* monster = room.GetMonster();
+   if (monster == nullptr)
+   {
+
+     return true;
+   }
+
+   while (hero.IsAlive() && monster->IsAlive())
+   {
+
+      const std::string superAttackStatus = hero.IsSuperAttackReady()
+         ? "ГОТОВ"
+         : "заряд " + std::to_string(hero.GetSuperAttackKills()) + "/"
+      + std::to_string(hero.GetSuperAttackKillsRequired());
+const std::vector<std::string> actions{
+
+   "1. " + std::string{ hero.GetAttackName(AttackSkill::eBasic) }
+      + " (" + std::to_string(hero.GetHitChance(AttackSkill::eBasic)) + "%)",
+
+   "2. " + std::string{ hero.GetAttackName(AttackSkill::eStrong) }
+      + " (" + std::to_string(hero.GetHitChance(AttackSkill::eStrong))
+      + "%, урон x1,5)",
+
+   "3. " + std::string{ hero.GetAttackName(AttackSkill::eSuper) }
+      + " (" + superAttackStatus + ")",
+
+   "4. Выпить зелье"
+};
+m_ui.RenderGame(hero, dungeon, actions, "Действие в бою: ", monster);
+const auto action = ReadInteger("", 1, 4);
+if (!action.has_value())
+{
+
+   return false;
+}
+
+if (*action == 4)
+{
+
+   DrinkPotion(hero);
+   continue;
+}
+
+const AttackSkill skill = *action == 1
+   ? AttackSkill::eBasic
+   : (*action == 2 ? AttackSkill::eStrong : AttackSkill::eSuper);
+
+if (skill == AttackSkill::eSuper && !hero.IsSuperAttackReady())
+{
+
+   m_ui.Log(
+      EventCategory::eWarning,
+      "Победите ещё "
+         + std::to_string(
+            SUPER_ATTACK_KILLS_REQUIRED - hero.GetSuperAttackKills())
+         + " врагов.");
+
+   continue;
+}
+if (skill == AttackSkill::eSuper && !hero.ConsumeSuperAttackCharge())
+{
+
+   m_ui.Log(EventCategory::eError, "Не удалось потратить заряд суперудара.");
+   continue;
+}
+
+std::uniform_int_distribution<int> hitDistribution{ 1, 100 };
+const bool hit =
+
+   hitDistribution(m_randomEngine) <= hero.GetHitChance(skill);
+if (hit)
+{
+
+   const int damage =
+      monster->TakeDamage(hero.RollAttackDamage(skill, m_randomEngine));
+
+   hero.AdvanceStrengthTurn();
+   m_ui.Log(
+
+      EventCategory::eCombat,
+      std::string{ hero.GetName() } + " применяет «"
+
+         + std::string{ hero.GetAttackName(skill) } + "» и наносит "
+         + std::to_string(damage) + " урона.");
+}
+else
+{
+   m_ui.Log(
+      EventCategory::eWarning,
+      std::string{ hero.GetName() } + " промахивается: «"
+         + std::string{ hero.GetAttackName(skill) } + "».");
+}
+
+if (!monster->IsAlive())
+{
+
+   m_ui.Log(
+      EventCategory::eSuccess,
+            std::string{ monster->GetName() } + " побеждён.");
+         if (!room.IsBossRoom() && !RewardMonsterKill(hero, *monster))
+         {
+
+           return false;
+         }
+         break;
+      }
+
+      const int receivedDamage = monster->Attack(hero, m_randomEngine);
+     if (receivedDamage == 0)
+      {
+
+         m_ui.Log(
+            EventCategory::eSuccess,
+            std::string{ hero.GetName() } + " увернулся от атаки "
+              + std::string{ monster->GetName() } + ".");
+
+      }
+      else
+      {
+
+         m_ui.Log(
+            EventCategory::eCombat,
+            std::string{ monster->GetName() } + " наносит герою "
+              + std::to_string(receivedDamage) + " урона.");
+
+      }
+   }
+
+   if (!hero.IsAlive())
+   {
+
+      m_ui.Log(EventCategory::eError, "Здоровье героя опустилось до нуля.");
+     return true;
+   }
+
+   if (room.IsBossRoom())
+   {
+
+      victory = true;
+      m_ui.Log(EventCategory::eSuccess, "Финальный босс побеждён!");
+   }
+
+   return true;
+}
+
+bool Game::RewardMonsterKill(Character& hero, const Monster& monster)
+{
+
+   const int experience = monster.GetExperienceReward();
+   const int levelsGained = hero.AddExperience(experience);
+   m_ui.Log(
+
+      EventCategory::eSuccess,
+      "Получено опыта: " + std::to_string(experience) + ".");
+   const int coinAmount = (monster.GetCoinReward()
+      * (100 + hero.GetCoinBonus()) + 50) / 100;
+   hero.AddCoins(coinAmount);
+   m_ui.Log(
+      EventCategory::eSuccess,
+      "Получено монет: " + std::to_string(coinAmount) + ".");
+
+   if (hero.RegisterMonsterKill())
+   {
+
+      m_ui.Log(EventCategory::eSuccess, "Суперудар заряжен!");
+   }
+
+   for (int level = 0; level < levelsGained; ++level)
+   {
+
+      m_ui.Log(
+         EventCategory::eSuccess,
+         "Новый уровень: " + std::to_string(hero.GetLevel() - levelsGained + level + 1)
+            + "! Получено очко навыков.");
+
+     if (!SpendSkillPoint(hero))
+      {
+
+         return false;
+      }
+   }
+
+   if (monster.DropsPotion(m_randomEngine))
+   {
+
+      std::uniform_int_distribution<int> potionDistribution{ 1, 5 };
+      switch (potionDistribution(m_randomEngine))
+      {
+      case 1:
+
+         hero.AddPotion(PotionType::eSmallHealth);
+         m_ui.Log(EventCategory::eHealing, "Монстр оставил малое зелье здоровья.");
+         break;
+      case 2:
+         hero.AddPotion(PotionType::eMediumHealth);
+         m_ui.Log(EventCategory::eHealing, "Монстр оставил среднее зелье здоровья.");
+         break;
+      case 3:
+         hero.AddPotion(PotionType::eLargeHealth);
+         m_ui.Log(EventCategory::eHealing, "Монстр оставил большое зелье здоровья.");
+         break;
+      case 4:
+         hero.AddPotion(PotionType::eStoneSkin);
+         m_ui.Log(EventCategory::eHealing, "Монстр оставил зелье каменной кожи.");
+         break;
+      default:
+         hero.AddPotion(PotionType::eStrength);
+         m_ui.Log(EventCategory::eHealing, "Монстр оставил зелье силы.");
+         break;
+      }
+   }
+   return true;
+}
+
+bool Game::SpendSkillPoint(Character& hero)
+{
+
+   std::vector<SkillUpgrade> availableUpgrades;
+   constexpr std::array<SkillUpgrade, 7> UPGRADES{
+
+      SkillUpgrade::eHealth,
+      SkillUpgrade::eDamage,
+      SkillUpgrade::eBasicAccuracy,
+      SkillUpgrade::eStrongAccuracy,
+      SkillUpgrade::eSuperCharge,
+      SkillUpgrade::eEvasion,
+      SkillUpgrade::eDefense
+   };
+   std::cout << "\nВыберите улучшение:\n";
+   for (const SkillUpgrade upgrade : UPGRADES)
+   {
+     if (!hero.CanApplyUpgrade(upgrade))
+      {
+
+         continue;
+      }
+
+      availableUpgrades.push_back(upgrade);
+      std::string detail;
+      switch (upgrade)
+      {
+      case SkillUpgrade::eHealth:
+
+         detail = " (+" + std::to_string(HEALTH_UPGRADE_AMOUNT)
+            + " к максимуму и текущему HP)";
+
+         break;
+      case SkillUpgrade::eDamage:
+
+         detail = " (+" + std::to_string(DAMAGE_UPGRADE_AMOUNT)
+            + " к базовому урону)";
+
+         break;
+      case SkillUpgrade::eBasicAccuracy:
+      case SkillUpgrade::eStrongAccuracy:
+
+         detail = " (+" + std::to_string(ACCURACY_UPGRADE_AMOUNT)
+            + "% к шансу попадания)";
+         break;
+      case SkillUpgrade::eSuperCharge:
+
+         detail = " (заряд за "
+            + std::to_string(hero.GetSuperAttackKillsRequired() - 1)
+            + " убийства)";
+
+         break;
+      case SkillUpgrade::eEvasion:
+
+         detail = " (+";
+         detail += std::to_string(EVASION_UPGRADE_AMOUNT);
+         detail += "% к шансу уклонения)";
+         break;
+      case SkillUpgrade::eDefense:
+         detail = " (-";
+         detail += std::to_string(DEFENSE_UPGRADE_AMOUNT);
+         detail += " к урону врагов)";
+         break;
+      }
+      std::cout << availableUpgrades.size() << ". "
+
+             << Character::GetUpgradeName(upgrade) << detail << "\n";
+   }
+
+   if (availableUpgrades.empty())
+   {
+
+      m_ui.Log(
+         EventCategory::eInfo,
+         "Все улучшения уже изучены. Очко навыков сохранено.");
+
+     return true;
+   }
+
+   const auto choice = ReadInteger(
+      "Улучшение: ",
+      1,
+      static_cast<int>(availableUpgrades.size()));
+
+   if (!choice.has_value())
+   {
+
+     return false;
+   }
+
+   const SkillUpgrade upgrade =
+      availableUpgrades[static_cast<std::size_t>(*choice - 1)];
+
+   if (!hero.ApplyUpgrade(upgrade))
+   {
+
+      m_ui.Log(EventCategory::eError, "Не удалось применить улучшение.");
+     return false;
+   }
+
+   m_ui.Log(
+      EventCategory::eSuccess,
+      "Улучшение: " + std::string{ Character::GetUpgradeName(upgrade) } + ".");
+
+   return true;
+}
+
+bool Game::OpenShop(Character& hero)
+{
+
+   std::cout << "\nМАГАЗИН ПОДЗЕМЕЛЬЯ\n"
+          << "Монеты: " << hero.GetCoins() << "\n"
+          << "1. Малое зелье здоровья — " << SMALL_POTION_PRICE
+          << " монет (восстанавливает 30 HP)\n"
+          << "2. Среднее зелье здоровья — " << MEDIUM_POTION_PRICE
+          << " монет (восстанавливает 55 HP)\n"
+          << "3. Большое зелье здоровья — " << LARGE_POTION_PRICE
+          << " монет (восстанавливает 85 HP)\n"
+          << "4. Зелье каменной кожи — " << STONE_SKIN_POTION_PRICE
+          << " монет (урон -4 на 3 хода)\n"
+          << "5. Зелье силы — " << STRENGTH_POTION_PRICE
+          << " монет (урон +5 на 3 хода)\n"
+          << "0. Выйти\n";
+
+   const auto choice = ReadInteger("Покупка: ", 0, 5);
+   if (!choice.has_value() || *choice == 0)
+   {
+
+     return true;
+   }
+
+   PotionType type;
+   int price;
+   switch (*choice)
+   {
+   case 1:
+
+     type = PotionType::eSmallHealth;
+      price = SMALL_POTION_PRICE;
+      break;
+   case 2:
+     type = PotionType::eMediumHealth;
+      price = MEDIUM_POTION_PRICE;
+      break;
+   case 3:
+     type = PotionType::eLargeHealth;
+      price = LARGE_POTION_PRICE;
+      break;
+   case 4:
+     type = PotionType::eStoneSkin;
+      price = STONE_SKIN_POTION_PRICE;
+      break;
+   default:
+     type = PotionType::eStrength;
+      price = STRENGTH_POTION_PRICE;
+      break;
+   }
+
+   if (hero.GetCoins() < price)
+   {
+
+      m_ui.Log(EventCategory::eError, "Недостаточно монет.");
+     return true;
+   }
+
+   if (!hero.SpendCoins(price))
+   {
+
+      m_ui.Log(EventCategory::eError, "Недостаточно монет.");
+     return true;
+   }
+   hero.AddPotion(type);
+   m_ui.Log(
+      EventCategory::eHealing,
+      "Покупка совершена. Осталось монет: "
+
+         + std::to_string(hero.GetCoins()) + ".");
+   return true;
+}
+
+void Game::DrinkPotion(Character& hero)
+{
+
+   std::cout << "\nИнвентарь зелий:\n"
+          << "1. Малое зелье здоровья ("
+          << hero.GetPotionCount(PotionType::eSmallHealth) << ")\n"
+          << "2. Среднее зелье здоровья ("
+          << hero.GetPotionCount(PotionType::eMediumHealth) << ")\n"
+          << "3. Большое зелье здоровья ("
+          << hero.GetPotionCount(PotionType::eLargeHealth) << ")\n"
+          << "4. Зелье каменной кожи ("
+          << hero.GetPotionCount(PotionType::eStoneSkin) << ")\n"
+          << "5. Зелье силы ("
+          << hero.GetPotionCount(PotionType::eStrength) << ")\n"
+          << "0. Назад\n";
+
+   const auto choice = ReadInteger("Зелье: ", 0, 5);
+   if (!choice.has_value() || *choice == 0)
+   {
+
+     return;
+   }
+   PotionType type;
+   switch (*choice)
+   {
+   case 1: type = PotionType::eSmallHealth; break;
+   case 2: type = PotionType::eMediumHealth; break;
+   case 3: type = PotionType::eLargeHealth; break;
+   case 4: type = PotionType::eStoneSkin; break;
+   default: type = PotionType::eStrength; break;
+   }
+
+   if (hero.GetPotionCount(type) == 0)
+   {
+
+      m_ui.Log(EventCategory::eError, "Такого зелья нет в инвентаре.");
+     return;
+   }
+
+   if (type == PotionType::eSmallHealth
+     || type == PotionType::eMediumHealth
+     || type == PotionType::eLargeHealth)
+
+   {
+     if (hero.GetHealth() >= hero.GetMaxHealth())
+      {
+         m_ui.Log(EventCategory::eWarning, "Здоровье максимальное. Зелье не потрачено.");
+         return;
+      }
+      const int oldHealth = hero.GetHealth();
+     if (!hero.UsePotion(type))
+      {
+         m_ui.Log(EventCategory::eError, "Не удалось использовать зелье.");
+         return;
+      }
+      m_ui.Log(
+         EventCategory::eHealing,
+         "Зелье восстановило " + std::to_string(hero.GetHealth() - oldHealth) + " HP.");
+     return;
+
+   }
+
+   if (!hero.UsePotion(type))
+   {
+
+      m_ui.Log(EventCategory::eError, "Не удалось использовать зелье.");
+     return;
+   }
+   if (type == PotionType::eStoneSkin)
+   {
+      m_ui.Log(
+
+         EventCategory::eHealing,
+         "Каменная кожа активирована на 3 хода.");
+   }
+   else
+   {
+      m_ui.Log(
+         EventCategory::eWarning,
+         "Зелье силы активировано на 3 хода.");
+   }
+}
+
+bool Game::Move(Character& hero, Dungeon& dungeon)
+{
+
+   const Room& currentRoom = dungeon.GetCurrentRoom();
+   if (!currentRoom.IsInspected())
+   {
+
+      m_ui.Log(EventCategory::eWarning, "Сначала осмотритесь в комнате.");
+     return true;
+   }
+   if (currentRoom.HasLiveMonster())
+   {
+      m_ui.Log(EventCategory::eWarning, "Нельзя уйти, пока в комнате жив монстр.");
+  return true;
+}
+
+const std::vector<Exit> exits = currentRoom.GetExits();
+if (exits.empty())
+{
+
+   m_ui.Log(EventCategory::eWarning, "Выходов из комнаты нет.");
+  return true;
+}
+
+std::vector<std::string> actions{ "ДОСТУПНЫЕ ПРОХОДЫ" };
+for (std::size_t index = 0; index < exits.size(); ++index)
+{
+
+   std::string action = std::to_string(index + 1) + ". "
+     + std::string{ DirectionName(exits[index].direction) }
+     + " (комната " + std::to_string(exits[index].roomId + 1) + ")";
+
+  if (exits[index].roomId == dungeon.GetBossRoomId())
+   {
+
+     action += " — финальная комната, босс";
+   }
+   actions.push_back(std::move(action));
+}
+actions.push_back("0. Остаться");
+
+m_ui.RenderGame(hero, dungeon, actions, "Номер прохода: ");
+const auto exitChoice = ReadInteger("", 0, static_cast<int>(exits.size()));
+if (!exitChoice.has_value())
+{
+
+  return false;
+}
+if (*exitChoice == 0)
+{
+
+  return true;
+}
+
+const Exit& exit = exits[static_cast<std::size_t>(*exitChoice - 1)];
+if (exit.roomId == dungeon.GetBossRoomId())
+{
+
+   const std::vector<std::string> confirmationActions{
+     "1. Да, я готов",
+     "2. Нет, продолжить исследование"
+
+   };
+   m_ui.Log(EventCategory::eWarning, "За проходом находится финальный босс.");
+   m_ui.RenderGame(
+
+     hero,
+     dungeon,
+     confirmationActions,
+     "Войти к боссу? ",
+     nullptr);
+   const auto confirmation = ReadInteger("", 1, 2);
+  if (!confirmation.has_value())
+   {
+     return false;
+   }
+  if (*confirmation == 2)
+   {
+     return true;
+   }
+}
+
+if (!dungeon.Move(exit.direction))
+{
+
+   m_ui.Log(EventCategory::eError, "Сейчас нельзя пройти в этом направлении.");
+  return true;
+}
+
+const Room& nextRoom = dungeon.GetCurrentRoom();
+m_ui.Log(
+      EventCategory::eRoom,
+      "Переход в комнату " + std::to_string(nextRoom.GetId() + 1) + ".");
+   return true;
+}
+
+}
+character.hpp:
+
+   #pragma once
+
+   #include "game_constants.hpp"
+   #include "inventory.hpp"
+   #include "item.hpp"
+
+   #include <random>
+   #include <string>
+   #include <string_view>
+
+   namespace dnd
+   {
+
+   class Monster;
+
+   enum class AttackSkill
+   {
+
+      eBasic,
+      eStrong,
+      eSuper
+   };
+
+   enum class SkillUpgrade
+   {
+
+      eHealth,
+      eDamage,
+      eBasicAccuracy,
+      eStrongAccuracy,
+      eSuperCharge,
+      eEvasion,
+      eDefense
+   };
+
+   class Character
+   {
+   private:
+
+      std::string m_name;
+      int m_health;
+      int m_maxHealth;
+      int m_damageUpgradeCount{ 0 };
+      int m_healthUpgradeCount{ 0 };
+      int m_experience{ 0 };
+      int m_experienceToNextLevel{ XP_PER_LEVEL };
+      int m_level{ 1 };
+      int m_skillPoints{ 0 };
+      int m_superAttackKills{ 0 };
+      int m_coins{ 0 };
+      int m_evasionUpgradeCount{ 0 };
+      int m_defenseUpgradeCount{ 0 };
+      int m_stoneSkinTurns{ 0 };
+      int m_strengthTurns{ 0 };
+      bool m_basicAccuracyUpgraded{ false };
+      bool m_strongAccuracyUpgraded{ false };
+      bool m_superChargeUpgraded{ false };
+      Inventory m_inventory;
+
+   protected:
+      Character(std::string name, int maxHealth);
+      [[nodiscard]] int GetDamageBonus() const;
+      [[nodiscard]] int GetDefenseUpgradeReduction() const;
+
+   public:
+      virtual ~Character() noexcept = default;
+
+      [[nodiscard]] std::string_view GetName() const;
+[[nodiscard]] int GetHealth() const;
+[[nodiscard]] int GetMaxHealth() const;
+[[nodiscard]] bool IsAlive() const;
+[[nodiscard]] int GetLevel() const;
+[[nodiscard]] int GetExperience() const;
+[[nodiscard]] int GetExperienceToNextLevel() const;
+[[nodiscard]] int GetSkillPoints() const;
+[[nodiscard]] int GetCoins() const;
+[[nodiscard]] int GetStoneSkinTurns() const;
+[[nodiscard]] int GetStrengthTurns() const;
+[[nodiscard]] virtual int GetDamageReduction() const;
+[[nodiscard]] virtual int GetPotionHealingBonus() const;
+[[nodiscard]] virtual int GetBasicHitChanceBonus() const;
+[[nodiscard]] virtual int GetStrongHitChanceBonus() const;
+[[nodiscard]] virtual int GetCoinBonus() const;
+[[nodiscard]] virtual int GetBaseEvasionBonus() const;
+[[nodiscard]] virtual std::string_view GetClassName() const = 0;
+[[nodiscard]] virtual std::string_view GetClassDescription() const = 0;
+[[nodiscard]] virtual int GetAttackDamage() const = 0;
+[[nodiscard]] virtual std::string_view GetAttackName(AttackSkill skill) const = 0;
+[[nodiscard]] int GetHitChance(AttackSkill skill) const;
+[[nodiscard]] int RollAttackDamage(
+
+   AttackSkill skill,
+   std::mt19937& randomEngine) const;
+[[nodiscard]] int GetSuperAttackKills() const;
+[[nodiscard]] int GetSuperAttackKillsRequired() const;
+[[nodiscard]] bool IsSuperAttackReady() const;
+[[nodiscard]] bool CanApplyUpgrade(SkillUpgrade upgrade) const;
+[[nodiscard]] int GetEvasionChance() const;
+[[nodiscard]] bool TryEvade(std::mt19937& randomEngine) const;
+[[nodiscard]] static std::string_view GetUpgradeName(SkillUpgrade upgrade);
+int AddExperience(int amount);
+bool ApplyUpgrade(SkillUpgrade upgrade);
+bool RegisterMonsterKill();
+bool ConsumeSuperAttackCharge();
+void AddCoins(int amount);
+bool SpendCoins(int amount);
+void ApplyStoneSkin(int turns);
+void ApplyStrength(int turns);
+void AdvanceBuffTurn();
+void AdvanceStrengthTurn();
+void AdvanceStoneSkinTurn();
+
+   int TakeDamage(int amount);
+   int Heal(int amount);
+   void AddPotion(int healingAmount);
+   void AddPotion(PotionType type);
+   bool UsePotion();
+   bool UsePotion(PotionType type);
+   [[nodiscard]] int GetPotionCount() const;
+   [[nodiscard]] int GetPotionCount(PotionType type) const;
+};
+
+class Warrior final : public Character                                    override;
+{
+public:
+
+   Warrior();
+   [[nodiscard]] std::string_view GetClassName() const override;
+   [[nodiscard]] std::string_view GetClassDescription() const override;
+   [[nodiscard]] int GetAttackDamage() const override;
+   [[nodiscard]] std::string_view GetAttackName(AttackSkill skill) const
+   [[nodiscard]] int GetBaseEvasionBonus() const override;
+};
+
+class Mage final : public Character
+{
+public:
+
+   Mage();
+   [[nodiscard]] std::string_view GetClassName() const override;
+   [[nodiscard]] std::string_view GetClassDescription() const override;
+   [[nodiscard]] int GetAttackDamage() const override;
+   [[nodiscard]] std::string_view GetAttackName(AttackSkill skill) const override;
+   [[nodiscard]] int GetBaseEvasionBonus() const override;
+};
+
+class Rogue final : public Character                                       override;
+{
+public:
+
+   Rogue();
+   [[nodiscard]] std::string_view GetClassName() const override;
+   [[nodiscard]] std::string_view GetClassDescription() const override;
+   [[nodiscard]] int GetAttackDamage() const override;
+   [[nodiscard]] std::string_view GetAttackName(AttackSkill skill) const
+   [[nodiscard]] int GetBaseEvasionBonus() const override;
+};
+
+class Paladin final : public Character                                     override;
+{
+public:
+
+   Paladin();
+   [[nodiscard]] std::string_view GetClassName() const override;
+   [[nodiscard]] std::string_view GetClassDescription() const override;
+   [[nodiscard]] int GetAttackDamage() const override;
+   [[nodiscard]] std::string_view GetAttackName(AttackSkill skill) const
+   [[nodiscard]] int GetDamageReduction() const override;
+   [[nodiscard]] int GetBaseEvasionBonus() const override;
+};
+
+class Ranger final : public Character                                      override;
+{
+public:
+
+   Ranger();
+   [[nodiscard]] std::string_view GetClassName() const override;
+   [[nodiscard]] std::string_view GetClassDescription() const override;
+   [[nodiscard]] int GetAttackDamage() const override;
+   [[nodiscard]] std::string_view GetAttackName(AttackSkill skill) const
+   [[nodiscard]] int GetBasicHitChanceBonus() const override;
+   [[nodiscard]] int GetBaseEvasionBonus() const override;
+};
+
+class Berserker   final : public Character                                 override;
+{
+public:           std::string_view GetClassName() const override;
+                  std::string_view GetClassDescription() const override;
+   Berserker();   int GetAttackDamage() const override;
+   [[nodiscard]]  std::string_view GetAttackName(AttackSkill skill) const
+   [[nodiscard]]  int GetBaseEvasionBonus() const override;
+   [[nodiscard]]
+   [[nodiscard]]
+   [[nodiscard]]
+};
+
+class Cleric final : public Character                                      override;
+{
+public:
+
+   Cleric();
+   [[nodiscard]] std::string_view GetClassName() const override;
+   [[nodiscard]] std::string_view GetClassDescription() const override;
+   [[nodiscard]] int GetAttackDamage() const override;
+   [[nodiscard]] std::string_view GetAttackName(AttackSkill skill) const
+   [[nodiscard]] int GetPotionHealingBonus() const override;
+   [[nodiscard]] int GetBaseEvasionBonus() const override;
+};
+
+class Necromancer final : public Character
+{
+public:
+
+   Necromancer();
+   [[nodiscard]] std::string_view GetClassName() const override;
+   [[nodiscard]] std::string_view GetClassDescription() const override;
+   [[nodiscard]] int GetAttackDamage() const override;
+   [[nodiscard]] std::string_view GetAttackName(AttackSkill skill) const override;
+   [[nodiscard]] int GetCoinBonus() const override;
+   [[nodiscard]] int GetBaseEvasionBonus() const override;
+};
+
+class Assassin final : public Character                                   override;
+{
+public:
+
+   Assassin();
+   [[nodiscard]] std::string_view GetClassName() const override;
+   [[nodiscard]] std::string_view GetClassDescription() const override;
+   [[nodiscard]] int GetAttackDamage() const override;
+   [[nodiscard]] std::string_view GetAttackName(AttackSkill skill) const
+   [[nodiscard]] int GetStrongHitChanceBonus() const override;
+   [[nodiscard]] int GetBaseEvasionBonus() const override;
+};
+
+class Druid final : public Character                                      override;
+{
+public:
+
+   Druid();
+   [[nodiscard]] std::string_view GetClassName() const override;
+   [[nodiscard]] std::string_view GetClassDescription() const override;
+   [[nodiscard]] int GetAttackDamage() const override;
+   [[nodiscard]] std::string_view GetAttackName(AttackSkill skill) const
+   [[nodiscard]] int GetCoinBonus() const override;
+   [[nodiscard]] int GetBaseEvasionBonus() const override;
+};
+
+}
+character.cpp:
+
+   #include "character.hpp"
+
+   #include "game_constants.hpp"
+
+   #include <algorithm>
+   #include <utility>
+
+   namespace dnd
+   {
+
+   Character::Character(std::string name, int maxHealth)
+      : m_name{ std::move(name) }
+      , m_health{ maxHealth }
+      , m_maxHealth{ maxHealth }
+
+   {
+   }
+
+   std::string_view Character::GetName() const
+   {
+
+      return m_name;
+   }
+
+   int Character::GetHealth() const
+   {
+
+      return m_health;
+   }
+
+   int Character::GetMaxHealth() const
+   {
+
+      return m_maxHealth;
+   }
+
+   int Character::GetLevel() const
+   {
+
+      return m_level;
+   }
+
+   int Character::GetExperience() const
+   {
+
+      return m_experience;
+   }
+
+   int Character::GetExperienceToNextLevel() const
+   {
+
+      return m_experienceToNextLevel;
+   }
+
+   int Character::GetSkillPoints() const
+   {
+
+      return m_skillPoints;
+   }
+
+   int Character::GetDamageBonus() const
+   {
+
+      return m_damageUpgradeCount * DAMAGE_UPGRADE_AMOUNT;
+   }
+
+   int Character::GetDefenseUpgradeReduction() const
+   {
+
+      return m_defenseUpgradeCount * DEFENSE_UPGRADE_AMOUNT;
+   }
+
+   int Character::GetDamageReduction() const
+{
+   return GetDefenseUpgradeReduction();
+
+}
+
+int Character::GetPotionHealingBonus() const
+{
+
+   return 0;
+}
+
+int Character::GetBasicHitChanceBonus() const
+{
+
+   return 0;
+}
+
+int Character::GetStrongHitChanceBonus() const
+{
+
+   return 0;
+}
+
+int Character::GetCoinBonus() const
+{
+
+   return 0;
+}
+
+int Character::GetBaseEvasionBonus() const
+{
+
+   return 0;
+}
+
+int Character::GetEvasionChance() const
+{
+
+   return std::min(
+      100,
+      BASE_EVASION_CHANCE
+         + GetBaseEvasionBonus()
+         + m_evasionUpgradeCount * EVASION_UPGRADE_AMOUNT);
+
+}
+
+bool Character::TryEvade(std::mt19937& randomEngine) const
+{
+
+   std::uniform_int_distribution<int> evasionDistribution{ 1, 100 };
+   return evasionDistribution(randomEngine) <= GetEvasionChance();
+}
+
+int Character::GetCoins() const
+{
+
+   return m_coins;
+}
+
+int Character::GetStoneSkinTurns() const
+{
+
+   return m_stoneSkinTurns;
+}
+
+int Character::GetStrengthTurns() const
+{
+
+   return m_strengthTurns;
+}
+
+void Character::AddCoins(int amount)
+{
+
+   m_coins += std::max(0, amount);
+}
+
+bool Character::SpendCoins(int amount)
+{
+   if (amount < 0 || amount > m_coins)
+   {
+
+     return false;
+   }
+   m_coins -= amount;
+   return true;
+}
+
+void Character::ApplyStoneSkin(int turns)
+{
+
+   m_stoneSkinTurns = std::max(m_stoneSkinTurns, turns);
+}
+
+void Character::ApplyStrength(int turns)
+{
+
+   m_strengthTurns = std::max(m_strengthTurns, turns);
+}
+
+void Character::AdvanceBuffTurn()
+{
+
+   m_stoneSkinTurns = std::max(0, m_stoneSkinTurns - 1);
+   m_strengthTurns = std::max(0, m_strengthTurns - 1);
+}
+
+void Character::AdvanceStrengthTurn()
+{
+
+   m_strengthTurns = std::max(0, m_strengthTurns - 1);
+}
+
+void Character::AdvanceStoneSkinTurn()
+{
+
+   m_stoneSkinTurns = std::max(0, m_stoneSkinTurns - 1);
+}
+
+int Character::GetHitChance(AttackSkill skill) const
+{
+
+   switch (skill)
+   {
+   case AttackSkill::eBasic:
+
+     return std::min(
+         100,
+         BASIC_ATTACK_HIT_CHANCE
+            + GetBasicHitChanceBonus()
+            + (m_basicAccuracyUpgraded ? ACCURACY_UPGRADE_AMOUNT : 0));
+
+   case AttackSkill::eStrong:
+     return std::min(
+         100,
+         STRONG_ATTACK_HIT_CHANCE
+            + GetStrongHitChanceBonus()
+            + (m_strongAccuracyUpgraded ? ACCURACY_UPGRADE_AMOUNT : 0));
+
+   case AttackSkill::eSuper:
+     return 100;
+
+   }
+   return 0;
+}
+
+int Character::RollAttackDamage(
+   AttackSkill skill,
+   std::mt19937& randomEngine) const
+
+{
+   const int baseDamage = GetAttackDamage();
+   std::uniform_int_distribution<int> damageDistribution{
+      std::max(1, baseDamage - DAMAGE_VARIANCE),
+      baseDamage + DAMAGE_VARIANCE
+   };
+   const int damage = damageDistribution(randomEngine);
+   const int strengthBonus = m_strengthTurns > 0
+      ? STRENGTH_POTION_DAMAGE
+      : 0;
+   switch (skill)
+   {
+   case AttackSkill::eBasic:
+
+     return damage + strengthBonus;
+   case AttackSkill::eStrong:
+
+     return (damage * STRONG_ATTACK_DAMAGE_PERCENT + 50) / 100 + strengthBonus;
+   case AttackSkill::eSuper:
+
+     return damage * SUPER_ATTACK_DAMAGE_PERCENT / 100 + strengthBonus;
+   }
+   return damage;
+}
+
+int Character::GetSuperAttackKills() const
+{
+
+   return m_superAttackKills;
+}
+
+int Character::GetSuperAttackKillsRequired() const
+{
+
+   return SUPER_ATTACK_KILLS_REQUIRED - (m_superChargeUpgraded ? 1 : 0);
+}
+
+bool Character::IsSuperAttackReady() const
+{
+
+   return m_superAttackKills >= GetSuperAttackKillsRequired();
+}
+
+bool Character::CanApplyUpgrade(SkillUpgrade upgrade) const
+{
+
+   if (m_skillPoints <= 0)
+   {
+
+     return false;
+   }
+
+   switch (upgrade)
+   {
+   case SkillUpgrade::eHealth:
+
+     return m_healthUpgradeCount < MAX_HEALTH_UPGRADES;
+   case SkillUpgrade::eDamage:
+
+     return m_damageUpgradeCount < MAX_DAMAGE_UPGRADES;
+   case SkillUpgrade::eBasicAccuracy:
+
+     return !m_basicAccuracyUpgraded;
+   case SkillUpgrade::eStrongAccuracy:
+
+     return !m_strongAccuracyUpgraded;
+   case SkillUpgrade::eSuperCharge:
+
+     return !m_superChargeUpgraded;
+   case SkillUpgrade::eEvasion:
+
+     return m_evasionUpgradeCount < MAX_EVASION_UPGRADES;
+   case SkillUpgrade::eDefense:
+
+     return m_defenseUpgradeCount < MAX_DEFENSE_UPGRADES;
+   }
+   return false;
+}
+
+std::string_view Character::GetUpgradeName(SkillUpgrade upgrade)
+{
+
+   switch (upgrade)
+   {
+   case SkillUpgrade::eHealth:
+
+     return "Увеличить здоровье";
+   case SkillUpgrade::eDamage:
+
+     return "Увеличить урон";
+   case SkillUpgrade::eBasicAccuracy:
+
+     return "Улучшить точность обычной атаки";
+   case SkillUpgrade::eStrongAccuracy:
+
+     return "Улучшить точность сильной атаки";
+   case SkillUpgrade::eSuperCharge:
+     return "Ускорить заряд суперудара";
+   case SkillUpgrade::eEvasion:
+
+     return "Увеличить изворотливость";
+   case SkillUpgrade::eDefense:
+
+     return "Увеличить защиту";
+   }
+   return {};
+}
+
+int Character::AddExperience(int amount)
+{
+
+   m_experience += std::max(0, amount);
+   int levelsGained = 0;
+   while (m_experience >= m_experienceToNextLevel)
+   {
+
+      m_experience -= m_experienceToNextLevel;
+      m_experienceToNextLevel += XP_LEVEL_THRESHOLD_INCREASE;
+      ++m_level;
+      ++m_skillPoints;
+      ++levelsGained;
+   }
+   return levelsGained;
+}
+
+bool Character::ApplyUpgrade(SkillUpgrade upgrade)
+{
+
+   if (!CanApplyUpgrade(upgrade))
+   {
+
+     return false;
+   }
+
+   switch (upgrade)
+   {
+   case SkillUpgrade::eHealth:
+
+      ++m_healthUpgradeCount;
+      m_maxHealth += HEALTH_UPGRADE_AMOUNT;
+      m_health += HEALTH_UPGRADE_AMOUNT;
+      break;
+   case SkillUpgrade::eDamage:
+      ++m_damageUpgradeCount;
+      break;
+   case SkillUpgrade::eBasicAccuracy:
+      m_basicAccuracyUpgraded = true;
+      break;
+   case SkillUpgrade::eStrongAccuracy:
+      m_strongAccuracyUpgraded = true;
+      break;
+   case SkillUpgrade::eSuperCharge:
+      m_superChargeUpgraded = true;
+      m_superAttackKills = std::min(
+
+         m_superAttackKills,
+         GetSuperAttackKillsRequired());
+      break;
+   case SkillUpgrade::eEvasion:
+      ++m_evasionUpgradeCount;
+      break;
+   case SkillUpgrade::eDefense:
+      ++m_defenseUpgradeCount;
+      break;
+   }
+   --m_skillPoints;
+   return true;
+}
+
+bool Character::RegisterMonsterKill()
+{
+
+   if (IsSuperAttackReady())
+   {
+
+     return false;
+   }
+
+   ++m_superAttackKills;
+   if (m_superAttackKills > GetSuperAttackKillsRequired())
+   {
+
+      m_superAttackKills = GetSuperAttackKillsRequired();
+   }
+   return IsSuperAttackReady();
+}
+
+bool Character::ConsumeSuperAttackCharge()
+{
+
+   if (!IsSuperAttackReady())
+   {
+
+     return false;
+   }
+
+   m_superAttackKills = 0;
+   return true;
+}
+
+bool Character::IsAlive() const
+{
+
+   return m_health > 0;
+}
+
+int Character::TakeDamage(int amount)
+{
+
+   const int damage = std::max(0, amount);
+   const int actualDamage = std::min(m_health, damage);
+   m_health -= actualDamage;
+   return actualDamage;
+}
+
+int Character::Heal(int amount)
+{
+
+   const int healing = std::max(0, amount);
+   const int actualHealing = std::min(m_maxHealth - m_health, healing);
+   m_health += actualHealing;
+   return actualHealing;
+}
+
+void Character::AddPotion(int healingAmount)
+{
+
+   m_inventory.AddPotion(healingAmount);
+}
+
+void Character::AddPotion(PotionType type)
+{
+
+   m_inventory.AddPotion(type);
+}
+
+bool Character::UsePotion()
+{
+
+   return m_inventory.UsePotion(*this);
+}
+
+bool Character::UsePotion(PotionType type)
+{
+
+   return m_inventory.UsePotion(*this, type);
+}
+
+int Character::GetPotionCount() const
+{
+
+   return m_inventory.GetPotionCount();
+}
+int Character::GetPotionCount(PotionType type) const
+{
+
+   return m_inventory.GetPotionCount(type);
+}
+
+Warrior::Warrior()
+   : Character{ "Воин", WARRIOR_HEALTH }
+
+{
+}
+
+std::string_view Warrior::GetClassName() const
+{
+
+   return "Воин";
+}
+
+std::string_view Warrior::GetClassDescription() const
+{
+
+   return "Выносливый боец ближнего боя";
+}
+
+int Warrior::GetAttackDamage() const
+{
+
+   return WARRIOR_DAMAGE + GetDamageBonus();
+}
+
+int Warrior::GetBaseEvasionBonus() const
+{
+
+   return 0;
+}
+
+std::string_view Warrior::GetAttackName(AttackSkill skill) const
+{
+
+   switch (skill)
+   {
+   case AttackSkill::eBasic:
+
+     return "Рубящий удар";
+   case AttackSkill::eStrong:
+
+     return "Сокрушительный удар";
+   case AttackSkill::eSuper:
+
+     return "Удар титана";
+   }
+   return {};
+}
+
+Mage::Mage()
+   : Character{ "Маг", MAGE_HEALTH }
+
+{
+}
+
+std::string_view Mage::GetClassName() const
+{
+
+   return "Маг";
+}
+
+std::string_view Mage::GetClassDescription() const
+{
+
+   return "Сбалансированный маг дальнего боя, уклонение +5%";
+}
+
+int Mage::GetAttackDamage() const
+{
+
+   return MAGE_DAMAGE + GetDamageBonus();
+}
+
+int Mage::GetBaseEvasionBonus() const
+{
+   return 5;
+
+}
+
+std::string_view Mage::GetAttackName(AttackSkill skill) const
+{
+
+   switch (skill)
+   {
+   case AttackSkill::eBasic:
+
+     return "Магическая стрела";
+   case AttackSkill::eStrong:
+
+     return "Огненный шар";
+   case AttackSkill::eSuper:
+
+     return "Метеоритный дождь";
+   }
+   return {};
+}
+
+Rogue::Rogue()
+   : Character{ "Разбойник", ROGUE_HEALTH - 20 }
+
+{
+}
+
+std::string_view Rogue::GetClassName() const
+{
+
+   return "Разбойник";
+}
+
+std::string_view Rogue::GetClassDescription() const
+{
+
+   return "Скоростной удар с высоким уроном, уклонение +10%";
+}
+
+int Rogue::GetAttackDamage() const
+{
+
+   return ROGUE_DAMAGE + GetDamageBonus();
+}
+
+int Rogue::GetBaseEvasionBonus() const
+{
+
+   return 10;
+}
+
+std::string_view Rogue::GetAttackName(AttackSkill skill) const
+{
+
+   switch (skill)
+   {
+   case AttackSkill::eBasic:
+
+     return "Быстрый выпад";
+   case AttackSkill::eStrong:
+
+     return "Коварный удар";
+   case AttackSkill::eSuper:
+
+     return "Смертельный выпад";
+   }
+   return {};
+}
+
+Paladin::Paladin()
+   : Character{ "Паладин", 140 }
+
+{
+}
+std::string_view Paladin::GetClassName() const { return "Паладин"; }
+std::string_view Paladin::GetClassDescription() const
+{
+
+   return "Живучий защитник, снижает входящий урон на 2";
+}
+int Paladin::GetAttackDamage() const { return 7 + GetDamageBonus(); }
+int Paladin::GetDamageReduction() const
+{
+
+   return 2 + GetDefenseUpgradeReduction();
+}
+int Paladin::GetBaseEvasionBonus() const { return 0; }
+std::string_view Paladin::GetAttackName(AttackSkill skill) const
+{
+
+   switch (skill)
+   {
+   case AttackSkill::eBasic: return "Священный удар";
+   case AttackSkill::eStrong: return "Щит праведника";
+   case AttackSkill::eSuper: return "Божественный суд";
+   }
+   return {};
+}
+
+Ranger::Ranger()
+   : Character{ "Следопыт", 75 }
+
+{
+}
+std::string_view Ranger::GetClassName() const { return "Следопыт"; }
+std::string_view Ranger::GetClassDescription() const
+{
+
+   return "Меткий стрелок, обычная атака точнее на 10%";
+}
+int Ranger::GetAttackDamage() const { return 11 + GetDamageBonus(); }
+int Ranger::GetBasicHitChanceBonus() const { return 10; }
+int Ranger::GetBaseEvasionBonus() const { return 5; }
+std::string_view Ranger::GetAttackName(AttackSkill skill) const
+{
+
+   switch (skill)
+   {
+   case AttackSkill::eBasic: return "Меткий выстрел";
+   case AttackSkill::eStrong: return "Град стрел";
+   case AttackSkill::eSuper: return "Выстрел охотника";
+   }
+   return {};
+}
+
+Berserker::Berserker()
+   : Character{ "Берсерк", 85 }
+
+{
+}
+std::string_view Berserker::GetClassName() const { return "Берсерк"; }
+std::string_view Berserker::GetClassDescription() const
+{
+
+   return "При HP ниже половины наносит на 3 урона больше";
+}
+int Berserker::GetAttackDamage() const
+{
+
+   const int healthPenalty = GetHealth() < GetMaxHealth() / 2 ? 3 : 0;
+   return 13 + GetDamageBonus() + healthPenalty;
+}
+int Berserker::GetBaseEvasionBonus() const { return 0; }
+std::string_view Berserker::GetAttackName(AttackSkill skill) const
+{
+   switch (skill)
+   {
+   case AttackSkill::eBasic: return "Бешеный рубеж";
+   case AttackSkill::eStrong: return "Разрывной удар";
+   case AttackSkill::eSuper: return "Ярость предков";
+   }
+   return {};
+}
+
+Cleric::Cleric()
+   : Character{ "Клирик", 110 }
+
+{
+}
+std::string_view Cleric::GetClassName() const { return "Клирик"; }
+std::string_view Cleric::GetClassDescription() const
+{
+
+   return "Зелья восстанавливают на 10 HP больше";
+}
+int Cleric::GetAttackDamage() const { return 9 + GetDamageBonus(); }
+int Cleric::GetPotionHealingBonus() const { return 10; }
+int Cleric::GetBaseEvasionBonus() const { return 0; }
+std::string_view Cleric::GetAttackName(AttackSkill skill) const
+{
+
+   switch (skill)
+   {
+   case AttackSkill::eBasic: return "Рассветный луч";
+   case AttackSkill::eStrong: return "Кара небес";
+   case AttackSkill::eSuper: return "Священное сияние";
+   }
+   return {};
+}
+
+Necromancer::Necromancer()
+   : Character{ "Некромант", 70 }
+
+{
+}
+std::string_view Necromancer::GetClassName() const { return "Некромант"; }
+std::string_view Necromancer::GetClassDescription() const
+{
+
+   return "Получает с врагов на 5% монет больше";
+}
+int Necromancer::GetAttackDamage() const { return 11 + GetDamageBonus(); }
+int Necromancer::GetCoinBonus() const { return 5; }
+int Necromancer::GetBaseEvasionBonus() const { return 5; }
+std::string_view Necromancer::GetAttackName(AttackSkill skill) const
+{
+
+   switch (skill)
+   {
+   case AttackSkill::eBasic: return "Костяной снаряд";
+   case AttackSkill::eStrong: return "Мрак могил";
+   case AttackSkill::eSuper: return "Армия теней";
+   }
+   return {};
+}
+
+Assassin::Assassin()
+   : Character{ "Ассасин", 65 }
+
+{
+}
+std::string_view Assassin::GetClassName() const { return "Ассасин"; }
+std::string_view Assassin::GetClassDescription() const
+{
+
+   return "Сильная атака точнее на 10%, уклонение +15%";
+}
+int Assassin::GetAttackDamage() const { return 14 + GetDamageBonus(); }
+int Assassin::GetStrongHitChanceBonus() const { return 10; }
+int Assassin::GetBaseEvasionBonus() const { return 15; }
+std::string_view Assassin::GetAttackName(AttackSkill skill) const
+{
+
+   switch (skill)
+   {
+   case AttackSkill::eBasic: return "Тихий клинок";
+   case AttackSkill::eStrong: return "Удар в спину";
+   case AttackSkill::eSuper: return "Тень смерти";
+   }
+   return {};
+}
+
+Druid::Druid()
+   : Character{ "Друид", 115 }
+
+{
+}
+std::string_view Druid::GetClassName() const { return "Друид"; }
+std::string_view Druid::GetClassDescription() const
+{
+
+   return "Монеты врагов +2%, уклонение +5%";
+}
+int Druid::GetAttackDamage() const { return 9 + GetDamageBonus(); }
+int Druid::GetCoinBonus() const { return 2; }
+int Druid::GetBaseEvasionBonus() const { return 5; }
+std::string_view Druid::GetAttackName(AttackSkill skill) const
+{
+
+   switch (skill)
+   {
+   case AttackSkill::eBasic: return "Шипы лозы";
+   case AttackSkill::eStrong: return "Удар медведя";
+   case AttackSkill::eSuper: return "Гнев природы";
+   }
+   return {};
+}
+
+}
+monster.hpp:
+
+   #pragma once
+
+   #include <memory>
+   #include <random>
+   #include <string_view>
+
+   namespace dnd
+   {
+
+   class Character;
+
+   class Monster
+   {
+   private:
+
+      int m_health;
+      int m_attackDamage;
+      int m_experienceReward;
+      int m_coinReward;
+
+   protected:
+      Monster(
+         int health,
+         int attackDamage,
+         int experienceReward,
+         int coinReward,
+         int statPercent);
+
+   public:
+      virtual ~Monster() noexcept = default;
+
+      [[nodiscard]] int GetHealth() const;
+      [[nodiscard]] bool IsAlive() const;
+      [[nodiscard]] virtual std::string_view GetName() const = 0;
+      [[nodiscard]] int GetAttackDamage() const;
+      [[nodiscard]] int GetExperienceReward() const;
+      [[nodiscard]] int GetCoinReward() const;
+      [[nodiscard]] bool DropsPotion(std::mt19937& randomEngine) const;
+
+      int TakeDamage(int amount);
+      [[nodiscard]] int RollAttackDamage(std::mt19937& randomEngine) const;
+      int Attack(Character& target, std::mt19937& randomEngine) const;
+   };
+
+   class Goblin final : public Monster
+   {
+   public:
+
+      explicit Goblin(int statPercent = 100);
+      [[nodiscard]] std::string_view GetName() const override;
+   };
+
+   class Skeleton final : public Monster
+   {
+   public:
+
+      explicit Skeleton(int statPercent = 100);
+      [[nodiscard]] std::string_view GetName() const override;
+   };
+
+   class Orc final : public Monster
+   {
+   public:
+
+      explicit Orc(int statPercent = 100);
+      [[nodiscard]] std::string_view GetName() const override;
+   };
+class DungeonBoss final : public Monster
+{
+public:
+
+   explicit DungeonBoss(int healthOrStatPercent = 100);
+   [[nodiscard]] std::string_view GetName() const override;
+};
+
+class Slime final : public Monster
+{
+public:
+
+   explicit Slime(int statPercent = 100);
+   [[nodiscard]] std::string_view GetName() const override;
+};
+
+class Wolf final : public Monster
+{
+public:
+
+   explicit Wolf(int statPercent = 100);
+   [[nodiscard]] std::string_view GetName() const override;
+};
+
+class Bandit final : public Monster
+{
+public:
+
+   explicit Bandit(int statPercent = 110);
+   [[nodiscard]] std::string_view GetName() const override;
+};
+
+class Wraith final : public Monster
+{
+public:
+
+   explicit Wraith(int statPercent = 110);
+   [[nodiscard]] std::string_view GetName() const override;
+};
+
+class Troll final : public Monster
+{
+public:
+
+   explicit Troll(int statPercent = 120);
+   [[nodiscard]] std::string_view GetName() const override;
+};
+
+class Demon final : public Monster
+{
+public:
+
+   explicit Demon(int statPercent = 120);
+   [[nodiscard]] std::string_view GetName() const override;
+};
+
+class MiniBoss final : public Monster
+{
+public:
+
+   explicit MiniBoss(int healthOrStatPercent = 100);
+   [[nodiscard]] std::string_view GetName() const override;
+};
+
+class GiantRat final : public Monster
+{
+public:
+
+   explicit GiantRat(int statPercent = 100);
+   [[nodiscard]] std::string_view GetName() const override;
+};
+
+class Cultist final : public Monster
+{
+public:
+
+   explicit Cultist(int statPercent = 100);
+   [[nodiscard]] std::string_view GetName() const override;
+};
+
+class Dragon final : public Monster
+{
+public:
+
+   explicit Dragon(int statPercent = 100);
+   [[nodiscard]] std::string_view GetName() const override;
+};
+
+[[nodiscard]] std::unique_ptr<Monster> CreateRandomMonster(
+   std::mt19937& randomEngine,
+   int statPercent = 100);
+
+}
+monster.cpp:
+
+   #include "monster.hpp"
+
+   #include "character.hpp"
+   #include "game_constants.hpp"
+
+   #include <algorithm>
+   #include <random>
+   #include <stdexcept>
+
+   namespace dnd
+   {
+
+   namespace
+   {
+
+   int ScaleEnemyStat(int stat, int statPercent)
+   {
+
+      if (statPercent < 100 || statPercent > 200)
+      {
+
+         throw std::invalid_argument{
+            "Множитель характеристик монстров должен быть от 100 до 200%"
+
+         };
+      }
+      return std::max(1, (stat * statPercent + 50) / 100);
+   }
+
+   }
+
+   Monster::Monster(
+      int health,
+      int attackDamage,
+      int experienceReward,
+      int coinReward,
+      int statPercent)
+      : m_health{ ScaleEnemyStat(health, statPercent) }
+      , m_attackDamage{ ScaleEnemyStat(attackDamage, statPercent) }
+      , m_experienceReward{ experienceReward }
+      , m_coinReward{ coinReward }
+
+   {
+   }
+
+   int Monster::GetHealth() const
+   {
+
+      return m_health;
+   }
+
+   bool Monster::IsAlive() const
+   {
+
+      return m_health > 0;
+   }
+
+   int Monster::GetAttackDamage() const
+   {
+
+      return m_attackDamage;
+   }
+
+   int Monster::GetExperienceReward() const
+   {
+
+      return m_experienceReward;
+   }
+
+   int Monster::GetCoinReward() const
+   {
+
+      return m_coinReward;
+}
+
+bool Monster::DropsPotion(std::mt19937& randomEngine) const
+{
+
+   if (m_experienceReward == 0)
+   {
+
+     return false;
+   }
+
+   std::uniform_int_distribution<int> dropDistribution{ 1, 100 };
+   return dropDistribution(randomEngine) <= POTION_DROP_CHANCE;
+}
+
+int Monster::TakeDamage(int amount)
+{
+
+   const int damage = std::max(0, amount);
+   const int actualDamage = std::min(m_health, damage);
+   m_health -= actualDamage;
+   return actualDamage;
+}
+
+int Monster::RollAttackDamage(std::mt19937& randomEngine) const
+{
+
+   const int baseDamage = GetAttackDamage();
+   std::uniform_int_distribution<int> damageDistribution{
+
+      std::max(1, baseDamage - DAMAGE_VARIANCE),
+      baseDamage + DAMAGE_VARIANCE
+   };
+   return damageDistribution(randomEngine);
+}
+
+int Monster::Attack(Character& target, std::mt19937& randomEngine) const
+{
+
+   if (target.TryEvade(randomEngine))
+   {
+
+     return 0;
+   }
+
+   int damage = RollAttackDamage(randomEngine);
+   damage = std::max(0, damage - target.GetDamageReduction());
+   damage = std::max(0, damage
+
+      - (target.GetStoneSkinTurns() > 0 ? STONE_SKIN_REDUCTION : 0));
+   target.AdvanceStoneSkinTurn();
+   return target.TakeDamage(damage);
+}
+
+Goblin::Goblin(int statPercent)
+   : Monster{
+      GOBLIN_HEALTH,
+      GOBLIN_DAMAGE,
+      WEAK_MONSTER_EXPERIENCE,
+      WEAK_MONSTER_COINS,
+      statPercent
+   }
+
+{
+}
+
+std::string_view Goblin::GetName() const
+{
+
+   return "Гоблин";
+}
+
+Skeleton::Skeleton(int statPercent)
+   : Monster{
+      SKELETON_HEALTH,
+      SKELETON_DAMAGE,
+     MEDIUM_MONSTER_EXPERIENCE,
+     MEDIUM_MONSTER_COINS,
+      statPercent
+   }
+{
+}
+
+std::string_view Skeleton::GetName() const
+{
+
+   return "Скелет";
+}
+
+Orc::Orc(int statPercent)
+   : Monster{
+      ORC_HEALTH,
+      ORC_DAMAGE,
+      STRONG_MONSTER_EXPERIENCE,
+      STRONG_MONSTER_COINS,
+      statPercent
+   }
+
+{
+}
+
+std::string_view Orc::GetName() const
+{
+
+   return "Орк";
+}
+
+DungeonBoss::DungeonBoss(int healthOrStatPercent)
+   : Monster{
+      healthOrStatPercent == 110
+         ? 150
+         : (healthOrStatPercent == 130 ? 170 : 120),
+      BOSS_DAMAGE,
+      0,
+      0,
+      100
+   }
+
+{
+}
+
+std::string_view DungeonBoss::GetName() const
+{
+
+   return "Хранитель подземелья";
+}
+
+Slime::Slime(int statPercent)
+   : Monster{
+      SLIME_HEALTH,
+      SLIME_DAMAGE,
+      SLIME_EXPERIENCE,
+      SLIME_COINS,
+      statPercent
+   }
+
+{
+}
+std::string_view Slime::GetName() const { return "Слизень"; }
+
+Wolf::Wolf(int statPercent)
+   : Monster{
+      WOLF_HEALTH,
+      WOLF_DAMAGE,
+      WOLF_EXPERIENCE,
+      WOLF_COINS,
+      statPercent
+   }
+
+{
+}
+std::string_view Wolf::GetName() const { return "Волк"; }
+Bandit::Bandit(int statPercent)
+   : Monster{
+      BANDIT_HEALTH,
+      BANDIT_DAMAGE,
+      BANDIT_EXPERIENCE,
+      BANDIT_COINS,
+      statPercent
+   }
+
+{
+}
+std::string_view Bandit::GetName() const { return "Бандит"; }
+
+Wraith::Wraith(int statPercent)
+   : Monster{
+      WRAITH_HEALTH,
+      WRAITH_DAMAGE,
+      WRAITH_EXPERIENCE,
+      WRAITH_COINS,
+      statPercent
+   }
+
+{
+}
+std::string_view Wraith::GetName() const { return "Призрак"; }
+
+Troll::Troll(int statPercent)
+   : Monster{
+      TROLL_HEALTH,
+      TROLL_DAMAGE,
+      TROLL_EXPERIENCE,
+      TROLL_COINS,
+      statPercent
+   }
+
+{
+}
+std::string_view Troll::GetName() const { return "Тролль"; }
+
+Demon::Demon(int statPercent)
+   : Monster{
+      DEMON_HEALTH,
+      DEMON_DAMAGE,
+      DEMON_EXPERIENCE,
+      DEMON_COINS,
+      statPercent
+   }
+
+{
+}
+std::string_view Demon::GetName() const { return "Демон"; }
+
+MiniBoss::MiniBoss(int healthOrStatPercent)
+   : Monster{
+      healthOrStatPercent == 110
+         ? 110
+         : (healthOrStatPercent == 130 ? 130 : 90),
+     MINI_BOSS_DAMAGE,
+     MINI_BOSS_EXPERIENCE,
+     MINI_BOSS_COINS,
+      100
+   }
+
+{
+}
+std::string_view MiniBoss::GetName() const { return "Страж глубин"; }
+
+GiantRat::GiantRat(int statPercent)
+   : Monster{
+      RAT_HEALTH,
+      RAT_DAMAGE,
+      RAT_EXPERIENCE,
+      RAT_COINS,
+      statPercent
+   }
+{
+}
+std::string_view GiantRat::GetName() const { return "Крыса-мутант"; }
+
+Cultist::Cultist(int statPercent)
+   : Monster{
+      CULTIST_HEALTH,
+      CULTIST_DAMAGE,
+      CULTIST_EXPERIENCE,
+      CULTIST_COINS,
+      statPercent
+   }
+
+{
+}
+std::string_view Cultist::GetName() const { return "Культист"; }
+
+Dragon::Dragon(int statPercent)
+   : Monster{
+      DRAGON_HEALTH,
+      DRAGON_DAMAGE,
+      DRAGON_EXPERIENCE,
+      DRAGON_COINS,
+      statPercent
+   }
+
+{
+}
+std::string_view Dragon::GetName() const { return "Дракон"; }
+
+std::unique_ptr<Monster> CreateRandomMonster(
+   std::mt19937& randomEngine,
+   int statPercent)
+
+{
+   std::uniform_int_distribution<int> typeDistribution{ 0, 11 };
+   switch (typeDistribution(randomEngine))
+   {
+   case 0:
+     return std::make_unique<Goblin>(statPercent);
+   case 1:
+     return std::make_unique<Slime>(statPercent);
+   case 2:
+     return std::make_unique<Wolf>(statPercent);
+   case 3:
+     return std::make_unique<Skeleton>(statPercent);
+   case 4:
+     return std::make_unique<Bandit>(statPercent);
+   case 5:
+     return std::make_unique<Wraith>(statPercent);
+   case 6:
+     return std::make_unique<Orc>(statPercent);
+   case 7:
+     return std::make_unique<Troll>(statPercent);
+   case 8:
+     return std::make_unique<Demon>(statPercent);
+   case 9:
+     return std::make_unique<GiantRat>(statPercent);
+   case 10:
+     return std::make_unique<Cultist>(statPercent);
+   default:
+     return std::make_unique<Dragon>(statPercent);
+   }
+
+}
+
+}
+dungeon.hpp:
+
+   #pragma once
+
+   #include "room.hpp"
+
+   #include <cstddef>
+   #include <memory>
+   #include <random>
+   #include <vector>
+
+   namespace dnd
+   {
+
+   template <typename Coordinate>
+   struct GridPosition
+   {
+
+      Coordinate column;
+      Coordinate row;
+
+      friend constexpr GridPosition operator+(
+         const GridPosition& left,
+         const GridPosition& right)
+
+      {
+         return { left.column + right.column, left.row + right.row };
+
+      }
+
+      friend constexpr bool operator==(
+         const GridPosition&,
+         const GridPosition&) = default;
+
+   };
+
+   using RoomPosition = GridPosition<std::size_t>;
+
+   class Dungeon
+   {
+   private:
+
+      std::vector<std::unique_ptr<Room>> m_rooms;
+      std::size_t m_currentRoomId;
+      std::size_t m_bossRoomId;
+      std::size_t m_shopRoomId;
+      std::mt19937 m_randomEngine;
+      std::vector<RoomPosition> m_roomPositions;
+      int m_monsterSpawnPercent;
+      int m_enemyStatPercent;
+
+      void GenerateConnections();
+      Direction ConnectRooms(
+
+         std::size_t firstRoomId,
+         std::size_t secondRoomId,
+         Direction direction);
+      void PopulateFirstVisit(Room& room);
+
+   public:
+      explicit Dungeon(int roomCount);
+      Dungeon(int roomCount, std::mt19937::result_type seed);
+      Dungeon(int roomCount, int monsterSpawnPercent, int enemyStatPercent);
+      Dungeon(
+         int roomCount,
+         int monsterSpawnPercent,
+         int enemyStatPercent,
+         std::mt19937::result_type seed);
+
+      [[nodiscard]] Room& GetCurrentRoom();
+      [[nodiscard]] const Room& GetCurrentRoom() const;
+      [[nodiscard]] const Room& GetRoom(std::size_t roomId) const;
+   [[nodiscard]] RoomPosition GetRoomPosition(std::size_t roomId) const;
+   [[nodiscard]] int GetRoomCount() const;
+   [[nodiscard]] std::size_t GetBossRoomId() const;
+   [[nodiscard]] std::size_t GetShopRoomId() const;
+   [[nodiscard]] int GetMonsterSpawnPercent() const;
+   [[nodiscard]] int GetEnemyStatPercent() const;
+   bool Move(Direction direction);
+};
+
+}
+dungeon.cpp:
+
+   #include "dungeon.hpp"
+
+   #include "game_constants.hpp"
+
+   #include <random>
+   #include <stdexcept>
+   #include <utility>
+   #include <vector>
+
+   namespace dnd
+   {
+
+   namespace
+   {
+
+   std::size_t BossRoomIndex(int roomCount)
+   {
+
+      if (roomCount < MIN_ROOM_COUNT || roomCount > MAX_ROOM_COUNT)
+      {
+
+         throw std::invalid_argument{ "Количество комнат должно быть от 2 до 35" };
+      }
+      return static_cast<std::size_t>(roomCount - 1);
+   }
+
+   template <typename Value>
+   constexpr bool IsWithinBounds(Value value, Value upperExclusive)
+   {
+
+      return value >= Value{ 0 } && value < upperExclusive;
+   }
+
+   }
+
+   Dungeon::Dungeon(int roomCount)
+      : Dungeon{
+         roomCount,
+         MONSTER_SPAWN_PERCENT,
+         100,
+         std::random_device{}()
+      }
+
+   {
+   }
+
+   Dungeon::Dungeon(int roomCount, std::mt19937::result_type seed)
+      : Dungeon{ roomCount, MONSTER_SPAWN_PERCENT, 100, seed }
+
+   {
+   }
+
+   Dungeon::Dungeon(int roomCount, int monsterSpawnPercent, int enemyStatPercent)
+      : Dungeon{
+         roomCount,
+         monsterSpawnPercent,
+         enemyStatPercent,
+         std::random_device{}()
+      }
+
+   {
+   }
+
+   Dungeon::Dungeon(
+      int roomCount,
+      int monsterSpawnPercent,
+      int enemyStatPercent,
+      std::mt19937::result_type seed)
+      : m_currentRoomId{ 0 }
+      , m_bossRoomId{ BossRoomIndex(roomCount) }
+   , m_shopRoomId{ 0 }
+   , m_randomEngine{ seed }
+   , m_roomPositions(static_cast<std::size_t>(roomCount))
+   , m_monsterSpawnPercent{ monsterSpawnPercent }
+   , m_enemyStatPercent{ enemyStatPercent }
+{
+   if (monsterSpawnPercent < 0 || monsterSpawnPercent > 100)
+   {
+
+     throw std::invalid_argument{ "Шанс появления монстра должен быть от 0 до 100%" };
+   }
+   if (enemyStatPercent < 100 || enemyStatPercent > 200)
+   {
+
+     throw std::invalid_argument{
+         "Множитель характеристик монстров должен быть от 100 до 200%"
+
+      };
+   }
+
+   m_rooms.reserve(static_cast<std::size_t>(roomCount));
+   for (int id = 0; id < roomCount; ++id)
+   {
+
+      const bool isBossRoom = static_cast<std::size_t>(id) == m_bossRoomId;
+      m_rooms.push_back(std::make_unique<Room>(static_cast<std::size_t>(id), isBossRoom));
+   }
+
+   GenerateConnections();
+   if (m_bossRoomId > 0)
+   {
+
+      std::uniform_int_distribution<std::size_t> shopDistribution{
+         0, m_bossRoomId - 1
+
+      };
+      m_shopRoomId = shopDistribution(m_randomEngine);
+   }
+   m_rooms[m_shopRoomId]->SetShop(true);
+   if (m_bossRoomId > 2 && m_enemyStatPercent >= 110)
+   {
+      std::uniform_int_distribution<std::size_t> miniBossDistribution{
+
+         1, m_bossRoomId - 1
+      };
+      std::size_t miniBossRoomId = miniBossDistribution(m_randomEngine);
+     if (miniBossRoomId == m_shopRoomId)
+      {
+
+         miniBossRoomId = miniBossRoomId == m_bossRoomId - 1
+            ? 1
+            : miniBossRoomId + 1;
+
+      }
+      m_rooms[miniBossRoomId]->SetMonster(
+
+         std::make_unique<MiniBoss>(m_enemyStatPercent));
+   }
+   m_rooms[m_bossRoomId]->SetMonster(
+
+      std::make_unique<DungeonBoss>(m_enemyStatPercent));
+   m_rooms.front()->MarkVisited();
+}
+
+Room& Dungeon::GetCurrentRoom()
+{
+
+   return *m_rooms[m_currentRoomId];
+}
+
+const Room& Dungeon::GetCurrentRoom() const
+{
+
+   return *m_rooms[m_currentRoomId];
+}
+
+const Room& Dungeon::GetRoom(std::size_t roomId) const
+{
+
+   return *m_rooms.at(roomId);
+}
+RoomPosition Dungeon::GetRoomPosition(std::size_t roomId) const
+{
+
+   return m_roomPositions.at(roomId);
+}
+
+int Dungeon::GetRoomCount() const
+{
+
+   return static_cast<int>(m_rooms.size());
+}
+
+std::size_t Dungeon::GetBossRoomId() const
+{
+
+   return m_bossRoomId;
+}
+
+std::size_t Dungeon::GetShopRoomId() const
+{
+
+   return m_shopRoomId;
+}
+
+int Dungeon::GetMonsterSpawnPercent() const
+{
+
+   return m_monsterSpawnPercent;
+}
+
+int Dungeon::GetEnemyStatPercent() const
+{
+
+   return m_enemyStatPercent;
+}
+
+bool Dungeon::Move(Direction direction)
+{
+
+   Room& currentRoom = GetCurrentRoom();
+   if (!currentRoom.IsInspected() || currentRoom.HasLiveMonster())
+   {
+
+     return false;
+   }
+
+   const auto nextRoomId = currentRoom.GetConnectedRoom(direction);
+   if (!nextRoomId.has_value())
+   {
+
+     return false;
+   }
+
+   m_currentRoomId = *nextRoomId;
+   Room& nextRoom = GetCurrentRoom();
+   if (nextRoom.MarkVisited())
+   {
+
+      PopulateFirstVisit(nextRoom);
+   }
+   return true;
+}
+
+void Dungeon::GenerateConnections()
+{
+
+   struct ConnectionCandidate
+   {
+
+      std::size_t parentRoomId;
+      Direction direction;
+      RoomPosition position;
+   };
+
+   std::vector<bool> occupied(DUNGEON_GRID_COLUMNS * DUNGEON_GRID_ROWS, false);
+   m_roomPositions[0] = RoomPosition{
+
+      DUNGEON_GRID_COLUMNS / 2,
+      DUNGEON_GRID_ROWS / 2
+   };
+occupied[m_roomPositions[0].row * DUNGEON_GRID_COLUMNS
+      + m_roomPositions[0].column] = true;
+
+const auto offsetFor = [](Direction direction)
+{
+
+   switch (direction)
+   {
+   case Direction::eNorth:
+
+     return GridPosition<int>{ 0, -1 };
+   case Direction::eEast:
+
+     return GridPosition<int>{ 1, 0 };
+   case Direction::eSouth:
+
+     return GridPosition<int>{ 0, 1 };
+   case Direction::eWest:
+
+     return GridPosition<int>{ -1, 0 };
+   }
+  return GridPosition<int>{ 0, 0 };
+};
+
+for (std::size_t newRoomId = 1; newRoomId < m_rooms.size(); ++newRoomId)
+{
+
+   std::vector<ConnectionCandidate> candidates;
+   for (std::size_t roomId = 0; roomId < newRoomId; ++roomId)
+   {
+
+     const RoomPosition parentPosition = m_roomPositions[roomId];
+     for (const Direction direction : m_rooms[roomId]->GetFreeDirections())
+     {
+
+         const GridPosition<int> position{
+           static_cast<int>(parentPosition.column),
+           static_cast<int>(parentPosition.row)
+
+         };
+         const GridPosition<int> candidatePosition =
+
+           position + offsetFor(direction);
+        if (!IsWithinBounds(
+
+              candidatePosition.column,
+              static_cast<int>(DUNGEON_GRID_COLUMNS))
+           || !IsWithinBounds(
+              candidatePosition.row,
+              static_cast<int>(DUNGEON_GRID_ROWS)))
+         {
+           continue;
+         }
+
+         const RoomPosition roomPosition{
+           static_cast<std::size_t>(candidatePosition.column),
+           static_cast<std::size_t>(candidatePosition.row)
+
+         };
+        if (!occupied[
+
+              roomPosition.row * DUNGEON_GRID_COLUMNS
+              + roomPosition.column])
+         {
+           candidates.push_back({ roomId, direction, roomPosition });
+         }
+     }
+   }
+
+  if (candidates.empty())
+   {
+
+     throw std::logic_error{ "Не удалось разместить комнату на карте подземелья" };
+   }
+
+   std::uniform_int_distribution<std::size_t> candidateDistribution{
+     0, candidates.size() - 1
+
+   };
+   const ConnectionCandidate& candidate =
+
+     candidates[candidateDistribution(m_randomEngine)];
+   const Direction direction =
+
+     ConnectRooms(candidate.parentRoomId, newRoomId, candidate.direction);
+      m_roomPositions[newRoomId] = candidate.position;
+      occupied[candidate.position.row * DUNGEON_GRID_COLUMNS
+
+            + candidate.position.column] = true;
+
+     if (newRoomId == m_bossRoomId)
+      {
+
+         m_rooms[candidate.parentRoomId]->SetBossDirection(direction);
+      }
+   }
+}
+
+Direction Dungeon::ConnectRooms(
+   std::size_t firstRoomId,
+   std::size_t secondRoomId,
+   Direction direction)
+
+{
+   m_rooms[firstRoomId]->Connect(direction, secondRoomId);
+   m_rooms[secondRoomId]->Connect(Opposite(direction), firstRoomId);
+   return direction;
+
+}
+
+void Dungeon::PopulateFirstVisit(Room& room)
+{
+
+   if (room.IsBossRoom() || room.GetId() == 0)
+   {
+
+     return;
+   }
+
+   std::uniform_int_distribution<int> spawnDistribution{ 1, 100 };
+   if (spawnDistribution(m_randomEngine) <= m_monsterSpawnPercent)
+   {
+
+     room.SetMonster(CreateRandomMonster(m_randomEngine, m_enemyStatPercent));
+   }
+}
+
+}
+room.hpp:
+
+   #pragma once
+
+#include "monster.hpp"
+
+#include <array>
+#include <cstddef>
+#include <memory>
+#include <optional>
+#include <string_view>
+#include <vector>
+
+namespace dnd
+{
+
+enum class Direction
+{
+
+   eNorth,
+   eEast,
+   eSouth,
+   eWest
+};
+
+struct Exit
+{
+
+   Direction direction;
+   std::size_t roomId;
+};
+
+[[nodiscard]] Direction Opposite(Direction direction);
+[[nodiscard]] std::string_view DirectionName(Direction direction);
+
+class Room
+{
+private:
+
+   std::size_t m_id;
+   bool m_isBossRoom;
+   bool m_isVisited{ false };
+   bool m_isInspected{ false };
+   bool m_isShop{ false };
+   std::array<std::optional<std::size_t>, 4> m_exits{};
+   std::optional<Direction> m_bossDirection;
+   std::unique_ptr<Monster> m_monster;
+
+public:
+   Room(std::size_t id, bool isBossRoom);
+
+[[nodiscard]]    std::size_t GetId() const;                             direction)  const;
+[[nodiscard]]    bool IsBossRoom() const;
+[[nodiscard]]    bool IsVisited() const;
+[[nodiscard]]    bool IsInspected() const;
+[[nodiscard]]    bool HasLiveMonster() const;
+[[nodiscard]]    bool IsShop() const;
+[[nodiscard]]    Monster* GetMonster();
+[[nodiscard]]    const Monster* GetMonster() const;
+[[nodiscard]]    std::optional<Direction> GetBossDirection() const;
+[[nodiscard]]    std::optional<std::size_t> GetConnectedRoom(Direction
+[[nodiscard]]    std::vector<Exit> GetExits() const;
+[[nodiscard]]    std::vector<Direction> GetFreeDirections() const;
+
+bool MarkVisited();
+void MarkInspected();
+void Connect(Direction direction, std::size_t roomId);
+void SetBossDirection(Direction direction);
+void SetMonster(std::unique_ptr<Monster> monster);
+void SetShop(bool isShop);
+};
+}
+room.cpp:
+
+   #include "room.hpp"
+
+   #include <array>
+   #include <utility>
+
+   namespace dnd
+   {
+
+   namespace
+   {
+   constexpr std::array<Direction, 4> DIRECTIONS{
+
+      Direction::eNorth,
+      Direction::eEast,
+      Direction::eSouth,
+      Direction::eWest
+   };
+
+   std::size_t DirectionIndex(Direction direction)
+   {
+
+      return static_cast<std::size_t>(direction);
+   }
+   }
+
+   Direction Opposite(Direction direction)
+   {
+
+      switch (direction)
+      {
+      case Direction::eNorth:
+
+         return Direction::eSouth;
+      case Direction::eEast:
+
+         return Direction::eWest;
+      case Direction::eSouth:
+
+         return Direction::eNorth;
+      case Direction::eWest:
+
+         return Direction::eEast;
+      }
+      return Direction::eNorth;
+   }
+
+   std::string_view DirectionName(Direction direction)
+   {
+
+      switch (direction)
+      {
+      case Direction::eNorth:
+
+         return "вверх";
+      case Direction::eEast:
+
+         return "направо";
+      case Direction::eSouth:
+
+         return "вниз";
+      case Direction::eWest:
+
+         return "налево";
+      }
+      return "неизвестно";
+   }
+
+   Room::Room(std::size_t id, bool isBossRoom)
+      : m_id{ id }
+      , m_isBossRoom{ isBossRoom }
+
+   {
+   }
+
+   std::size_t Room::GetId() const
+   {
+
+      return m_id;
+   }
+bool Room::IsBossRoom() const
+{
+
+   return m_isBossRoom;
+}
+
+bool Room::IsVisited() const
+{
+
+   return m_isVisited;
+}
+
+bool Room::IsInspected() const
+{
+
+   return m_isInspected;
+}
+
+bool Room::IsShop() const
+{
+
+   return m_isShop;
+}
+
+bool Room::HasLiveMonster() const
+{
+
+   return m_monster != nullptr && m_monster->IsAlive();
+}
+
+Monster* Room::GetMonster()
+{
+
+   return m_monster.get();
+}
+
+const Monster* Room::GetMonster() const
+{
+
+   return m_monster.get();
+}
+
+std::optional<Direction> Room::GetBossDirection() const
+{
+
+   return m_bossDirection;
+}
+
+std::optional<std::size_t> Room::GetConnectedRoom(Direction direction) const
+{
+
+   return m_exits[DirectionIndex(direction)];
+}
+
+std::vector<Exit> Room::GetExits() const
+{
+
+   std::vector<Exit> exits;
+   for (const Direction direction : DIRECTIONS)
+   {
+
+      const auto roomId = GetConnectedRoom(direction);
+     if (roomId.has_value())
+      {
+
+         exits.push_back(Exit{ direction, *roomId });
+      }
+   }
+   return exits;
+}
+
+std::vector<Direction> Room::GetFreeDirections() const
+{
+
+   std::vector<Direction> directions;
+   for (const Direction direction : DIRECTIONS)
+   {
+
+     if (!GetConnectedRoom(direction).has_value())
+      {
+         directions.push_back(direction);
+
+      }
+   }
+   return directions;
+}
+
+bool Room::MarkVisited()
+{
+
+   const bool isFirstVisit = !m_isVisited;
+   m_isVisited = true;
+   return isFirstVisit;
+}
+
+void Room::MarkInspected()
+{
+
+   m_isInspected = true;
+}
+
+void Room::Connect(Direction direction, std::size_t roomId)
+{
+
+   m_exits[DirectionIndex(direction)] = roomId;
+}
+
+void Room::SetBossDirection(Direction direction)
+{
+
+   m_bossDirection = direction;
+}
+
+void Room::SetMonster(std::unique_ptr<Monster> monster)
+{
+
+   m_monster = std::move(monster);
+}
+
+void Room::SetShop(bool isShop)
+{
+
+   m_isShop = isShop;
+}
+
+}
+item.hpp:
+
+   #pragma once
+
+   namespace dnd
+   {
+
+   class Character;
+
+   enum class PotionType
+   {
+
+      eSmallHealth,
+      eMediumHealth,
+      eLargeHealth,
+      eStoneSkin,
+      eStrength
+   };
+
+   class Item
+   {
+   private:
+
+      int m_healingAmount;
+      PotionType m_type;
+
+   public:
+      Item(PotionType type, int healingAmount);
+
+      bool Use(Character& target) const;
+      [[nodiscard]] PotionType GetType() const;
+   };
+
+   }
+item.cpp:
+
+   #include "item.hpp"
+
+   #include "character.hpp"
+
+   namespace dnd
+   {
+
+   Item::Item(PotionType type, int healingAmount)
+      : m_healingAmount{ healingAmount }
+      , m_type{ type }
+
+   {
+   }
+
+   bool Item::Use(Character& target) const
+   {
+
+      switch (m_type)
+      {
+      case PotionType::eSmallHealth:
+      case PotionType::eMediumHealth:
+      case PotionType::eLargeHealth:
+
+         return target.Heal(m_healingAmount + target.GetPotionHealingBonus()) > 0;
+      case PotionType::eStoneSkin:
+
+         target.ApplyStoneSkin(BUFF_TURNS);
+         return true;
+      case PotionType::eStrength:
+         target.ApplyStrength(BUFF_TURNS);
+         return true;
+      }
+      return false;
+   }
+
+   PotionType Item::GetType() const
+   {
+
+      return m_type;
+   }
+   }
+inventory.hpp:
+
+   #pragma once
+
+   #include "item.hpp"
+
+   #include <array>
+   #include <vector>
+
+   namespace dnd
+   {
+
+   class Character;
+
+   class Inventory
+   {
+   private:
+
+      std::vector<Item> m_potions;
+      [[nodiscard]] std::size_t FindPotionIndex(PotionType type) const;
+
+   public:
+      void AddPotion(int healingAmount);
+      void AddPotion(PotionType type);
+      bool UsePotion(Character& owner);
+      bool UsePotion(Character& owner, PotionType type);
+      [[nodiscard]] int GetPotionCount() const;
+      [[nodiscard]] int GetPotionCount(PotionType type) const;
+
+   };
+
+   }
+inventory.cpp:
+
+   #include "inventory.hpp"
+
+   #include "character.hpp"
+   #include "game_constants.hpp"
+
+   namespace dnd
+   {
+
+   void Inventory::AddPotion(int healingAmount)
+   {
+
+      m_potions.emplace_back(PotionType::eSmallHealth, healingAmount);
+   }
+
+   void Inventory::AddPotion(PotionType type)
+   {
+
+      switch (type)
+      {
+      case PotionType::eSmallHealth:
+
+         m_potions.emplace_back(type, POTION_HEAL_AMOUNT);
+         break;
+      case PotionType::eMediumHealth:
+         m_potions.emplace_back(type, MEDIUM_POTION_HEAL_AMOUNT);
+         break;
+      case PotionType::eLargeHealth:
+         m_potions.emplace_back(type, LARGE_POTION_HEAL_AMOUNT);
+         break;
+      case PotionType::eStoneSkin:
+         m_potions.emplace_back(type, 0);
+         break;
+      case PotionType::eStrength:
+         m_potions.emplace_back(type, 0);
+         break;
+      }
+   }
+
+   std::size_t Inventory::FindPotionIndex(PotionType type) const
+   {
+
+      for (std::size_t index = 0; index < m_potions.size(); ++index)
+      {
+
+         if (m_potions[index].GetType() == type)
+         {
+
+            return index;
+         }
+      }
+      return m_potions.size();
+   }
+
+   bool Inventory::UsePotion(Character& owner)
+   {
+
+      if (m_potions.empty() || owner.GetHealth() >= owner.GetMaxHealth())
+      {
+
+         return false;
+      }
+
+      if (!m_potions.front().Use(owner))
+      {
+
+         return false;
+      }
+
+      m_potions.erase(m_potions.begin());
+      return true;
+   }
+
+   int Inventory::GetPotionCount() const
+   {
+   return static_cast<int>(m_potions.size());
+}
+
+bool Inventory::UsePotion(Character& owner, PotionType type)
+{
+
+   const std::size_t index = FindPotionIndex(type);
+   if (index == m_potions.size())
+   {
+
+     return false;
+   }
+   if (!m_potions[index].Use(owner))
+   {
+
+     return false;
+   }
+   m_potions.erase(m_potions.begin() + static_cast<std::ptrdiff_t>(index));
+   return true;
+}
+
+int Inventory::GetPotionCount(PotionType  type)  const
+{
+
+   int count = 0;
+   for (const Item& potion : m_potions)
+   {
+
+     if (potion.GetType() == type)
+      {
+
+         ++count;
+      }
+   }
+   return count;
+}
+
+}
+console_ui.hpp:
+
+   #pragma once
+
+   #include "character.hpp"
+   #include "dungeon.hpp"
+
+   #include <deque>
+   #include <optional>
+   #include <string>
+   #include <string_view>
+   #include <utility>
+   #include <vector>
+
+   namespace dnd
+   {
+
+   enum class EventCategory
+   {
+
+      eInfo,
+      eRoom,
+      eCombat,
+      eHealing,
+      eWarning,
+      eSuccess,
+      eError
+   };
+
+   class ConsoleUI
+   {
+   private:
+
+      struct Event
+      {
+
+         EventCategory category;
+         std::string message;
+      };
+
+      struct Line
+      {
+
+         struct ColoredRange
+         {
+
+            std::size_t start;
+            std::size_t length;
+            EventCategory category;
+         };
+         std::string text;
+         EventCategory category{ EventCategory::eInfo };
+         bool colored{ false };
+         std::size_t colorStart{ 0 };
+         std::size_t colorLength{ 0 };
+         std::vector<ColoredRange> colorRanges;
+         Line() = default;
+         Line(
+            std::string lineText,
+            EventCategory lineCategory,
+            bool isColored,
+            std::size_t start = 0,
+            std::size_t length = 0)
+            : text{ std::move(lineText) }
+            , category{ lineCategory }
+            , colored{ isColored }
+            , colorStart{ start }
+            , colorLength{ length }
+         {
+         }
+      };
+
+      std::deque<Event> m_events;
+   bool m_ansiEnabled{ false };
+   int m_consoleWidth{ 110 };
+
+   void ClearScreen() const;
+   void DrawPanels(
+
+      std::string_view leftTitle,
+      const std::vector<Line>& left,
+      std::string_view rightTitle,
+      const std::vector<Line>& right,
+      std::string_view prompt) const;
+   [[nodiscard]] std::vector<Line> BuildMap(const Dungeon& dungeon, bool isInBattle) const;
+   [[nodiscard]] std::vector<std::string> BuildRoomPicture(const Room& room) const;
+   [[nodiscard]] std::string EventLabel(EventCategory category) const;
+   [[nodiscard]] std::string EventColor(EventCategory category) const;
+
+public:
+   void Initialize();
+   void ClearEvents();
+   void Log(EventCategory category, std::string message);
+   void RenderMainMenu(std::string_view prompt) const;
+   void RenderResult(bool victory) const;
+   void RenderGame(
+      const Character& hero,
+      const Dungeon& dungeon,
+      const std::vector<std::string>& actions,
+      std::string_view prompt,
+      const Monster* battleMonster = nullptr) const;
+
+};
+
+}
+console_ui.cpp:
+
+   #include "console_ui.hpp"
+
+   #include "game_constants.hpp"
+
+   #ifdef _WIN32
+   #include <windows.h>
+   #ifdef GetClassName
+   #undef GetClassName
+   #endif
+   #endif
+
+   #include <algorithm>
+   #include <iomanip>
+   #include <iostream>
+   #include <sstream>
+   #include <utility>
+
+   namespace dnd
+   {
+
+   namespace
+   {
+
+   constexpr std::size_t MAX_EVENTS{ 4 };
+   constexpr std::size_t PANEL_HEIGHT{ 32 };
+   constexpr std::size_t ROOM_PICTURE_WIDTH{ 33 };
+   constexpr std::size_t ROOM_PICTURE_HEIGHT{ 7 };
+   constexpr std::size_t MAP_ROOM_WIDTH{ 5 };
+   constexpr std::size_t MAP_ROOM_HEIGHT{ 3 };
+   constexpr std::size_t MAP_COLUMN_STEP{ 6 };
+   constexpr std::size_t MAP_ROW_STEP{ 4 };
+   constexpr std::size_t MAP_GRID_WIDTH{ DUNGEON_GRID_COLUMNS };
+   constexpr std::size_t MAP_GRID_HEIGHT{ DUNGEON_GRID_ROWS };
+
+   std::pair<std::size_t, std::size_t> PanelWidths(int consoleWidth)
+   {
+
+      const std::size_t terminalWidth = static_cast<std::size_t>(
+         std::max(86, consoleWidth - 1));
+
+      const std::size_t rightWidth = std::clamp(
+         terminalWidth * 42 / 100,
+         std::size_t{ 36 },
+         std::size_t{ 52 });
+
+      return { terminalWidth - rightWidth - 7, rightWidth };
+   }
+
+   std::size_t Utf8Length(std::string_view text)
+   {
+
+      std::size_t length = 0;
+      for (const unsigned char character : text)
+      {
+
+         if ((character & 0xC0U) != 0x80U)
+         {
+
+            ++length;
+         }
+      }
+      return length;
+   }
+
+   std::size_t ByteOffsetForColumn(std::string_view text, std::size_t column)
+   {
+
+      std::size_t byteOffset = 0;
+      std::size_t displayColumn = 0;
+      while (byteOffset < text.size() && displayColumn < column)
+      {
+
+         const unsigned char character = static_cast<unsigned char>(text[byteOffset]);
+      const std::size_t byteLength = (character & 0x80U) == 0
+         ? 1
+         : ((character & 0xE0U) == 0xC0U
+            ? 2
+            : ((character & 0xF0U) == 0xE0U ? 3 : 4));
+
+     if (byteOffset + byteLength > text.size())
+      {
+
+         break;
+      }
+      byteOffset += byteLength;
+      ++displayColumn;
+   }
+   return byteOffset;
+}
+
+std::string FitToWidth(std::string_view text, std::size_t width)
+{
+
+   std::size_t characterCount = 0;
+   std::size_t byteCount = 0;
+   while (byteCount < text.size() && characterCount < width)
+   {
+
+      const unsigned char character = static_cast<unsigned char>(text[byteCount]);
+      const std::size_t byteLength = (character & 0x80U) == 0
+
+         ? 1
+         : ((character & 0xE0U) == 0xC0U ? 2 : ((character & 0xF0U) == 0xE0U ? 3 : 4));
+     if (byteCount + byteLength > text.size())
+      {
+         break;
+      }
+      byteCount += byteLength;
+      ++characterCount;
+   }
+
+   std::string result{ text.substr(0, byteCount) };
+   if (characterCount < width)
+   {
+
+     result.append(width - characterCount, ' ');
+   }
+   return result;
+}
+
+std::string BoxHeader(std::string_view label, std::size_t width)
+{
+
+   const std::size_t innerWidth = width - 2;
+   const std::size_t labelWidth = Utf8Length(label) + 2;
+   const std::size_t leftPadding = (innerWidth - labelWidth) / 2;
+   return "+" + std::string(leftPadding, '-')
+
+      + " " + std::string{ label } + " "
+      + std::string(innerWidth - labelWidth - leftPadding, '-') + "+";
+}
+
+std::string BoxContent(std::string_view text, std::size_t width)
+{
+
+   return "|" + FitToWidth(text, width - 2) + "|";
+}
+
+std::string BoxFooter(std::size_t width)
+{
+
+   return "+" + std::string(width - 2, '-') + "+";
+}
+
+std::string CenteredText(std::string_view text, std::size_t width)
+{
+
+   const std::size_t textWidth = std::min(Utf8Length(text), width);
+   const std::size_t leftPadding = (width - textWidth) / 2;
+   std::string result(leftPadding, ' ');
+   result += FitToWidth(text, textWidth);
+   result.append(width - leftPadding - textWidth, ' ');
+   return result;
+}
+
+std::string RoomNumber(std::size_t roomId)
+{
+
+   std::ostringstream stream;
+   stream << std::setw(2) << std::setfill('0') << roomId + 1;
+   return stream.str();
+}
+
+}
+
+void ConsoleUI::Initialize()
+{
+#ifdef _WIN32
+
+   const HANDLE output = GetStdHandle(STD_OUTPUT_HANDLE);
+   DWORD mode{};
+   if (output != INVALID_HANDLE_VALUE && GetConsoleMode(output, &mode) != 0)
+   {
+
+      m_ansiEnabled =
+         SetConsoleMode(output, mode | ENABLE_VIRTUAL_TERMINAL_PROCESSING) != 0;
+
+      CONSOLE_SCREEN_BUFFER_INFO bufferInfo{};
+     if (GetConsoleScreenBufferInfo(output, &bufferInfo) != 0)
+      {
+
+         m_consoleWidth = bufferInfo.srWindow.Right - bufferInfo.srWindow.Left + 1;
+      }
+   }
+#endif
+}
+
+void ConsoleUI::ClearEvents()
+{
+
+   m_events.clear();
+}
+
+void ConsoleUI::RenderResult(bool victory) const
+{
+
+   std::vector<Line> left{
+      { "", EventCategory::eInfo, false },
+      { "+============+", EventCategory::eInfo, true },
+      { "| " + std::string{ victory ? "ПОБЕДА" : "ПОРАЖЕНИЕ" } + " |",
+       victory ? EventCategory::eSuccess : EventCategory::eError,
+       true },
+      { "+============+", EventCategory::eInfo, true }
+
+   };
+   std::vector<Line> right{
+
+      { victory ? "Подземелье пройдено." : "Герой погиб.",
+       victory ? EventCategory::eSuccess : EventCategory::eError,
+       true }
+   };
+   DrawPanels(
+      "ИТОГ",
+     left,
+      "ИНФОРМАЦИЯ",
+     right,
+      "");
+}
+
+void ConsoleUI::Log(EventCategory category, std::string message)
+{
+
+   m_events.push_back(Event{ category, std::move(message) });
+   if (m_events.size() > MAX_EVENTS)
+   {
+
+      m_events.pop_front();
+   }
+}
+void ConsoleUI::RenderMainMenu(std::string_view prompt) const
+{
+
+   std::vector<Line> left{
+      { "Текстовая пошаговая RPG", EventCategory::eInfo, true },
+      { "", EventCategory::eInfo, false },
+      { "Доступные классы:", EventCategory::eInfo, true },
+      { "Воин — выносливый боец: 120 HP, 6-10 урона", EventCategory::eInfo, false },
+      { "Маг — дальний бой: 100 HP, 8-12 урона, укл. +5%", EventCategory::eInfo, false },
+      { "Разбойник — высокий урон: 60 HP, 10-14 урона, укл. +10%", EventCategory::eInfo, false },
+      { "Паладин — защитник: 140 HP, 5-9 урона, входящий урон -2", EventCategory::eInfo, false },
+      { "Следопыт — меткий стрелок: 75 HP, попадание обычной атаки +10%", EventCategory::eInfo, false },
+      { "Берсерк — ярость: 85 HP, урон 11-15, при HP <50% урон +3", EventCategory::eInfo, false },
+      { "Клирик — целитель: 110 HP, урон 7-11, зелья восстанавливают на 10 HP больше", EventCategory::eInfo, false },
+      { "Некромант — 70 HP, 9-13 урона, монеты врагов +5%", EventCategory::eInfo, false },
+      { "Ассасин — 65 HP, 12-16 урона, укл. +15%, сильная атака точнее на 10%", EventCategory::eInfo, false },
+      { "Друид — 115 HP, 7-11 урона, монеты врагов +2%, укл. +5%", EventCategory::eInfo, false },
+      { "", EventCategory::eInfo, false },
+      { "1. Начать игру", EventCategory::eSuccess, true },
+      { "2. Выход", EventCategory::eInfo, true }
+
+   };
+
+   std::vector<Line> right{
+      { "Текстовая пошаговая RPG о", EventCategory::eInfo, false },
+      { "прохождении подземелья.", EventCategory::eInfo, false },
+      { "", EventCategory::eInfo, false },
+      { "Исследуйте комнаты,", EventCategory::eInfo, false },
+      { "сражайтесь с монстрами и", EventCategory::eInfo, false },
+      { "победите финального босса.", EventCategory::eInfo, false }
+
+   };
+
+   if (!m_events.empty())
+   {
+
+     right.push_back({ "", EventCategory::eInfo, false });
+     right.push_back({ "ПОСЛЕДНЕЕ СОБЫТИЕ", EventCategory::eInfo, true });
+     right.push_back({
+
+         EventLabel(m_events.back().category) + " " + m_events.back().message,
+         m_events.back().category,
+         true
+      });
+   }
+
+   DrawPanels("ПОДЗЕМЕЛЬЕ", left, "ИНФОРМАЦИЯ", right, prompt);
+}
+
+void ConsoleUI::RenderGame(
+   const Character& hero,
+   const Dungeon& dungeon,
+   const std::vector<std::string>& actions,
+   std::string_view prompt,
+   const Monster* battleMonster) const
+
+{
+   const Room& room = dungeon.GetCurrentRoom();
+   std::vector<Line> left;
+   left.push_back({
+      "Комната " + RoomNumber(room.GetId()) + "/" + std::to_string(dungeon.GetRoomCount())
+         + " | " + std::string{ hero.GetClassName() },
+      EventCategory::eInfo,
+     true
+   });
+   left.push_back({
+      "Здоровье: " + std::to_string(hero.GetHealth()) + "/"
+         + std::to_string(hero.GetMaxHealth()) + " HP | Урон: "
+         + std::to_string(hero.GetAttackDamage() - DAMAGE_VARIANCE) + "-"
+         + std::to_string(hero.GetAttackDamage() + DAMAGE_VARIANCE),
+      EventCategory::eInfo,
+     true
+   });
+left.push_back({
+   "Уровень " + std::to_string(hero.GetLevel()) + " | Опыт "
+     + std::to_string(hero.GetExperience()) + "/"
+     + std::to_string(hero.GetExperienceToNextLevel())
+     + " | Очки навыков: " + std::to_string(hero.GetSkillPoints()),
+   EventCategory::eInfo,
+  true
+
+});
+left.push_back({
+
+   "Монеты: " + std::to_string(hero.GetCoins()),
+   EventCategory::eWarning,
+  true
+});
+left.push_back({
+   "Изворотливость: " + std::to_string(hero.GetEvasionChance()) + "%",
+   EventCategory::eSuccess,
+  true
+});
+if (hero.GetStoneSkinTurns() > 0)
+{
+  left.push_back({
+
+     "Каменная кожа: " + std::to_string(hero.GetStoneSkinTurns()) + " ход.",
+     EventCategory::eInfo,
+     true
+   });
+}
+if (hero.GetStrengthTurns() > 0)
+{
+  left.push_back({
+     "Зелье силы: " + std::to_string(hero.GetStrengthTurns()) + " ход.",
+     EventCategory::eWarning,
+     true
+   });
+}
+left.push_back({
+   hero.IsSuperAttackReady()
+     ? "Суперудар: ГОТОВ"
+     : "Суперудар: заряд " + std::to_string(hero.GetSuperAttackKills()) + "/"
+
+         + std::to_string(hero.GetSuperAttackKillsRequired()),
+   hero.IsSuperAttackReady() ? EventCategory::eSuccess : EventCategory::eInfo,
+  true
+});
+left.push_back({ "", EventCategory::eInfo, false });
+left.push_back({ "КОМНАТА", EventCategory::eRoom, true });
+
+for (const std::string& line : BuildRoomPicture(room))
+{
+
+  left.push_back({ line, EventCategory::eRoom, false });
+}
+
+if (room.GetBossDirection().has_value())
+{
+
+  left.push_back({
+     "Внимание: " + std::string{ DirectionName(*room.GetBossDirection()) }
+         + " ведёт к финальному боссу.",
+     EventCategory::eWarning,
+     true
+
+   });
+}
+if (battleMonster != nullptr && battleMonster->IsAlive())
+{
+
+  left.push_back({
+     "БОЙ: " + std::string{ battleMonster->GetName() }
+         + " | HP " + std::to_string(battleMonster->GetHealth())
+         + " | урон "
+         + std::to_string(std::max(
+           1,
+           battleMonster->GetAttackDamage() - DAMAGE_VARIANCE))
+         + "-" + std::to_string(
+           battleMonster->GetAttackDamage() + DAMAGE_VARIANCE),
+     EventCategory::eCombat,
+     true
+   });
+}
+
+const std::size_t leftWidth = PanelWidths(m_consoleWidth).first;
+left.push_back({ "", EventCategory::eInfo, false });
+left.push_back({ BoxHeader("ИНВЕНТАРЬ", leftWidth), EventCategory::eInfo, true });
+const auto addPotionInventoryLine =
+
+   [&](std::string_view name, int count, std::string_view detail)
+{
+
+   const std::string text =
+     std::string{ name } + ": " + std::to_string(count) + " шт." + std::string{ detail };
+
+  left.push_back({
+     BoxContent(text, leftWidth),
+     EventCategory::eHealing,
+     false,
+     1,
+     Utf8Length(name)
+
+   });
+};
+const auto hasAndAdd =
+
+   [&](PotionType type,
+     std::string_view name,
+     std::string_view detail)
+
+{
+   const int count = hero.GetPotionCount(type);
+  if (count > 0)
+   {
+     addPotionInventoryLine(name, count, detail);
+   }
+
+};
+hasAndAdd(
+
+   PotionType::eSmallHealth,
+   "Малое зелье здоровья",
+   " (30 HP)");
+hasAndAdd(
+   PotionType::eMediumHealth,
+   "Среднее зелье здоровья",
+   " (55 HP)");
+hasAndAdd(
+   PotionType::eLargeHealth,
+   "Большое зелье здоровья",
+   " (85 HP)");
+hasAndAdd(
+   PotionType::eStoneSkin,
+   "Зелье каменной кожи",
+   " (урон -4, 3 хода)");
+hasAndAdd(
+   PotionType::eStrength,
+   "Зелье силы",
+   " (+5 урона, 3 хода)");
+left.push_back({ BoxFooter(leftWidth), EventCategory::eInfo, true });
+
+left.push_back({ "", EventCategory::eInfo, false });
+left.push_back({ "ДЕЙСТВИЯ", EventCategory::eInfo, true });
+for (const std::string& action : actions)
+{
+
+  left.push_back({ action, EventCategory::eInfo, false });
+}
+
+left.push_back({ "", EventCategory::eInfo, false });
+left.push_back({ "ПОСЛЕДНИЕ СОБЫТИЯ", EventCategory::eInfo, true });
+if (m_events.empty())
+{
+
+  left.push_back({ "Пока ничего не произошло.", EventCategory::eInfo, false });
+}
+else
+   {
+      for (auto event = m_events.rbegin(); event != m_events.rend(); ++event)
+      {
+         left.push_back({
+            EventLabel(event->category) + " " + event->message,
+            event->category,
+           true
+         });
+      }
+
+   }
+
+   const bool isInBattle = battleMonster != nullptr && battleMonster->IsAlive();
+   DrawPanels(
+
+      "ИГРА",
+     left,
+      "КАРТА ПОДЗЕМЕЛЬЯ",
+      BuildMap(dungeon, isInBattle),
+      prompt);
+}
+
+void ConsoleUI::ClearScreen() const
+{
+
+   if (m_ansiEnabled)
+   {
+
+      std::cout << "\x1b[2J\x1b[H";
+   }
+}
+
+void ConsoleUI::DrawPanels(
+   std::string_view leftTitle,
+   const std::vector<Line>& left,
+   std::string_view rightTitle,
+   const std::vector<Line>& right,
+   std::string_view prompt) const
+
+{
+   ClearScreen();
+
+   const auto [leftWidth, rightWidth] = PanelWidths(m_consoleWidth);
+   const std::string border = "+"
+
+      + std::string(leftWidth + 2, '-')
+      + "+"
+      + std::string(rightWidth + 2, '-')
+      + "+";
+
+   const auto writeCell = [&](std::string_view text,
+                       EventCategory category,
+                       bool colored,
+                       std::size_t colorStart,
+                       std::size_t colorLength,
+                       const std::vector<Line::ColoredRange>& colorRanges,
+                       std::size_t width)
+
+   {
+      const std::string fitted = FitToWidth(text, width);
+     if (m_ansiEnabled && !colorRanges.empty())
+      {
+         std::size_t displayPosition = 0;
+         std::cout << EventColor(EventCategory::eInfo);
+         std::vector<Line::ColoredRange> sortedRanges = colorRanges;
+         std::sort(
+            sortedRanges.begin(),
+            sortedRanges.end(),
+            [](const Line::ColoredRange& first,
+              const Line::ColoredRange& second)
+            {
+              if (first.start != second.start)
+              {
+                 return first.start < second.start;
+              }
+           return first.length > second.length;
+         });
+     for (const Line::ColoredRange& range : sortedRanges)
+     {
+        if (range.start >= width)
+         {
+
+           continue;
+         }
+        if (range.start < displayPosition)
+         {
+
+           continue;
+         }
+         const std::size_t visibleLength =
+
+           std::min(range.length, width - range.start);
+         const std::size_t startByte =
+
+           ByteOffsetForColumn(fitted, range.start);
+         const std::size_t endByte =
+
+           ByteOffsetForColumn(fitted, range.start + visibleLength);
+        if (range.start > displayPosition)
+         {
+
+           const std::size_t displayByte =
+              ByteOffsetForColumn(fitted, displayPosition);
+
+           std::cout << fitted.substr(displayByte, startByte - displayByte);
+         }
+         std::cout << EventColor(range.category)
+
+                << fitted.substr(startByte, endByte - startByte)
+                << EventColor(EventCategory::eInfo);
+         displayPosition = range.start + visibleLength;
+     }
+     const std::size_t displayByte =
+         ByteOffsetForColumn(fitted, displayPosition);
+     std::cout << fitted.substr(displayByte) << "\x1b[0m";
+   }
+   else if (m_ansiEnabled && colorLength > 0 && colorStart < width)
+   {
+     const std::size_t visibleColorLength = std::min(colorLength, width - colorStart);
+     const std::size_t colorStartByte = ByteOffsetForColumn(fitted, colorStart);
+     const std::size_t colorEndByte =
+         ByteOffsetForColumn(fitted, colorStart + visibleColorLength);
+     std::cout << EventColor(EventCategory::eInfo)
+             << fitted.substr(0, colorStartByte)
+             << EventColor(category)
+             << fitted.substr(colorStartByte, colorEndByte - colorStartByte)
+             << EventColor(EventCategory::eInfo)
+             << fitted.substr(colorEndByte)
+             << "\x1b[0m";
+   }
+   else
+   {
+     if (m_ansiEnabled && colored)
+     {
+         std::cout << EventColor(category);
+     }
+     std::cout << fitted;
+     if (m_ansiEnabled && colored)
+     {
+         std::cout << "\x1b[0m";
+     }
+   }
+};
+
+const auto writeRow = [&](const Line& first, const Line& second)
+{
+
+   std::cout << "| ";
+   writeCell(
+
+     first.text,
+     first.category,
+     first.colored,
+     first.colorStart,
+     first.colorLength,
+         first.colorRanges,
+         leftWidth);
+      std::cout << " | ";
+      writeCell(
+         second.text,
+         second.category,
+         second.colored,
+         second.colorStart,
+         second.colorLength,
+         second.colorRanges,
+         rightWidth);
+      std::cout << " |\n";
+   };
+
+   std::cout << border << "\n";
+   writeRow(
+
+      Line{ std::string{ leftTitle }, EventCategory::eInfo, true },
+      Line{ std::string{ rightTitle }, EventCategory::eInfo, true });
+   std::cout << border << "\n";
+
+   for (std::size_t index = 0; index < PANEL_HEIGHT; ++index)
+   {
+
+      writeRow(
+         index < left.size() ? left[index] : Line{},
+         index < right.size() ? right[index] : Line{});
+
+   }
+
+   std::cout << border << "\n";
+   if (!prompt.empty())
+   {
+
+      std::cout << prompt;
+   }
+   std::cout.flush();
+}
+
+std::vector<ConsoleUI::Line> ConsoleUI::BuildMap(
+   const Dungeon& dungeon,
+   bool isInBattle) const
+
+{
+   struct Cell
+   {
+      std::optional<std::size_t> roomId;
+      std::optional<std::size_t> layoutRoomId;
+      bool unknown{ false };
+   };
+   struct Edge
+   {
+      std::size_t firstRoomId;
+      std::size_t secondRoomId;
+      Direction direction;
+   };
+   struct RoomOpenings
+   {
+      bool north{ false };
+      bool east{ false };
+      bool south{ false };
+      bool west{ false };
+   };
+
+   const std::size_t mapWidth = PanelWidths(m_consoleWidth).second;
+   const std::size_t columnStep = std::max(
+
+     MAP_ROOM_WIDTH,
+      std::min(
+
+         MAP_COLUMN_STEP,
+         (mapWidth - MAP_ROOM_WIDTH) / (MAP_GRID_WIDTH - 1)));
+   const std::size_t mapGridWidth =
+     (MAP_GRID_WIDTH - 1) * columnStep + MAP_ROOM_WIDTH;
+   const std::size_t mapGridHeight =
+  (MAP_GRID_HEIGHT - 1) * MAP_ROW_STEP + MAP_ROOM_HEIGHT;
+const std::size_t leftOffset = (mapWidth - mapGridWidth) / 2;
+const std::size_t topOffset = (PANEL_HEIGHT - mapGridHeight) / 2;
+const std::size_t currentRoomId = dungeon.GetCurrentRoom().GetId();
+std::vector<Cell> cells(MAP_GRID_WIDTH * MAP_GRID_HEIGHT);
+std::vector<RoomOpenings> openings(static_cast<std::size_t>(dungeon.GetRoomCount()));
+std::vector<Edge> edges;
+
+const auto cellIndex = [](RoomPosition position)                   direction)
+{
+
+  return position.row * MAP_GRID_WIDTH + position.column;
+};
+const auto roomTopLeft = [&](std::size_t roomId)
+{
+
+   const RoomPosition position = dungeon.GetRoomPosition(roomId);
+  return std::pair{
+
+     leftOffset + position.column * columnStep,
+     topOffset + position.row * MAP_ROW_STEP
+   };
+};
+const auto setOpening = [](RoomOpenings& roomOpenings, Direction
+{
+   switch (direction)
+   {
+   case Direction::eNorth:
+     roomOpenings.north = true;
+     break;
+   case Direction::eEast:
+     roomOpenings.east = true;
+     break;
+   case Direction::eSouth:
+     roomOpenings.south = true;
+     break;
+   case Direction::eWest:
+     roomOpenings.west = true;
+     break;
+   }
+};
+
+for (std::size_t roomId = 0;
+   roomId < static_cast<std::size_t>(dungeon.GetRoomCount());
+   ++roomId)
+
+{
+   const RoomPosition position = dungeon.GetRoomPosition(roomId);
+   Cell& cell = cells[cellIndex(position)];
+   cell.layoutRoomId = roomId;
+   const Room& room = dungeon.GetRoom(roomId);
+  if (!room.IsVisited())
+   {
+     continue;
+   }
+
+cell.roomId = roomId;
+if (!room.IsInspected())
+{
+
+   continue;
+}
+
+for (const Exit& exit : room.GetExits())
+{
+
+  const Room& neighbor = dungeon.GetRoom(exit.roomId);
+  Cell& neighborCell = cells[cellIndex(dungeon.GetRoomPosition(exit.roomId))];
+  setOpening(openings[roomId], exit.direction);
+  setOpening(openings[exit.roomId], Opposite(exit.direction));
+  if (neighbor.IsVisited())
+  {
+
+     const bool edgeExists = std::any_of(
+        edges.begin(),
+        edges.end(),
+           [&](const Edge& edge)
+           {
+
+              return (edge.firstRoomId == roomId
+                    && edge.secondRoomId == exit.roomId)
+
+                 || (edge.firstRoomId == exit.roomId
+                    && edge.secondRoomId == roomId);
+
+           });
+        if (!edgeExists)
+         {
+
+           edges.push_back({ roomId, exit.roomId, exit.direction });
+         }
+     }
+     else
+     {
+         neighborCell.unknown = true;
+         edges.push_back({ roomId, exit.roomId, exit.direction });
+     }
+   }
+}
+
+std::vector<std::string> canvas(PANEL_HEIGHT, std::string(mapWidth, ' '));
+std::vector<std::vector<Line::ColoredRange>> roomColorRanges(PANEL_HEIGHT);
+const std::size_t shopRoomId = dungeon.GetShopRoomId();
+for (const Edge& edge : edges)
+{
+
+   const auto [firstLeft, firstTop] = roomTopLeft(edge.firstRoomId);
+   const auto [secondLeft, secondTop] = roomTopLeft(edge.secondRoomId);
+   switch (edge.direction)
+   {
+   case Direction::eNorth:
+   {
+
+     const std::size_t centerX = firstLeft + MAP_ROOM_WIDTH / 2;
+     for (std::size_t y = secondTop + MAP_ROOM_HEIGHT; y < firstTop; ++y)
+     {
+
+         canvas[y][centerX] = '|';
+     }
+     break;
+   }
+   case Direction::eEast:
+   {
+     const std::size_t centerY = firstTop + MAP_ROOM_HEIGHT / 2;
+     for (std::size_t x = firstLeft + MAP_ROOM_WIDTH; x < secondLeft; ++x)
+     {
+
+         canvas[centerY][x] = '-';
+     }
+     break;
+   }
+   case Direction::eSouth:
+   {
+     const std::size_t centerX = firstLeft + MAP_ROOM_WIDTH / 2;
+     for (std::size_t y = firstTop + MAP_ROOM_HEIGHT; y < secondTop; ++y)
+     {
+
+         canvas[y][centerX] = '|';
+     }
+     break;
+   }
+   case Direction::eWest:
+   {
+     const std::size_t centerY = firstTop + MAP_ROOM_HEIGHT / 2;
+     for (std::size_t x = secondLeft + MAP_ROOM_WIDTH; x < firstLeft; ++x)
+     {
+
+         canvas[centerY][x] = '-';
+     }
+     break;
+   }
+   }
+}
+
+for (std::size_t index = 0; index < cells.size(); ++index)
+{
+   Cell& cell = cells[index];
+  if (!cell.roomId.has_value() && !cell.unknown)
+   {
+     continue;
+   }
+
+   const auto [left, top] = roomTopLeft(*cell.layoutRoomId);
+   canvas[top].replace(left, MAP_ROOM_WIDTH, "+---+");
+   canvas[top + 1][left] = '|';
+   canvas[top + 1][left + MAP_ROOM_WIDTH - 1] = '|';
+   canvas[top + 2].replace(left, MAP_ROOM_WIDTH, "+---+");
+
+   const RoomOpenings& roomOpenings = openings[*cell.layoutRoomId];
+  if (roomOpenings.north)
+   {
+
+     canvas[top][left + MAP_ROOM_WIDTH / 2] = ' ';
+   }
+  if (roomOpenings.east)
+   {
+
+     canvas[top + 1][left + MAP_ROOM_WIDTH - 1] = ' ';
+   }
+  if (roomOpenings.south)
+   {
+
+     canvas[top + 2][left + MAP_ROOM_WIDTH / 2] = ' ';
+   }
+  if (roomOpenings.west)
+   {
+
+     canvas[top + 1][left] = ' ';
+   }
+
+   const std::string label = cell.roomId.has_value()
+     ? CenteredText(RoomNumber(*cell.roomId), MAP_ROOM_WIDTH - 2)
+     : " ? ";
+
+   canvas[top + 1].replace(left + 1, MAP_ROOM_WIDTH - 2, label);
+  if (cell.roomId.has_value())
+   {
+
+     EventCategory roomCategory;
+     if (cell.roomId == currentRoomId)
+     {
+
+        roomCategory = isInBattle
+           ? EventCategory::eCombat
+           : EventCategory::eSuccess;
+
+     }
+     else if (cell.roomId == shopRoomId)
+     {
+
+        roomCategory = EventCategory::eWarning;
+     }
+     else
+     {
+
+         switch (*cell.roomId % 4)
+         {
+         case 0:
+
+           roomCategory = EventCategory::eRoom;
+           break;
+         case 1:
+           roomCategory = EventCategory::eHealing;
+           break;
+         case 2:
+           roomCategory = EventCategory::eWarning;
+           break;
+         default:
+           roomCategory = EventCategory::eInfo;
+           break;
+         }
+     }
+
+     roomColorRanges[top].push_back({
+        left,
+           MAP_ROOM_WIDTH,
+           roomCategory
+         });
+         roomColorRanges[top + 1].push_back({
+           left,
+            std::size_t{ 1 },
+           roomCategory
+         });
+         roomColorRanges[top + 1].push_back({
+           left + 1,
+            std::size_t{ 2 },
+            cell.roomId == currentRoomId
+
+              ? (isInBattle
+                  ? EventCategory::eCombat
+                  : EventCategory::eSuccess)
+
+              : (cell.roomId == shopRoomId
+                  ? EventCategory::eWarning
+                  : EventCategory::eInfo)
+
+         });
+         roomColorRanges[top + 1].push_back({
+
+           left + MAP_ROOM_WIDTH - 1,
+            std::size_t{ 1 },
+           roomCategory
+         });
+         roomColorRanges[top + 2].push_back({
+           left,
+           MAP_ROOM_WIDTH,
+           roomCategory
+         });
+      }
+   }
+
+   std::vector<Line> lines;
+   lines.reserve(PANEL_HEIGHT);
+   for (std::size_t rowIndex = 0; rowIndex < canvas.size(); ++rowIndex)
+   {
+
+      std::string& row = canvas[rowIndex];
+      while (!row.empty() && row.back() == ' ')
+      {
+
+         row.pop_back();
+      }
+      Line line;
+     line.text = std::move(row);
+     line.category = EventCategory::eInfo;
+     line.colorRanges = std::move(roomColorRanges[rowIndex]);
+     lines.push_back(std::move(line));
+   }
+   return lines;
+}
+
+std::vector<std::string> ConsoleUI::BuildRoomPicture(const Room& room) const
+{
+
+   const std::size_t insideWidth = ROOM_PICTURE_WIDTH - 2;
+   std::vector<std::string> picture(ROOM_PICTURE_HEIGHT, std::string(ROOM_PICTURE_WIDTH, ' '));
+
+   picture.front() = "+" + std::string(insideWidth, '-') + "+";
+   picture.back() = "+" + std::string(insideWidth, '-') + "+";
+   picture[1].front() = '|';
+   picture[1].back() = '|';
+   picture[2].front() = '|';
+   picture[2].back() = '|';
+   picture[3].front() = '|';
+   picture[3].back() = '|';
+   picture[4].front() = '|';
+   picture[4].back() = '|';
+   picture[5].front() = '|';
+   picture[5].back() = '|';
+
+   if (room.IsInspected())
+{
+   const std::size_t center = ROOM_PICTURE_WIDTH / 2;
+   for (const Exit& exit : room.GetExits())
+   {
+     switch (exit.direction)
+     {
+     case Direction::eNorth:
+         picture.front()[center] = '^';
+         break;
+     case Direction::eEast:
+         picture[3].back() = '>';
+         break;
+     case Direction::eSouth:
+         picture.back()[center] = 'v';
+         break;
+     case Direction::eWest:
+         picture[3].front() = '<';
+         break;
+     }
+   }
+
+}
+
+std::string roomLabel;
+if (room.IsBossRoom())
+{
+
+  roomLabel = "ФИНАЛЬНАЯ КОМНАТА";
+}
+else if (room.IsShop())
+{
+
+  roomLabel = "МАГАЗИН " + RoomNumber(room.GetId());
+}
+else if (room.HasLiveMonster()
+
+      && room.GetMonster()->GetName() == "Страж глубин")
+{
+
+  roomLabel = "МИНИ-БОСС " + RoomNumber(room.GetId());
+}
+else
+{
+
+  roomLabel = "КОМНАТА " + RoomNumber(room.GetId());
+}
+picture[2].replace(1, insideWidth, CenteredText(roomLabel, insideWidth));
+
+std::string detail;
+if (!room.IsInspected())
+{
+
+   detail = "НЕ ОСМОТРЕНА";
+}
+else if (room.HasLiveMonster())
+{
+
+   const Monster* monster = room.GetMonster();
+   detail = "ВРАГ: " + std::string{ monster->GetName() };
+}
+else if (room.IsBossRoom())
+{
+   detail = "БОСС ПОБЕЖДЁН";
+}
+else
+{
+   detail = "ВРАГОВ НЕТ";
+}
+picture[3].replace(1, insideWidth, CenteredText(detail, insideWidth));
+if (room.IsInspected())
+{
+   for (const Exit& exit : room.GetExits())
+   {
+
+     if (exit.direction == Direction::eEast)
+     {
+
+         picture[3].back() = '>';
+     }
+        else if (exit.direction == Direction::eWest)
+        {
+
+            picture[3].front() = '<';
+        }
+      }
+   }
+
+   return picture;
+}
+
+std::string ConsoleUI::EventLabel(EventCategory       category)  const
+{
+
+   switch (category)
+   {
+   case EventCategory::eRoom:
+
+     return "[КОМНАТА]";
+   case EventCategory::eCombat:
+
+     return "[БОЙ]";
+   case EventCategory::eHealing:
+
+     return "[ЛЕЧЕНИЕ]";
+   case EventCategory::eWarning:
+
+     return "[ВНИМАНИЕ]";
+   case EventCategory::eSuccess:
+
+     return "[УСПЕХ]";
+   case EventCategory::eError:
+
+     return "[ОШИБКА]";
+   case EventCategory::eInfo:
+
+     return "[СИСТЕМА]";
+   }
+   return "[СИСТЕМА]";
+}
+
+std::string ConsoleUI::EventColor(EventCategory       category)  const
+{
+
+   switch (category)
+   {
+   case EventCategory::eRoom:
+
+     return "\x1b[36m";
+   case EventCategory::eCombat:
+
+     return "\x1b[31m";
+   case EventCategory::eHealing:
+
+     return "\x1b[32m";
+   case EventCategory::eWarning:
+
+     return "\x1b[33m";
+   case EventCategory::eSuccess:
+
+     return "\x1b[92m";
+   case EventCategory::eError:
+
+     return "\x1b[91m";
+   case EventCategory::eInfo:
+
+     return "\x1b[37m";
+   }
+   return "\x1b[0m";
+}
+
+}
+game_constants.hpp:
+
+   #pragma once
+
+   #include <array>
+   #include <cstddef>
+   #include <string_view>
+
+   namespace dnd
+   {
+
+   inline constexpr int MIN_ROOM_COUNT{ 2 };
+   inline constexpr int MAX_ROOM_COUNT{ 35 };
+   inline constexpr std::size_t DUNGEON_GRID_COLUMNS{ 7 };
+   inline constexpr std::size_t DUNGEON_GRID_ROWS{ 5 };
+   inline constexpr int INITIAL_POTION_COUNT{ 3 };
+   inline constexpr int POTION_HEAL_AMOUNT{ 30 };
+   inline constexpr int MEDIUM_POTION_HEAL_AMOUNT{ 55 };
+   inline constexpr int LARGE_POTION_HEAL_AMOUNT{ 85 };
+   inline constexpr int SMALL_POTION_PRICE{ 30 };
+   inline constexpr int MEDIUM_POTION_PRICE{ 50 };
+   inline constexpr int LARGE_POTION_PRICE{ 70 };
+   inline constexpr int STONE_SKIN_POTION_PRICE{ 20 };
+   inline constexpr int STRENGTH_POTION_PRICE{ 20 };
+   inline constexpr int STONE_SKIN_REDUCTION{ 4 };
+   inline constexpr int STRENGTH_POTION_DAMAGE{ 5 };
+   inline constexpr int BUFF_TURNS{ 3 };
+   inline constexpr int MONSTER_SPAWN_PERCENT{ 50 };
+   inline constexpr int BASE_EVASION_CHANCE{ 10 };
+   inline constexpr int EVASION_UPGRADE_AMOUNT{ 5 };
+   inline constexpr int MAX_EVASION_UPGRADES{ 2 };
+   inline constexpr int POTION_DROP_CHANCE{ 20 };
+   inline constexpr int STONE_SKIN_POTION_DROP_CHANCE{ 5 };
+   inline constexpr int STRENGTH_POTION_DROP_CHANCE{ 5 };
+   inline constexpr int STONE_SKIN_DAMAGE_REDUCTION{ 3 };
+   inline constexpr int STRENGTH_POTION_DAMAGE_BONUS{ 3 };
+   inline constexpr int POTION_EFFECT_TURNS{ 3 };
+   inline constexpr int SMALL_HEALTH_POTION_HEALING{ 30 };
+   inline constexpr int MEDIUM_HEALTH_POTION_HEALING{ 60 };
+   inline constexpr int LARGE_HEALTH_POTION_HEALING{ 90 };
+   inline constexpr int SMALL_HEALTH_POTION_PRICE{ 30 };
+   inline constexpr int MEDIUM_HEALTH_POTION_PRICE{ 60 };
+   inline constexpr int LARGE_HEALTH_POTION_PRICE{ 105 };
+   inline constexpr int BUFF_POTION_PRICE{ 75 };
+   inline constexpr int SHOP_ITEM_STOCK{ 2 };
+   inline constexpr int GOBLIN_GOLD_MIN{ 2 };
+   inline constexpr int GOBLIN_GOLD_MAX{ 4 };
+   inline constexpr int SKELETON_GOLD_MIN{ 3 };
+   inline constexpr int SKELETON_GOLD_MAX{ 6 };
+   inline constexpr int ORC_GOLD_MIN{ 5 };
+   inline constexpr int ORC_GOLD_MAX{ 9 };
+   inline constexpr int BOSS_GOLD_MIN{ 10 };
+   inline constexpr int BOSS_GOLD_MAX{ 15 };
+   inline constexpr int DAMAGE_VARIANCE{ 2 };
+   inline constexpr int BASIC_ATTACK_HIT_CHANCE{ 80 };
+   inline constexpr int STRONG_ATTACK_HIT_CHANCE{ 60 };
+   inline constexpr int STRONG_ATTACK_DAMAGE_PERCENT{ 150 };
+   inline constexpr int SUPER_ATTACK_DAMAGE_PERCENT{ 250 };
+   inline constexpr int SUPER_ATTACK_KILLS_REQUIRED{ 3 };
+   inline constexpr int XP_PER_LEVEL{ 50 };
+   inline constexpr int XP_LEVEL_THRESHOLD_INCREASE{ 15 };
+   inline constexpr int WEAK_MONSTER_EXPERIENCE{ 20 };
+   inline constexpr int MEDIUM_MONSTER_EXPERIENCE{ 30 };
+   inline constexpr int STRONG_MONSTER_EXPERIENCE{ 40 };
+   inline constexpr int WEAK_MONSTER_COINS{ 4 };
+   inline constexpr int MEDIUM_MONSTER_COINS{ 7 };
+   inline constexpr int STRONG_MONSTER_COINS{ 10 };
+   inline constexpr int HEALTH_UPGRADE_AMOUNT{ 15 };
+   inline constexpr int DAMAGE_UPGRADE_AMOUNT{ 3 };
+inline constexpr int ACCURACY_UPGRADE_AMOUNT{ 10 };
+inline constexpr int ENEMY_HARD_STAT_PERCENT{ 110 };
+inline constexpr int ENEMY_INSANE_STAT_PERCENT{ 130 };
+inline constexpr int MAX_HEALTH_UPGRADES{ 3 };
+inline constexpr int MAX_DAMAGE_UPGRADES{ 3 };
+inline constexpr int DEFENSE_UPGRADE_AMOUNT{ 2 };
+inline constexpr int MAX_DEFENSE_UPGRADES{ 2 };
+
+inline constexpr int WARRIOR_HEALTH{ 120 };
+inline constexpr int WARRIOR_DAMAGE{ 8 };
+inline constexpr int MAGE_HEALTH{ 100 };
+inline constexpr int MAGE_DAMAGE{ 10 };
+inline constexpr int ROGUE_HEALTH{ 80 };
+inline constexpr int ROGUE_DAMAGE{ 12 };
+inline constexpr int PALADIN_HEALTH{ 130 };
+inline constexpr int PALADIN_DAMAGE{ 7 };
+inline constexpr int RANGER_HEALTH{ 95 };
+inline constexpr int RANGER_DAMAGE{ 9 };
+inline constexpr int BERSERKER_HEALTH{ 100 };
+inline constexpr int BERSERKER_DAMAGE{ 12 };
+inline constexpr int CLERIC_HEALTH{ 110 };
+inline constexpr int CLERIC_DAMAGE{ 8 };
+inline constexpr int MONK_HEALTH{ 90 };
+inline constexpr int MONK_DAMAGE{ 10 };
+inline constexpr int DRUID_HEALTH{ 110 };
+inline constexpr int DRUID_DAMAGE{ 8 };
+inline constexpr int ALCHEMIST_HEALTH{ 95 };
+inline constexpr int ALCHEMIST_DAMAGE{ 9 };
+
+inline constexpr int GOBLIN_HEALTH{ 30 };
+inline constexpr int GOBLIN_DAMAGE{ 5 };
+inline constexpr int SKELETON_HEALTH{ 40 };
+inline constexpr int SKELETON_DAMAGE{ 6 };
+inline constexpr int ORC_HEALTH{ 50 };
+inline constexpr int ORC_DAMAGE{ 7 };
+inline constexpr int BOSS_HEALTH{ 100 };
+inline constexpr int BOSS_DAMAGE{ 10 };
+
+inline constexpr int SLIME_HEALTH{ 24 };
+inline constexpr int SLIME_DAMAGE{ 4 };
+inline constexpr int SLIME_EXPERIENCE{ 18 };
+inline constexpr int SLIME_COINS{ 4 };
+inline constexpr int WOLF_HEALTH{ 28 };
+inline constexpr int WOLF_DAMAGE{ 6 };
+inline constexpr int WOLF_EXPERIENCE{ 22 };
+inline constexpr int WOLF_COINS{ 5 };
+inline constexpr int BANDIT_HEALTH{ 38 };
+inline constexpr int BANDIT_DAMAGE{ 7 };
+inline constexpr int BANDIT_EXPERIENCE{ 32 };
+inline constexpr int BANDIT_COINS{ 8 };
+inline constexpr int WRAITH_HEALTH{ 44 };
+inline constexpr int WRAITH_DAMAGE{ 8 };
+inline constexpr int WRAITH_EXPERIENCE{ 36 };
+inline constexpr int WRAITH_COINS{ 9 };
+inline constexpr int TROLL_HEALTH{ 58 };
+inline constexpr int TROLL_DAMAGE{ 9 };
+inline constexpr int TROLL_EXPERIENCE{ 44 };
+inline constexpr int TROLL_COINS{ 11 };
+inline constexpr int DEMON_HEALTH{ 62 };
+inline constexpr int DEMON_DAMAGE{ 11 };
+inline constexpr int DEMON_EXPERIENCE{ 48 };
+inline constexpr int DEMON_COINS{ 13 };
+inline constexpr int RAT_HEALTH{ 26 };
+inline constexpr int RAT_DAMAGE{ 4 };
+inline constexpr int RAT_EXPERIENCE{ 16 };
+inline constexpr int RAT_COINS{ 3 };
+inline constexpr int CULTIST_HEALTH{ 42 };
+inline constexpr int CULTIST_DAMAGE{ 8 };
+inline constexpr int CULTIST_EXPERIENCE{ 34 };
+inline constexpr int CULTIST_COINS{ 8 };
+inline constexpr int DRAGON_HEALTH{ 70 };
+inline constexpr int DRAGON_DAMAGE{ 12 };
+inline constexpr int DRAGON_EXPERIENCE{ 50 };
+inline constexpr int DRAGON_COINS{ 15 };
+inline constexpr int MINI_BOSS_HEALTH{ 120 };
+inline constexpr int MINI_BOSS_DAMAGE{ 12 };
+inline constexpr int MINI_BOSS_EXPERIENCE{ 70 };
+inline constexpr int MINI_BOSS_COINS{ 18 };
+
+struct DifficultySettings
+{
+
+   std::string_view name;
+   int roomCount;
+   int monsterSpawnPercent;
+   int potionCount;
+   int enemyStatPercent;
+};
+
+inline constexpr std::array<DifficultySettings, 3> DIFFICULTY_SETTINGS{
+   DifficultySettings{ "Нормальная", 20, 50, 3, 100 },
+   DifficultySettings{ "Сложная", 30, 60, 5, ENEMY_HARD_STAT_PERCENT },
+   DifficultySettings{ "Безумная", 35, 65, 7, ENEMY_INSANE_STAT_PERCENT }
+
+};
+
+}
+Main.java:
+
+   public final class Main
+   {
+
+      private Main()
+      {
+      }
+
+      public static void main(String[] args)
+      {
+
+         new Game().run();
+      }
+   }
+Game.java:
+
+   import java.util.ArrayList;
+   import java.util.List;
+   import java.util.Scanner;
+   import java.util.concurrent.ThreadLocalRandom;
+   import java.util.function.Supplier;
+
+final class Game
+{
+
+   private static final List<Supplier<Hero>> CLASSES = List.of(
+         Warrior::new, Mage::new, Rogue::new, Paladin::new,
+         Ranger::new, Berserker::new, Cleric::new,
+         Necromancer::new, Assassin::new, Druid::new);
+
+   private static final SkillUpgrade[] UPGRADES = SkillUpgrade.values();
+   private final Scanner input = new Scanner(System.in);
+   private final ConsoleUI ui = new ConsoleUI();
+   private Hero hero;
+   private Dungeon dungeon;
+   private boolean inputClosed;
+
+void run()
+{
+
+   while (!inputClosed)
+   {
+
+     ui.renderMenu();
+     Integer choice = readInteger("Выбор: ", 1, 2);
+     if (choice == null || choice == 2)
+     {
+
+        return;
+     }
+     if (!startGame())
+     {
+
+        return;
+     }
+   }
+}
+
+private boolean startGame()
+{
+
+   System.out.println("\nВыберите класс:");
+   for (int i = 0; i < CLASSES.size(); i++)
+   {
+
+     Hero option = CLASSES.get(i).get();
+     int range = option.damage();
+     System.out.printf("%2d. %s — %s: %d HP, %d-%d урона%n",
+
+           i + 1, option.className(), option.description(),
+           option.maxHealth(), Math.max(1, range - 2), range + 2);
+   }
+   Integer classChoice = readInteger("Класс: ", 1, CLASSES.size());
+  if (classChoice == null)
+   {
+     return false;
+   }
+   hero = CLASSES.get(classChoice - 1).get();
+
+System.out.println("\nВыберите сложность:");                         зелий  %d%n",
+for (int i = 0; i < Difficulty.ALL.length; i++)
+{
+
+   Difficulty difficulty = Difficulty.ALL[i];
+   System.out.printf("%d. %s — %d комнат, шанс монстра %d%%,
+
+         i + 1, difficulty.name(), difficulty.roomCount(),
+         difficulty.monsterChance(), difficulty.startingPotions());
+}
+Integer difficultyChoice = readInteger("Сложность: ", 1, 3);
+if (difficultyChoice == null)
+{
+   return false;
+}
+   Difficulty difficulty = Difficulty.ALL[difficultyChoice - 1];
+   hero.addStartingPotions(difficulty.startingPotions());
+   dungeon = new Dungeon(difficulty);
+   ui.clearEvents();
+   ui.log("Выбран класс " + hero.className() + ". Сложность: "
+
+         + difficulty.name() + ".");
+   ui.log("Вход в подземелье. Стартовая комната безопасна.");
+  return playDungeon();
+}
+
+private boolean playDungeon()                                     действие");
+{
+
+   boolean victory = false;
+   while (hero.alive() && !victory && !inputClosed)
+   {
+
+     List<String> actions = new ArrayList<>(List.of(
+           "1. Осмотреться",
+           "2. Выпить зелье",
+           "3. Перейти через проход"));
+
+     if (dungeon.currentRoom().shop())
+     {
+
+         actions.add("4. Магазин");
+     }
+     ui.renderGame(hero, dungeon, actions, "Действие: ", null);
+     Integer choice = readInteger("", 1, actions.size());
+     if (choice == null)
+     {
+
+        return false;
+     }
+     switch (choice)
+     {
+
+         case 1 -> {
+           if (!inspectRoom())
+           {
+              return false;
+           }
+           victory = dungeon.currentRoom().bossRoom()
+                 && !dungeon.currentRoom().hasLiveMonster();
+
+         }
+         case 2 -> drinkPotion();
+         case 3 -> {
+
+           if (!move())
+           {
+
+              return false;
+           }
+         }
+         case 4 -> {
+           if (dungeon.currentRoom().shop())
+           {
+
+              shop();
+           }
+         }
+         default -> throw new IllegalStateException("Неизвестное
+     }
+     if (dungeon.currentRoom().bossRoom()
+           && dungeon.currentRoom().monster() != null
+           && !dungeon.currentRoom().monster().alive())
+     {
+         victory = true;
+     }
+   }
+
+if (inputClosed)
+{
+
+   return false;
+}
+boolean won = hero.alive() && victory;
+ui.log(won ? "Подземелье пройдено. Босс побеждён!"
+         : "Герой пал. Игра окончена.");
+   ui.renderResult(won);
+  readLine("Нажмите Enter для выхода в главное меню.");
+  return true;
+}
+
+private boolean inspectRoom()
+{
+
+   Room room = dungeon.currentRoom();
+  room.markInspected();
+   ui.log("Осмотрена комната " + (room.id() + 1) + ".");
+  if (room.bossDirection() != null)
+   {
+
+     ui.log("Проход " + directionName(room.bossDirection())
+           + " ведёт к финальному боссу.");
+
+   }
+  if (room.hasLiveMonster())
+   {
+
+     ui.log("На вас напал " + room.monster().name() + ".");
+     return fight();
+   }
+  return true;
+}
+
+private boolean fight()
+{
+
+   Room room = dungeon.currentRoom();
+  Monster monster = room.monster();
+   while (hero.alive() && monster.alive() && !inputClosed)
+   {
+
+     String superStatus = hero.superReady()
+           ? "ГОТОВ"
+           : "заряд " + hero.superKills() + "/" + hero.superKillsRequired();
+
+     List<String> actions = List.of(
+           "1. " + hero.attackName(AttackType.BASIC) + " ("
+                 + hero.hitChance(AttackType.BASIC) + "%)",
+           "2. " + hero.attackName(AttackType.STRONG) + " ("
+                 + hero.hitChance(AttackType.STRONG) + "%, урон x1,5)",
+           "3. " + hero.attackName(AttackType.SUPER) + " (" + superStatus + ")",
+           "4. Выпить зелье");
+
+     ui.renderGame(hero, dungeon, actions, "Действие в бою: ", monster);
+     Integer choice = readInteger("", 1, 4);
+     if (choice == null)
+     {
+
+        return false;
+     }
+     if (choice == 4)
+     {
+
+         drinkPotion();
+         continue;
+     }
+
+     AttackType attack = AttackType.values()[choice - 1];
+     if (attack == AttackType.SUPER && !hero.superReady())
+     {
+
+         ui.log("Суперудар ещё не заряжен.");
+         continue;
+     }
+     if (attack == AttackType.SUPER && !hero.consumeSuper())
+     {
+         ui.log("Не удалось потратить заряд суперудара.");
+         continue;
+     }
+
+     boolean hit = ThreadLocalRandom.current().nextInt(1, 101)
+           <= hero.hitChance(attack);
+
+     if (hit)
+     {
+
+        int damage = monster.takeDamage(hero.rollDamage(attack));
+         hero.advanceStrengthTurn();
+         ui.log(hero.name() + " применяет «" + hero.attackName(attack)
+
+              + "» и наносит " + damage + " урона.");
+     }
+     else
+     {
+
+         ui.log(hero.name() + " промахивается: «"
+              + hero.attackName(attack) + "».");
+
+     }
+
+     if (!monster.alive())
+     {
+
+         ui.log(monster.name() + " повержен.");
+        if (!room.bossRoom() && !rewardKill(monster))
+         {
+
+           return false;
+         }
+         break;
+     }
+
+     if (hero.tryEvade())
+     {
+
+         ui.log(hero.name() + " увернулся от атаки " + monster.name() + ".");
+     }
+     else
+     {
+
+        int received = hero.receiveAttack(monster.rollDamage());
+        if (received == 0)
+         {
+
+           ui.log(monster.name() + " не нанёс урона.");
+         }
+         else
+         {
+
+           ui.log(monster.name() + " наносит герою " + received + " урона.");
+         }
+     }
+   }
+  if (!hero.alive())
+   {
+     ui.log("Здоровье героя опустилось до нуля.");
+   }
+  if (room.bossRoom() && !monster.alive() && hero.alive())
+   {
+     ui.log("Финальный босс побеждён!");
+   }
+  return true;
+}
+
+private boolean rewardKill(Monster monster)
+{
+
+  int experience = monster.experience();
+  int levelsGained = hero.addExperience(experience);
+   ui.log("Получено опыта: " + experience + ".");
+  int coinAmount = (monster.coins() * (100 + hero.coinBonusPercent()) + 50) / 100;
+   hero.addCoins(coinAmount);
+   ui.log("Получено монет: " + coinAmount + ".");
+  if (hero.registerKill())
+   {
+
+     ui.log("Суперудар заряжен!");
+   }
+
+   for (int level = 0; level < levelsGained; level++)
+   {
+
+     ui.log("Новый уровень: " + (hero.level() - levelsGained + level + 1)
+           + "! Получено очко навыков.");
+
+     if (!spendSkillPoint())
+     {
+
+        return false;
+     }
+   }
+  if (monster.dropsPotion())
+   {
+
+     PotionType potion = PotionType.values()[
+           ThreadLocalRandom.current().nextInt(PotionType.values().length)];
+
+     hero.addPotion(potion);
+     ui.log("Монстр оставил: " + potion.label + ".");
+   }
+  return true;
+}
+
+private boolean spendSkillPoint()
+{
+
+   List<SkillUpgrade> available = new ArrayList<>();
+   System.out.println("\nВыберите улучшение:");
+   for (SkillUpgrade upgrade : UPGRADES)
+   {
+
+     if (!hero.canUpgrade(upgrade))
+     {
+
+         continue;
+     }
+     available.add(upgrade);
+     System.out.printf("%d. %s — %s%n", available.size(),
+
+           Hero.upgradeName(upgrade), upgradeDetail(upgrade));
+   }
+  if (available.isEmpty())
+   {
+
+     ui.log("Все улучшения изучены. Очко навыков сохранено.");
+     return true;
+   }
+   Integer choice = readInteger("Улучшение: ", 1, available.size());
+  if (choice == null)
+   {
+     return false;
+   }
+   SkillUpgrade selected = available.get(choice - 1);
+  if (!hero.upgrade(selected))
+   {
+     ui.log("Не удалось применить улучшение.");
+     return false;
+   }
+   ui.log("Улучшение: " + Hero.upgradeName(selected) + ".");
+  return true;
+}
+
+private String upgradeDetail(SkillUpgrade upgrade)
+{
+
+  return switch (upgrade)
+   {
+
+     case HEALTH -> "+15 к максимуму и текущему HP";
+     case DAMAGE -> "+3 к базовому урону";
+     case BASIC_ACCURACY, STRONG_ACCURACY -> "+10% к шансу попадания";
+     case SUPER_CHARGE -> "заряд за "
+
+           + (hero.superKillsRequired() - 1) + " убийства";
+     case EVASION -> "+5% к шансу уклонения";
+     case DEFENSE -> "-2 к урону врагов";
+   };
+}
+
+private void shop()
+{
+
+   System.out.println("\nМАГАЗИН ПОДЗЕМЕЛЬЯ");
+   System.out.println("Монеты: " + hero.coins());
+   PotionType[] stock = PotionType.values();
+   for (int i = 0; i < stock.length; i++)
+   {
+
+     PotionType item = stock[i];
+     String effect = item.isHealing()
+
+           ? "(восстанавливает " + item.healing + " HP)"
+           : item == PotionType.STONE_SKIN
+                 ? "(урон -4 на 3 хода)"
+                 : "(урон +5 на 3 хода)";
+
+     System.out.printf("%d. %s — %d монет %s%n",
+           i + 1, item.label, item.price, effect);
+
+   }
+   System.out.println("0. Выйти");
+   Integer choice = readInteger("Покупка: ", 0, stock.length);
+  if (choice == null || choice == 0)
+   {
+
+     return;
+   }
+   PotionType item = stock[choice - 1];
+  if (hero.coins() < item.price || !hero.spendCoins(item.price))
+   {
+
+     ui.log("Недостаточно монет.");
+     return;
+   }
+   hero.addPotion(item);
+   ui.log("Покупка совершена. Осталось монет: " + hero.coins() + ".");
+}
+
+private void drinkPotion()
+{
+
+   System.out.println("\nИнвентарь зелий:");
+   PotionType[] values = PotionType.values();
+   for (int i = 0; i < values.length; i++)
+   {
+
+     System.out.printf("%d. %s (%d)%n",
+           i + 1, values[i].label, hero.potionCount(values[i]));
+
+   }
+   System.out.println("0. Назад");
+   Integer choice = readInteger("Зелье: ", 0, values.length);
+  if (choice == null || choice == 0)
+   {
+
+     return;
+   }
+   PotionType potion = values[choice - 1];
+  if (hero.potionCount(potion) == 0)
+   {
+
+     ui.log("Такого зелья нет в инвентаре.");
+     return;
+   }
+  if (potion.isHealing() && hero.health() >= hero.maxHealth())
+   {
+     ui.log("Здоровье максимальное. Зелье не потрачено.");
+     return;
+   }
+  int oldHealth = hero.health();
+  if (!hero.usePotion(potion))
+   {
+     ui.log("Не удалось использовать зелье.");
+     return;
+   }
+  if (potion.isHealing())
+   {
+     ui.log("Зелье восстановило " + (hero.health() - oldHealth) + " HP.");
+   }
+   else if (potion == PotionType.STONE_SKIN)
+   {
+     ui.log("Каменная кожа активирована на 3 хода.");
+   }
+   else
+   {
+     ui.log("Зелье силы активировано на 3 хода.");
+   }
+}
+
+private boolean move()
+{
+   Room room = dungeon.currentRoom();
+  if (!room.inspected())
+   {
+     ui.log("Сначала осмотритесь в комнате.");
+     return true;
+   }
+  if (room.hasLiveMonster())
+   {
+     ui.log("Нельзя уйти, пока в комнате жив монстр.");
+     return true;
+   }
+   List<Exit> exits = room.exits();
+  if (exits.isEmpty())
+   {
+     ui.log("Выходов из комнаты нет.");
+     return true;
+   }
+   System.out.println("\nДОСТУПНЫЕ ПРОХОДЫ");
+   for (int i = 0; i < exits.size(); i++)
+   {
+     Exit exit = exits.get(i);
+     String detail = exit.roomId() == dungeon.bossRoomId()
+           ? " — финальная комната, босс" : "";
+     System.out.printf("%d. %s (комната %d)%s%n", i + 1,
+           directionName(exit.direction()), exit.roomId() + 1, detail);
+   }
+   System.out.println("0. Остаться");
+   Integer choice = readInteger("Номер прохода: ", 0, exits.size());
+  if (choice == null || choice == 0)
+   {
+     return choice != null;
+   }
+   Exit exit = exits.get(choice - 1);
+  if (exit.roomId() == dungeon.bossRoomId())
+   {
+     System.out.println("За проходом находится финальный босс.");
+     System.out.println("1. Да, я готов");
+     System.out.println("2. Нет, продолжить исследование");
+     Integer confirmation = readInteger("Войти к боссу? ", 1, 2);
+     if (confirmation == null)
+     {
+        return false;
+     }
+     if (confirmation == 2)
+     {
+        return true;
+     }
+   }
+  if (!dungeon.move(exit.direction()))
+   {
+     ui.log("Сейчас нельзя пройти в этом направлении.");
+     return true;
+   }
+   ui.log("Переход в комнату " + (dungeon.currentRoom().id() + 1) + ".");
+  return true;
+
+}
+
+private Integer readInteger(String prompt, int minimum, int maximum)
+{
+
+   while (!inputClosed)
+   {
+
+     System.out.print(prompt);
+     String line = readLine(null);
+     if (line == null)
+     {
+
+        return null;
+     }
+     try
+     {
+           int value = Integer.parseInt(line.trim());
+           if (value >= minimum && value <= maximum)
+            {
+
+              return value;
+            }
+            System.out.printf("Введите число от %d до %d.%n", minimum, maximum);
+         }
+         catch (NumberFormatException exception)
+         {
+            System.out.println("Некорректный ввод. Введите целое число.");
+         }
+      }
+     return null;
+   }
+
+   private String readLine(String prompt)
+   {
+
+     if (prompt != null)
+      {
+
+         System.out.print(prompt);
+      }
+     if (!input.hasNextLine())
+      {
+
+         inputClosed = true;
+         return null;
+      }
+     return input.nextLine();
+   }
+
+   private static String directionName(Direction direction)
+   {
+
+     return switch (direction)
+      {
+
+         case NORTH -> "вверх";
+         case EAST -> "направо";
+         case SOUTH -> "вниз";
+         case WEST -> "налево";
+      };
+   }
+}
+GameRules.java:
+
+   enum AttackType
+   {
+
+      BASIC,
+      STRONG,
+      SUPER
+   }
+
+   enum SkillUpgrade
+   {
+
+      HEALTH,
+      DAMAGE,
+      BASIC_ACCURACY,
+      STRONG_ACCURACY,
+      SUPER_CHARGE,
+      EVASION,
+      DEFENSE
+   }
+
+   enum PotionType
+   {
+
+      SMALL_HEALTH("Малое зелье здоровья", 30, 30),
+      MEDIUM_HEALTH("Среднее зелье здоровья", 55, 50),
+      LARGE_HEALTH("Большое зелье здоровья", 85, 70),
+      STONE_SKIN("Зелье каменной кожи", 0, 20),
+      STRENGTH("Зелье силы", 0, 20);
+
+      final String label;
+      final int healing;
+      final int price;
+
+      PotionType(String label, int healing, int price)
+      {
+
+         this.label = label;
+         this.healing = healing;
+         this.price = price;
+      }
+
+      boolean isHealing()
+      {
+
+         return this == SMALL_HEALTH || this == MEDIUM_HEALTH || this == LARGE_HEALTH;
+      }
+   }
+
+   record Difficulty(String name, int roomCount, int monsterChance,
+         int startingPotions, int enemyPercent)
+
+   {
+      static final Difficulty[] ALL = {
+         new Difficulty("Нормальная", 20, 50, 3, 100),
+         new Difficulty("Сложная", 30, 60, 5, 110),
+         new Difficulty("Безумная", 35, 65, 7, 130)
+      };
+
+   }
+
+   final class GameRules
+   {
+
+      static final int GRID_WIDTH = 7;
+      static final int GRID_HEIGHT = 5;
+      static final int BASE_EVASION = 10;
+      static final int EVASION_UPGRADE = 5;
+      static final int DAMAGE_VARIANCE = 2;
+      static final int POTION_DROP_CHANCE = 20;
+      static final int BUFF_TURNS = 3;
+      static final int XP_PER_LEVEL = 50;
+      static final int XP_LEVEL_STEP = 15;
+   private GameRules()
+   {
+   }
+
+   static int scale(int value, int percent)
+   {
+
+     return Math.max(1, (value * percent + 50) / 100);
+   }
+}
+Hero.java:
+
+   import java.util.concurrent.ThreadLocalRandom;
+
+   abstract class Hero
+   {
+
+      private final String name;
+      private int health;
+      private int maxHealth;
+      private int damageUpgrades;
+      private int healthUpgrades;
+      private int experience;
+      private int nextLevelExperience = GameRules.XP_PER_LEVEL;
+      private int level = 1;
+      private int skillPoints;
+      private int superKills;
+      private int coins;
+      private int evasionUpgrades;
+      private int defenseUpgrades;
+      private int stoneSkinTurns;
+      private int strengthTurns;
+      private boolean basicAccuracyUpgraded;
+      private boolean strongAccuracyUpgraded;
+      private boolean superChargeUpgraded;
+      private final Inventory inventory = new Inventory();
+
+      Hero(int maxHealth)
+      {
+
+         name = className();
+         health = maxHealth;
+         this.maxHealth = maxHealth;
+      }
+
+      abstract String className();
+      abstract String description();
+      abstract int baseDamage();
+      abstract String attackName(AttackType attack);
+
+      int damageReduction() { return defenseUpgrades * 2; }
+      int potionHealingBonus() { return 0; }
+      int basicAccuracyBonus() { return 0; }
+      int strongAccuracyBonus() { return 0; }
+      int coinBonusPercent() { return 0; }
+      int evasionBonus() { return 0; }
+
+      String name() { return name; }
+      int health() { return health; }
+      int maxHealth() { return maxHealth; }
+      int level() { return level; }
+      int experience() { return experience; }
+      int nextLevelExperience() { return nextLevelExperience; }
+      int skillPoints() { return skillPoints; }
+      int coins() { return coins; }
+      int potionCount() { return inventory.count(); }
+      int potionCount(PotionType potion) { return inventory.count(potion); }
+      int stoneSkinTurns() { return stoneSkinTurns; }
+      int strengthTurns() { return strengthTurns; }
+      boolean alive() { return health > 0; }
+      boolean superReady() { return superKills >= superKillsRequired(); }
+      int superKills() { return superKills; }
+      int superKillsRequired() { return superChargeUpgraded ? 2 : 3; }
+      int damage() { return baseDamage() + damageUpgrades * 3; }
+
+      int evasionChance()
+      {
+
+         return Math.min(100, GameRules.BASE_EVASION + evasionBonus() + evasionUpgrades * 5);
+      }
+int hitChance(AttackType attack)
+{
+
+  return switch (attack)
+   {
+
+     case BASIC -> Math.min(100, 80 + basicAccuracyBonus()
+           + (basicAccuracyUpgraded ? 10 : 0));
+
+     case STRONG -> Math.min(100, 60 + strongAccuracyBonus()
+           + (strongAccuracyUpgraded ? 10 : 0));
+
+     case SUPER -> 100;
+   };
+}
+
+int rollDamage(AttackType attack)
+{
+
+  int rolled = ThreadLocalRandom.current().nextInt(
+        Math.max(1, damage() - GameRules.DAMAGE_VARIANCE),
+         damage() + GameRules.DAMAGE_VARIANCE + 1);
+
+  int buff = strengthTurns > 0 ? 5 : 0;
+  return switch (attack)
+   {
+
+     case BASIC -> rolled + buff;
+     case STRONG -> (rolled * 150 + 50) / 100 + buff;
+     case SUPER -> rolled * 250 / 100 + buff;
+   };
+}
+
+boolean tryEvade()
+{
+
+  return ThreadLocalRandom.current().nextInt(1, 101) <= evasionChance();
+}
+
+int takeDamage(int amount)
+{
+
+  int actual = Math.min(health, Math.max(0, amount));
+   health -= actual;
+  return actual;
+}
+
+int heal(int amount)
+{
+
+  int healed = Math.min(maxHealth - health, Math.max(0, amount));
+   health += healed;
+  return healed;
+}
+
+int addExperience(int amount)
+{
+
+   experience += Math.max(0, amount);
+  int gained = 0;
+   while (experience >= nextLevelExperience)
+   {
+
+     experience -= nextLevelExperience;
+     nextLevelExperience += GameRules.XP_LEVEL_STEP;
+     level++;
+     skillPoints++;
+     gained++;
+   }
+  return gained;
+}
+
+boolean canUpgrade(SkillUpgrade upgrade)
+{
+
+  if (skillPoints <= 0)
+   {
+
+     return false;
+   }
+  return switch (upgrade)
+   {
+     case HEALTH -> healthUpgrades < 3;
+     case DAMAGE -> damageUpgrades < 3;
+     case BASIC_ACCURACY -> !basicAccuracyUpgraded;
+     case STRONG_ACCURACY -> !strongAccuracyUpgraded;
+     case SUPER_CHARGE -> !superChargeUpgraded;
+     case EVASION -> evasionUpgrades < 2;
+     case DEFENSE -> defenseUpgrades < 2;
+   };
+}
+
+boolean upgrade(SkillUpgrade upgrade)
+{
+
+  if (!canUpgrade(upgrade))
+   {
+
+     return false;
+   }
+   switch (upgrade)
+   {
+
+     case HEALTH -> {
+         healthUpgrades++;
+         maxHealth += 15;
+         health += 15;
+
+     }
+     case DAMAGE -> damageUpgrades++;
+     case BASIC_ACCURACY -> basicAccuracyUpgraded = true;
+     case STRONG_ACCURACY -> strongAccuracyUpgraded = true;
+     case SUPER_CHARGE -> {
+
+         superChargeUpgraded = true;
+         superKills = Math.min(superKills, superKillsRequired());
+     }
+     case EVASION -> evasionUpgrades++;
+     case DEFENSE -> defenseUpgrades++;
+   }
+   skillPoints--;
+  return true;
+}
+
+static String upgradeName(SkillUpgrade upgrade)
+{
+
+  return switch (upgrade)
+   {
+
+     case HEALTH -> "Здоровье";
+     case DAMAGE -> "Урон";
+     case BASIC_ACCURACY -> "Точность обычной атаки";
+     case STRONG_ACCURACY -> "Точность сильной атаки";
+     case SUPER_CHARGE -> "Заряд суперудара";
+     case EVASION -> "Изворотливость";
+     case DEFENSE -> "Защита";
+   };
+}
+
+boolean registerKill()
+{
+
+  if (superReady())
+   {
+
+     return false;
+   }
+   superKills = Math.min(superKills + 1, superKillsRequired());
+  return superReady();
+}
+
+boolean consumeSuper()
+{
+
+  if (!superReady())
+   {
+
+     return false;
+   }
+   superKills = 0;
+  return true;
+}
+
+void addCoins(int amount) { coins += Math.max(0, amount); }
+
+boolean spendCoins(int amount)
+{
+
+  if (amount < 0 || amount > coins)
+   {
+
+     return false;
+   }
+   coins -= amount;
+  return true;
+}
+
+void addPotion(PotionType potion)
+{
+
+  inventory.add(potion);
+}
+
+boolean usePotion(PotionType potion)
+{
+
+  if (potionCount(potion) == 0)
+   {
+
+     return false;
+   }
+  if (potion.isHealing())
+   {
+
+     if (health >= maxHealth)
+     {
+
+        return false;
+     }
+     heal(potion.healing + potionHealingBonus());
+   }
+   else if (potion == PotionType.STONE_SKIN)
+   {
+     stoneSkinTurns = Math.max(stoneSkinTurns, GameRules.BUFF_TURNS);
+   }
+   else
+   {
+     strengthTurns = Math.max(strengthTurns, GameRules.BUFF_TURNS);
+   }
+  return inventory.consume(potion);
+}
+
+void advanceStrengthTurn() { strengthTurns = Math.max(0, strengthTurns - 1); }
+
+int receiveAttack(int damage)
+{
+
+  int reduced = Math.max(0, damage - damageReduction());
+  if (stoneSkinTurns > 0)
+   {
+
+     reduced = Math.max(0, reduced - 4);
+     stoneSkinTurns--;
+   }
+  return takeDamage(reduced);
+}
+
+void addStartingPotions(int count)
+{
+
+   for (int i = 0; i < count; i++)
+   {
+
+     addPotion(PotionType.SMALL_HEALTH);
+   }
+}
+
+String status()
+{
+     return name + " | HP " + health + "/" + maxHealth + " | Ур. " + level
+            + " | Опыт " + experience + "/" + nextLevelExperience
+            + " | Монеты " + coins + " | Зелий " + potionCount();
+
+   }
+}
+
+final class Warrior extends Hero
+{
+
+   Warrior() { super(120); }
+   String className() { return "Воин"; }
+   String description() { return "Выносливый боец ближнего боя"; }
+   int baseDamage() { return 8; }
+   String attackName(AttackType a) { return switch (a) {
+
+      case BASIC -> "Рубящий удар"; case STRONG -> "Сокрушительный удар";
+      case SUPER -> "Удар титана";
+   }; }
+}
+
+final class Mage extends Hero
+{
+
+   Mage() { super(100); }
+   String className() { return "Маг"; }
+   String description() { return "Дальний бой, уклонение +5%"; }
+   int baseDamage() { return 10; }
+   int evasionBonus() { return 5; }
+   String attackName(AttackType a) { return switch (a) {
+
+      case BASIC -> "Магическая стрела"; case STRONG -> "Огненный шар";
+      case SUPER -> "Метеоритный дождь";
+   }; }
+}
+
+final class Rogue extends Hero                                      удар";
+{
+
+   Rogue() { super(60); }
+   String className() { return "Разбойник"; }
+   String description() { return "Высокий урон, уклонение +10%"; }
+   int baseDamage() { return 12; }
+   int evasionBonus() { return 10; }
+   String attackName(AttackType a) { return switch (a) {
+
+      case BASIC -> "Быстрый выпад"; case STRONG -> "Коварный
+      case SUPER -> "Смертельный выпад";
+   }; }
+}
+
+final class Paladin extends Hero
+{
+
+   Paladin() { super(140); }
+   String className() { return "Паладин"; }
+   String description() { return "Защитник, входящий урон -2"; }
+   int baseDamage() { return 7; }
+   int damageReduction() { return 2 + super.damageReduction(); }
+   String attackName(AttackType a) { return switch (a) {
+
+      case BASIC -> "Священный удар"; case STRONG -> "Щит праведника";
+      case SUPER -> "Божественный суд";
+   }; }
+}
+
+final class Ranger extends Hero
+{
+
+   Ranger() { super(75); }
+   String className() { return "Следопыт"; }
+   String description() { return "Меткий стрелок, обычная атака +10%"; }
+   int baseDamage() { return 11; }
+   int basicAccuracyBonus() { return 10; }
+   int evasionBonus() { return 5; }
+   String attackName(AttackType a) { return switch (a) {
+
+      case BASIC -> "Меткий выстрел"; case STRONG -> "Град стрел";
+      case SUPER -> "Выстрел охотника";
+   }; }
+}
+
+final class Berserker extends Hero                                         удар";
+{
+
+   Berserker() { super(85); }
+   String className() { return "Берсерк"; }
+   String description() { return "При HP ниже половины урон +3"; }
+   int baseDamage() { return 13 + (health() < maxHealth() / 2 ? 3 : 0); }
+   String attackName(AttackType a) { return switch (a) {
+
+      case BASIC -> "Бешеный рубеж"; case STRONG -> "Разрывной
+      case SUPER -> "Ярость предков";
+   }; }
+}
+
+final class Cleric extends Hero
+{
+
+   Cleric() { super(110); }
+   String className() { return "Клирик"; }
+   String description() { return "Зелья лечат на 10 HP больше"; }
+   int baseDamage() { return 9; }
+   int potionHealingBonus() { return 10; }
+   String attackName(AttackType a) { return switch (a) {
+
+      case BASIC -> "Рассветный луч"; case STRONG -> "Кара небес";
+      case SUPER -> "Священное сияние";
+   }; }
+}
+
+final class Necromancer extends Hero
+{
+
+   Necromancer() { super(70); }
+   String className() { return "Некромант"; }
+   String description() { return "Монеты с врагов +5%, уклонение +5%"; }
+   int baseDamage() { return 11; }
+   int coinBonusPercent() { return 5; }
+   int evasionBonus() { return 5; }
+   String attackName(AttackType a) { return switch (a) {
+
+      case BASIC -> "Костяной снаряд"; case STRONG -> "Мрак могил";
+      case SUPER -> "Армия теней";
+   }; }
+}
+
+final class Assassin extends Hero
+{
+
+   Assassin() { super(65); }
+   String className() { return "Ассасин"; }
+   String description() { return "Сильная атака +10%, уклонение +15%"; }
+   int baseDamage() { return 14; }
+   int strongAccuracyBonus() { return 10; }
+   int evasionBonus() { return 15; }
+   String attackName(AttackType a) { return switch (a) {
+
+      case BASIC -> "Тихий клинок"; case STRONG -> "Удар в спину";
+      case SUPER -> "Тень смерти";
+   }; }
+}
+
+final class Druid extends Hero
+{
+
+   Druid() { super(115); }
+   String className() { return "Друид"; }
+   String description() { return "Монеты +2%, уклонение +5%"; }
+   int baseDamage() { return 9; }
+   int coinBonusPercent() { return 2; }
+   int evasionBonus() { return 5; }
+   String attackName(AttackType a) { return switch (a) {
+
+      case BASIC -> "Шипы лозы"; case STRONG -> "Удар медведя";
+      case SUPER -> "Гнев природы";
+   }; }
+}
+Monster.java:
+
+   import java.util.List;
+   import java.util.concurrent.ThreadLocalRandom;
+
+   abstract class Monster
+   {
+
+      private int health;
+      private final int attackDamage;
+      private final int experience;
+      private final int coins;
+      private final boolean boss;
+
+      Monster(int health, int damage, int experience, int coins, int statPercent)
+      {
+
+         this(health, damage, experience, coins, statPercent, false);
+      }
+
+      Monster(int health, int damage, int experience, int coins,
+            int statPercent, boolean boss)
+
+      {
+         this.health = GameRules.scale(health, statPercent);
+         attackDamage = GameRules.scale(damage, statPercent);
+         this.experience = experience;
+         this.coins = coins;
+         this.boss = boss;
+
+      }
+
+      abstract String name();
+
+      int health() { return health; }
+      int attackDamage() { return attackDamage; }
+      int experience() { return experience; }
+      int coins() { return coins; }
+      boolean boss() { return boss; }
+      boolean alive() { return health > 0; }
+
+      int takeDamage(int amount)
+      {
+
+         int actual = Math.min(health, Math.max(0, amount));
+         health -= actual;
+         return actual;
+      }
+
+      int rollDamage()
+      {
+
+         return ThreadLocalRandom.current().nextInt(
+               Math.max(1, attackDamage - GameRules.DAMAGE_VARIANCE),
+               attackDamage + GameRules.DAMAGE_VARIANCE + 1);
+
+      }
+
+      boolean dropsPotion()
+      {
+
+         return experience > 0
+               && ThreadLocalRandom.current().nextInt(1, 101) <= GameRules.POTION_DROP_CHANCE;
+
+      }
+
+      static Monster random(int statPercent)
+      {
+
+         List<java.util.function.IntFunction<Monster>> types = List.of(
+               Goblin::new, Slime::new, Wolf::new,
+               Skeleton::new, Bandit::new, Wraith::new,
+               Orc::new, Troll::new, Demon::new,
+               GiantRat::new, Cultist::new, Dragon::new);
+
+         return types.get(ThreadLocalRandom.current().nextInt(types.size()))
+               .apply(statPercent);
+
+      }
+}
+
+final class Goblin extends Monster
+{
+
+   Goblin(int percent) { super(30, 5, 20, 4, percent); }
+   String name() { return "Гоблин"; }
+}
+
+final class Skeleton extends Monster
+{
+
+   Skeleton(int percent) { super(40, 6, 30, 7, percent); }
+   String name() { return "Скелет"; }
+}
+
+final class Orc extends Monster
+{
+
+   Orc(int percent) { super(50, 7, 40, 10, percent); }
+   String name() { return "Орк"; }
+}
+
+final class Slime extends Monster
+{
+
+   Slime(int percent) { super(24, 4, 18, 4, percent); }
+   String name() { return "Слизень"; }
+}
+
+final class Wolf extends Monster
+{
+
+   Wolf(int percent) { super(28, 6, 22, 5, percent); }
+   String name() { return "Волк"; }
+}
+
+final class Bandit extends Monster
+{
+
+   Bandit(int percent) { super(38, 7, 32, 8, percent); }
+   String name() { return "Бандит"; }
+}
+
+final class Wraith extends Monster
+{
+
+   Wraith(int percent) { super(44, 8, 36, 9, percent); }
+   String name() { return "Призрак"; }
+}
+
+final class Troll extends Monster
+{
+
+   Troll(int percent) { super(58, 9, 44, 11, percent); }
+   String name() { return "Тролль"; }
+}
+
+final class Demon extends Monster
+{
+
+   Demon(int percent) { super(62, 11, 48, 13, percent); }
+   String name() { return "Демон"; }
+}
+
+final class GiantRat extends Monster
+{
+
+   GiantRat(int percent) { super(26, 4, 16, 3, percent); }
+   String name() { return "Крыса-мутант"; }
+}
+
+final class Cultist extends Monster
+{
+
+   Cultist(int percent) { super(42, 8, 34, 8, percent); }
+   String name() { return "Культист"; }
+}
+
+final class Dragon extends Monster
+{
+
+   Dragon(int percent) { super(70, 12, 50, 15, percent); }
+   String name() { return "Дракон"; }
+}
+
+final class MiniBoss extends Monster
+{
+
+   MiniBoss(int enemyPercent)
+   {
+
+      super(enemyPercent == 110 ? 110 : 130, 12, 70, 18, 100);
+   }
+
+   String name() { return "Мини-босс Страж глубин"; }
+}
+
+final class DungeonBoss extends Monster
+{
+
+   DungeonBoss(int enemyPercent)
+   {
+
+      super(enemyPercent == 110 ? 150 : enemyPercent == 130 ? 170 : 120,
+            10, 0, 0, 100, true);
+
+   }
+
+   String name() { return "Босс Хранитель подземелья"; }
+}
+Dungeon.java:
+
+   import java.util.ArrayList;
+   import java.util.EnumMap;
+   import java.util.List;
+   import java.util.Map;
+   import java.util.concurrent.ThreadLocalRandom;
+
+   enum Direction
+   {
+
+      NORTH,
+      EAST,
+      SOUTH,
+      WEST;
+
+      Direction opposite()
+      {
+
+         return values()[(ordinal() + 2) % values().length];
+      }
+   }
+
+   record Position(int column, int row)
+   {
+
+      Position plus(Position other)
+      {
+
+         return new Position(column + other.column, row + other.row);
+      }
+   }
+
+   record Exit(Direction direction, int roomId)
+   {
+   }
+
+   final class Room
+   {
+
+      private final int id;
+      private final boolean bossRoom;
+      private final Map<Direction, Integer> exits =
+
+            new EnumMap<>(Direction.class);
+      private boolean visited;
+      private boolean inspected;
+      private boolean shop;
+      private Direction bossDirection;
+      private Monster monster;
+
+      Room(int id, boolean bossRoom)
+      {
+
+         this.id = id;
+         this.bossRoom = bossRoom;
+      }
+
+      int id() { return id; }
+      boolean bossRoom() { return bossRoom; }
+      boolean visited() { return visited; }
+      boolean inspected() { return inspected; }
+      boolean shop() { return shop; }
+      Direction bossDirection() { return bossDirection; }
+      Monster monster() { return monster; }
+      boolean hasLiveMonster() { return monster != null && monster.alive(); }
+      void setShop() { shop = true; }
+      void setBossDirection(Direction direction) { bossDirection = direction; }
+      void setMonster(Monster value) { monster = value; }
+      boolean markVisited() { boolean first = !visited; visited = true; return first; }
+      void markInspected() { inspected = true; }
+
+      void connect(Direction direction, int otherRoom)
+      {
+      exits.put(direction, otherRoom);
+   }
+
+   List<Exit> exits()
+   {
+
+      List<Exit> result = new ArrayList<>();
+      for (Direction direction : Direction.values())
+      {
+
+         Integer target = exits.get(direction);
+         if (target != null)
+         {
+
+           result.add(new Exit(direction, target));
+         }
+      }
+     return result;
+   }
+}
+
+final class Dungeon
+{
+
+   private record Candidate(int parent, Direction direction, Position position) { }
+   private final List<Room> rooms = new ArrayList<>();
+   private final List<Position> positions = new ArrayList<>();
+   private final int bossRoomId;
+   private final int shopRoomId;
+   private final int monsterChance;
+   private final int enemyPercent;
+   private int currentRoomId;
+
+   Dungeon(Difficulty difficulty)
+   {
+
+      bossRoomId = difficulty.roomCount() - 1;
+      monsterChance = difficulty.monsterChance();
+      enemyPercent = difficulty.enemyPercent();
+      for (int id = 0; id < difficulty.roomCount(); id++)
+      {
+
+         rooms.add(new Room(id, id == bossRoomId));
+         positions.add(null);
+      }
+      generateConnections();
+      shopRoomId = ThreadLocalRandom.current().nextInt(bossRoomId);
+     rooms.get(shopRoomId).setShop();
+     if (enemyPercent >= 110 && bossRoomId > 2)
+      {
+         int miniRoom = ThreadLocalRandom.current().nextInt(1, bossRoomId);
+         if (miniRoom == shopRoomId)
+         {
+
+            miniRoom = miniRoom == bossRoomId - 1 ? 1 : miniRoom + 1;
+         }
+         rooms.get(miniRoom).setMonster(new MiniBoss(enemyPercent));
+      }
+     rooms.get(bossRoomId).setMonster(new DungeonBoss(enemyPercent));
+     rooms.get(0).markVisited();
+   }
+
+   int roomCount() { return rooms.size(); }
+   int bossRoomId() { return bossRoomId; }
+   int shopRoomId() { return shopRoomId; }
+   Room currentRoom() { return rooms.get(currentRoomId); }
+   Room room(int id) { return rooms.get(id); }
+   Position position(int id) { return positions.get(id); }
+
+   boolean move(Direction direction)
+   {
+
+      Room current = currentRoom();
+     if (!current.inspected() || current.hasLiveMonster())
+      {
+
+         return false;
+   }
+   Integer target = current.exits().stream()
+
+        .filter(exit -> exit.direction() == direction)
+        .map(Exit::roomId)
+        .findFirst().orElse(null);
+  if (target == null)
+   {
+     return false;
+   }
+   currentRoomId = target;
+   Room next = currentRoom();
+  if (next.markVisited())
+   {
+     populate(next);
+   }
+  return true;
+}
+
+private void generateConnections()
+{
+
+   boolean[][] occupied = new boolean[GameRules.GRID_HEIGHT][GameRules.GRID_WIDTH];
+   positions.set(0, new Position(GameRules.GRID_WIDTH / 2, GameRules.GRID_HEIGHT / 2));
+   occupied[positions.get(0).row()][positions.get(0).column()] = true;
+  Map<Direction, Position> offsets = Map.of(
+
+         Direction.NORTH, new Position(0, -1),
+         Direction.EAST, new Position(1, 0),
+         Direction.SOUTH, new Position(0, 1),
+         Direction.WEST, new Position(-1, 0));
+   for (int id = 1; id < rooms.size(); id++)
+   {
+     List<Candidate> candidates = new ArrayList<>();
+     for (int parent = 0; parent < id; parent++)
+     {
+         Position parentPosition = positions.get(parent);
+         for (Direction direction : Direction.values())
+         {
+
+           if (rooms.get(parent).exits().stream()
+                 .anyMatch(exit -> exit.direction() == direction))
+
+           {
+              continue;
+
+           }
+           Position next = parentPosition.plus(offsets.get(direction));
+           if (next.column() >= 0 && next.column() < GameRules.GRID_WIDTH
+
+                 && next.row() >= 0 && next.row() < GameRules.GRID_HEIGHT
+                 && !occupied[next.row()][next.column()])
+           {
+              candidates.add(new Candidate(parent, direction, next));
+           }
+         }
+     }
+     if (candidates.isEmpty())
+     {
+        throw new IllegalStateException("Не удалось создать карту подземелья");
+     }
+     Candidate chosen = candidates.get(
+           ThreadLocalRandom.current().nextInt(candidates.size()));
+     rooms.get(chosen.parent()).connect(chosen.direction(), id);
+     rooms.get(id).connect(chosen.direction().opposite(), chosen.parent());
+     positions.set(id, chosen.position());
+     occupied[chosen.position().row()][chosen.position().column()] = true;
+     if (id == bossRoomId)
+     {
+        rooms.get(chosen.parent()).setBossDirection(chosen.direction());
+     }
+   }
+}
+
+private void populate(Room room)
+{
+     if (room.bossRoom() || room.id() == 0)
+      {
+
+         return;
+      }
+     if (ThreadLocalRandom.current().nextInt(1, 101) <= monsterChance)
+      {
+
+         room.setMonster(Monster.random(enemyPercent));
+      }
+   }
+}
+Inventory.java:
+
+   import java.util.EnumMap;
+   import java.util.Map;
+
+   final class Inventory
+   {
+
+      private final Map<PotionType, Integer> items = new EnumMap<>(PotionType.class);
+
+      int count()
+      {
+
+         return items.values().stream().mapToInt(Integer::intValue).sum();
+      }
+
+      int count(PotionType potion)
+      {
+
+         return items.getOrDefault(potion, 0);
+      }
+
+      void add(PotionType potion)
+      {
+
+         items.merge(potion, 1, Integer::sum);
+      }
+
+      boolean consume(PotionType potion)
+      {
+
+         Integer count = items.get(potion);
+         if (count == null)
+         {
+
+            return false;
+         }
+         if (count == 1)
+         {
+
+            items.remove(potion);
+         }
+         else
+         {
+
+            items.put(potion, count - 1);
+         }
+         return true;
+      }
+   }
+ConsoleUI.java:
+
+   import java.util.ArrayDeque;
+   import java.util.Arrays;
+   import java.util.Deque;
+   import java.util.List;
+
+final class ConsoleUI
+{
+
+   private static final int MAP_ROOM_WIDTH = 5;
+   private static final int MAP_ROOM_HEIGHT = 3;
+   private static final int MAP_COLUMN_STEP = 6;
+   private static final int MAP_ROW_STEP = 4;
+   private static final int MAX_EVENTS = 4;
+   private final Deque<String> events = new ArrayDeque<>();
+   private final boolean colorsEnabled = System.console() != null;
+
+void log(String message)
+{
+
+   events.addLast(message);
+   while (events.size() > MAX_EVENTS)
+   {
+
+     events.removeFirst();
+   }
+}
+
+void clearEvents()
+{
+
+   events.clear();
+}
+
+void renderMenu()
+
+{
+
+   System.out.println("\n============================================================");
+
+   System.out.println("          ТЕКСТОВОЕ ПОДЗЕМЕЛЬЕ");
+
+   System.out.println("============================================================");
+
+   System.out.println("Пошаговая RPG: исследуйте комнаты, сражайтесь и победите босса.");
+
+   System.out.println("1. Начать игру");
+
+   System.out.println("2. Выход");
+
+}
+
+void renderGame(Hero hero, Dungeon dungeon, List<String> actions,
+     String prompt, Monster battleMonster)
+
+{
+   Room room = dungeon.currentRoom();
+   System.out.println("\n------------------------------------------------------------");
+   System.out.println(hero.status());
+   System.out.println("Комната " + (room.id() + 1) + "/" + dungeon.roomCount()
+         + (room.shop() ? " | Магазин" : "")
+         + (room.bossRoom() ? " | БОСС" : ""));
+   for (String line : roomPicture(room, battleMonster))
+   {
+     System.out.println(line);
+   }
+  if (battleMonster != null)
+   {
+     System.out.println(battleMonster.name() + " | HP: " + battleMonster.health());
+   }
+   System.out.println("Карта подземелья:");
+   List<String> map = buildMap(dungeon);
+   for (int row = 0; row < map.size(); row++)
+   {
+     System.out.println(colorMapLine(map.get(row), row, dungeon, battleMonster != null));
+   }
+   System.out.println("На карте: * — текущая комната, S — магазин.");
+  if (dungeon.room(dungeon.shopRoomId()).visited() && !room.shop())
+   {
+     System.out.println("Магазин отмечен на карте: комната "
+           + (dungeon.shopRoomId() + 1) + ".");
+   }
+   System.out.println("События:");
+  if (events.isEmpty())
+   {
+
+     System.out.println(" Пока ничего не произошло.");
+   }
+   else
+   {
+
+     for (String event : events)
+     {
+
+         System.out.println(" " + event);
+     }
+   }
+   for (String action : actions)
+   {
+     System.out.println(action);
+   }
+   System.out.print(prompt);
+}
+
+void renderResult(boolean victory)
+
+{
+
+   System.out.println("\n+======================================+");
+
+   System.out.println(victory ? "|  ПОБЕДА                   |"
+
+   : "|             ПОРАЖЕНИЕ       |");
+
+   System.out.println("+======================================+");
+
+}
+
+private List<String> roomPicture(Room room, Monster monster)
+
+{
+
+   String title = room.bossRoom() ? "БОСС"
+
+   : monster != null && monster.alive() ? "БОЙ"
+
+   : room.shop() ? "МАГАЗИН" : "КОМНАТА";
+
+   String north = room.inspected() && room.exits().stream()
+
+   .anyMatch(exit -> exit.direction() == Direction.NORTH) ? "^" : " ";
+
+   String east = room.inspected() && room.exits().stream()
+
+   .anyMatch(exit -> exit.direction() == Direction.EAST) ? ">" : " ";
+
+   String south = room.inspected() && room.exits().stream()
+
+   .anyMatch(exit -> exit.direction() == Direction.SOUTH) ? "v" : " ";
+
+   String west = room.inspected() && room.exits().stream()
+
+   .anyMatch(exit -> exit.direction() == Direction.WEST) ? "<" : " ";
+
+   return List.of(
+
+   " " + north,
+
+   " +-----------+",
+
+   " | " + String.format("%-9s", title) + " |",
+
+   " " + west + "|    |" + east,
+
+   " +-----" + south + "-----+");
+
+}
+
+private List<String> buildMap(Dungeon dungeon)
+{
+
+  int width = (GameRules.GRID_WIDTH - 1) * MAP_COLUMN_STEP + MAP_ROOM_WIDTH;
+  int height = (GameRules.GRID_HEIGHT - 1) * MAP_ROW_STEP + MAP_ROOM_HEIGHT;
+   char[][] canvas = new char[height][width];
+   for (char[] row : canvas)
+   {
+
+     Arrays.fill(row, ' ');
+   }
+
+   boolean[] visible = new boolean[dungeon.roomCount()];
+   boolean[] unknown = new boolean[dungeon.roomCount()];
+   for (int id = 0; id < dungeon.roomCount(); id++)
+   {
+
+     Room room = dungeon.room(id);
+     visible[id] = room.visited();
+     if (room.visited() && room.inspected())
+     {
+
+        for (Exit exit : room.exits())
+         {
+           if (!dungeon.room(exit.roomId()).visited())
+           {
+              unknown[exit.roomId()] = true;
+           }
+
+         }
+     }
+   }
+
+   for (int id = 0; id < dungeon.roomCount(); id++)
+   {
+
+     if (!visible[id] && !unknown[id])
+     {
+
+         continue;
+     }
+     Position position = dungeon.position(id);
+     int x = position.column() * MAP_COLUMN_STEP;
+     int y = position.row() * MAP_ROW_STEP;
+     drawRoom(canvas, x, y, visible[id], id,
+
+           id == dungeon.currentRoom().id(), dungeon.room(id).shop());
+   }
+
+   for (int id = 0; id < dungeon.roomCount(); id++)
+   {
+
+     Room room = dungeon.room(id);
+     if (room.visited() && room.inspected())
+     {
+
+         for (Exit exit : room.exits())
+         {
+
+           drawConnector(canvas, dungeon.position(id), exit.direction());
+         }
+     }
+   }
+
+  return Arrays.stream(canvas).map(String::new).toList();
+}
+
+private void drawRoom(char[][] canvas, int x, int y, boolean visited,
+     int roomId, boolean current, boolean shop)
+
+{
+   String top = "+---+";
+   for (int i = 0; i < MAP_ROOM_WIDTH; i++)
+   {
+     canvas[y][x + i] = top.charAt(i);
+     canvas[y + 2][x + i] = top.charAt(i);
+   }
+  if (visited && shop)
+   {
+     canvas[y][x + 1] = 'S';
+   }
+   canvas[y + 1][x] = '|';
+   canvas[y + 1][x + MAP_ROOM_WIDTH - 1] = '|';
+   String label = visited ? String.format("%02d", roomId + 1) : "??";
+   canvas[y + 1][x + 1] = visited ? label.charAt(0) : ' ';
+   canvas[y + 1][x + 2] = visited ? label.charAt(1) : '?';
+   canvas[y + 1][x + 3] = current ? '*' : ' ';
+
+}
+
+private void drawConnector(char[][] canvas, Position source,
+     Direction direction)
+
+{
+  int x = source.column() * MAP_COLUMN_STEP;
+  int y = source.row() * MAP_ROW_STEP;
+   switch (direction)
+   {
+     case NORTH -> canvas[y - 1][x + MAP_ROOM_WIDTH / 2] = '|';
+     case EAST -> canvas[y + 1][x + MAP_ROOM_WIDTH] = '-';
+     case SOUTH -> canvas[y + MAP_ROOM_HEIGHT][x + MAP_ROOM_WIDTH / 2] = '|';
+     case WEST -> canvas[y + 1][x - 1] = '-';
+   }
+   switch (direction)
+   {
+
+     case NORTH -> canvas[y][x + MAP_ROOM_WIDTH / 2] = ' ';
+     case EAST -> canvas[y + 1][x + MAP_ROOM_WIDTH - 1] = ' ';
+     case SOUTH -> canvas[y + MAP_ROOM_HEIGHT - 1][x + MAP_ROOM_WIDTH / 2] = ' ';
+     case WEST -> canvas[y + 1][x] = ' ';
+   }
+}
+
+private String colorMapLine(String line, int row, Dungeon dungeon, boolean inBattle)
+{
+
+  if (!colorsEnabled)
+   {
+
+     return line;
+   }
+   StringBuilder colored = new StringBuilder(line.length() + 40);
+   String activeColor = "";
+   for (int column = 0; column < line.length(); column++)
+   {
+
+     String color = roomBorderColor(row, column, dungeon, inBattle);
+     if (!color.equals(activeColor))
+     {
+
+        if (!activeColor.isEmpty())
+         {
+
+           colored.append("\u001B[0m");
+         }
+        if (!color.isEmpty())
+         {
+
+           colored.append(color);
+         }
+         activeColor = color;
+     }
+     colored.append(line.charAt(column));
+   }
+  if (!activeColor.isEmpty())
+   {
+     colored.append("\u001B[0m");
+   }
+  return colored.toString();
+}
+
+private String roomBorderColor(int row, int column,
+     Dungeon dungeon, boolean inBattle)
+
+{
+   for (int id = 0; id < dungeon.roomCount(); id++)
+   {
+     Room room = dungeon.room(id);
+     if (!room.visited())
+     {
+         continue;
+     }
+     Position position = dungeon.position(id);
+     int left = position.column() * MAP_COLUMN_STEP;
+     int top = position.row() * MAP_ROW_STEP;
+     boolean horizontalBorder = (row == top || row == top + MAP_ROOM_HEIGHT - 1)
+           && column >= left && column < left + MAP_ROOM_WIDTH;
+     boolean verticalBorder = row == top + 1
+           && (column == left || column == left + MAP_ROOM_WIDTH - 1);
+     if (!horizontalBorder && !verticalBorder)
+     {
+         continue;
+     }
+     if (room.id() == dungeon.currentRoom().id())
+     {
+        return inBattle ? "\u001B[31m" : "\u001B[32m";
+     }
+     if (room.shop())
+         {
+           return "\u001B[33m";
+
+         }
+         return switch (id % 4)
+         {
+
+            case 0 -> "\u001B[36m";
+            case 1 -> "\u001B[34m";
+            case 2 -> "\u001B[35m";
+            default -> "\u001B[37m";
+         };
+      }
+     return "";
+   }
+}
+
